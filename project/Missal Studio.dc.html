@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Saira+Semi+Condensed:wght@200;300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #eef1f2; color: #0b0d0e; font-family: Archivo, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: #0a5a70; }
+  ::selection { background: #0a5a70; color: #eef1f2; }
+  .hs::-webkit-scrollbar { height: 2px; }
+  .hs::-webkit-scrollbar-thumb { background: rgba(11,13,14,0.2); }
+  @keyframes mline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+  [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 800ms cubic-bezier(0.22,1,0.36,1), transform 800ms cubic-bezier(0.22,1,0.36,1); }
+  [data-reveal].in { opacity: 1; transform: none; }
+</style>
+</helmet>
+
+<div data-root="1" style="width: 100%; overflow-x: clip; background: #eef1f2;">
+
+  <header data-header="1" style="position: fixed; top: 0; left: 0; right: 0; z-index: 90; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 40px; transition: background 400ms ease, padding 400ms ease, border-color 400ms ease, color 400ms ease; border-bottom: 1px solid rgba(11,13,14,0); color: #eef1f2;">
+    <a href="#top" onClick="{{ goHome }}" style="display: flex; align-items: center; gap: 14px;">
+      <img data-logo="1" src="uploads/logo-1785414228721.png" alt="Missal Studio" style="height: 26px; width: auto; display: block; filter: brightness(0) invert(1); transition: filter 400ms ease;">
+    </a>
+    <nav style="display: flex; align-items: center; gap: 34px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;">
+      <a href="#expertises" onClick="{{ goExpertises }}" data-en="Expertise">Expertises</a>
+      <a href="#projets" onClick="{{ goProjets }}" data-en="Work">Projets</a>
+      <a href="#studio" onClick="{{ goStudio }}" data-en="Studio">Studio</a>
+      <a href="#contact" onClick="{{ goContact }}" data-en="Contact">Contact</a>
+      <button onClick="{{ toggleLang }}" data-langbtn="1" style="font: inherit; letter-spacing: 0.14em; text-transform: uppercase; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 6px 12px; cursor: pointer; opacity: 0.75;" style-hover="opacity: 1; color: #0a5a70;">FR / <span style="opacity: 0.45;">EN</span></button>
+    </nav>
+  </header>
+
+  <!-- ══ ACCUEIL ══ -->
+  <main data-screen="home" id="top" style="display: block;">
+
+    <section data-hero="1" style="position: relative; height: 100vh; min-height: 620px; width: 100%; overflow: hidden; background: #e4e1da;">
+      <div data-heroslot="1" style="position: absolute; inset: 0;">
+        <div data-videoslot="hero" style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #1e2325 0 14px, #262c2e 14px 28px); display: flex; align-items: center; justify-content: center;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="width: 54px; height: 54px; border: 1px solid #a7d3dd; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <div style="width: 0; height: 0; border-left: 11px solid #a7d3dd; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px;"></div>
+            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;">vidéo hero — déposer .mp4</div>
+          </div>
+        </div>
+        <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,13,14,0.42) 0%, rgba(11,13,14,0.12) 38%, rgba(11,13,14,0.66) 100%);"></div>
+      </div>
+
+      <div data-heroinner="1" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 40px 52px; color: #eef1f2;">
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; flex-wrap: wrap;">
+          <div style="display: flex; flex-direction: column; gap: 22px; max-width: 900px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #a7d3dd;" data-en="Dakar — Creative Lab — Since 2019">Dakar — Creative Lab — Depuis 2019</div>
+            <h1 style="margin: 0; font-family: Saira Semi Condensed; font-weight: 100; font-size: clamp(44px, 8.2vw, 138px); line-height: 0.92; letter-spacing: 0.1em; text-transform: none">Missal Studio</h1>
+            <p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.55; font-weight: 300; color: rgba(238,241,242,0.82); text-wrap: pretty;" data-en="We design spaces, objects and interfaces. One studio, three disciplines, a single line of thought.">Nous créons des espaces, des objets et des interfaces. Un studio, trois disciplines, une seule ligne de pensée.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.65);">
+            <span data-en="Scroll">Défiler</span>
+            <div style="width: 1px; height: 62px; background: rgba(238,241,242,0.25); overflow: hidden; position: relative;">
+              <div style="position: absolute; inset: 0; background: #a7d3dd; animation: mline 2.2s linear infinite;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-light="1" style="padding: 140px 40px 120px; background: #eef1f2;">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 60px; align-items: start;">
+        <div data-reveal="1" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #0a5a70;" data-en="01 — Approach">01 — Approche</div>
+        <p data-reveal="1" style="margin: 0; font-size: clamp(22px, 2.6vw, 40px); line-height: 1.24; font-weight: 200; letter-spacing: -0.02em; text-wrap: pretty;" data-en="A building, a chair and an app answer the same question: how does a form hold up over time. We work on that question, at every scale.">There is always another way, a bigger way, a better way</p>
+      </div>
+    </section>
+
+    <div id="expertises"></div>
+
+    <!-- Expertise 1 -->
+    <section data-scroll-section="1" style="position: relative; height: 240vh; background: #eef1f2;">
+      <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <div data-stage="1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: scale(0.62); border-radius: 20px; overflow: hidden; will-change: transform;">
+          <div data-videoslot="architecture" style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #1e2325 0 14px, #262c2e 14px 28px); display: flex; align-items: center; justify-content: center;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;">vidéo — architecture</div>
+          </div>
+          <div data-mediaslot="1" style="position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 420ms ease; display: flex; align-items: center; justify-content: center;"><div data-media-caption-el="1" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;"></div></div>
+          <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,13,14,0.2), rgba(11,13,14,0.62));"></div>
+        </div>
+        <div data-caption="1" style="position: relative; z-index: 2; width: 100%; padding: 120px 40px 60px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; height: 100%; color: #eef1f2;">
+          <div style="align-self: end; display: flex; flex-direction: column; gap: 18px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;">01 / 03</div>
+            <h2 style="margin: 0; font-family: Saira Semi Condensed; font-weight: 100; font-size: clamp(38px, 6.4vw, 104px); line-height: 0.95; letter-spacing: 0.1em; text-transform: uppercase">Architecture</h2>
+          </div>
+          <div style="align-self: end; display: flex; flex-direction: column; gap: 24px; padding-bottom: 10px;">
+            <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; font-weight: 300; color: rgba(238,241,242,0.82);" data-en="Residential, cultural and commercial buildings. From the first sketch to site supervision.">Logements, équipements culturels, projets commerciaux. Du premier croquis au suivi de chantier.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="plan-masse — villa ngor" data-media-a="#23282a" data-media-b="#2c3134" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;" data-en="Master plan">Plan-masse</button>
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="concours — centre culturel de saint-louis" data-media-a="#1f2426" data-media-b="#282e30" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;">Concours</button>
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="image 3d — patio, lumière 17 h" data-media-a="#252a2c" data-media-b="#2e3336" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;" data-en="3D imaging">Images 3D</button>
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="chantier — semaine 34" data-media-a="#212729" data-media-b="#2a3033" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;" data-en="Site supervision">Suivi de chantier</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expertise 2 -->
+    <section data-scroll-section="1" style="position: relative; height: 240vh; background: #eef1f2;">
+      <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <div data-stage="1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: scale(0.62); border-radius: 20px; overflow: hidden; will-change: transform;">
+          <div data-videoslot="digital" style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #1c2325 0 14px, #242b2d 14px 28px); display: flex; align-items: center; justify-content: center;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;">vidéo — digital</div>
+          </div>
+          <div data-mediaslot="1" style="position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 420ms ease; display: flex; align-items: center; justify-content: center;"><div data-media-caption-el="1" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;"></div></div>
+          <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,13,14,0.2), rgba(11,13,14,0.62));"></div>
+        </div>
+        <div data-caption="1" style="position: relative; z-index: 2; width: 100%; padding: 120px 40px 60px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; height: 100%; color: #eef1f2;">
+          <div style="align-self: end; display: flex; flex-direction: column; gap: 18px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;">02 / 03</div>
+            <h2 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 100; font-size: clamp(38px, 6.4vw, 104px); line-height: 0.95; letter-spacing: 0.1em; text-transform: uppercase">Web &amp; apps</h2>
+          </div>
+          <div style="align-self: end; display: flex; flex-direction: column; gap: 24px; padding-bottom: 10px;">
+            <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; font-weight: 300; color: rgba(238,241,242,0.82);" data-en="Mobile apps and websites. Interfaces built like buildings: structure first, surface after.">Applications mobiles et sites web. Des interfaces construites comme des bâtiments : la structure d'abord, la surface ensuite.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="écrans — teranga pay, ios" data-media-a="#1c2325" data-media-b="#252c2e" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;">iOS / Android</button>
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="maquette — site missal, desktop" data-media-a="#1f2628" data-media-b="#282f31" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;">Web design</button>
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="design system — 68 composants" data-media-a="#22292b" data-media-b="#2b3234" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;">Design system</button>
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="prototype — parcours de paiement" data-media-a="#1e2527" data-media-b="#272e30" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;">Prototypage</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expertise 3 -->
+    <section data-scroll-section="1" style="position: relative; height: 240vh; background: #eef1f2;">
+      <div style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <div data-stage="1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: scale(0.62); border-radius: 20px; overflow: hidden; will-change: transform;">
+          <div data-videoslot="industriel" style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #222624 0 14px, #2a2f2c 14px 28px); display: flex; align-items: center; justify-content: center;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;">vidéo — design industriel</div>
+          </div>
+          <div data-mediaslot="1" style="position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 420ms ease; display: flex; align-items: center; justify-content: center;"><div data-media-caption-el="1" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;"></div></div>
+          <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,13,14,0.2), rgba(11,13,14,0.62));"></div>
+        </div>
+        <div data-caption="1" style="position: relative; z-index: 2; width: 100%; padding: 120px 40px 60px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; height: 100%; color: #eef1f2;">
+          <div style="align-self: end; display: flex; flex-direction: column; gap: 18px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;">03 / 03</div>
+            <h2 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 100; font-size: clamp(34px, 6.4vw, 104px); line-height: 0.95; letter-spacing: 0.1em; text-transform: uppercase" data-en="Industrial design">Design industriel</h2>
+          </div>
+          <div style="align-self: end; display: flex; flex-direction: column; gap: 24px; padding-bottom: 10px;">
+            <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; font-weight: 300; color: rgba(238,241,242,0.82);" data-en="Furniture, equipment, packaging. Objects drawn for local production.">Mobilier, équipements, packaging. Des objets dessinés pour une production locale.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="produit — lampe dëkk, 3 finitions" data-media-a="#242826" data-media-b="#2d312e" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;" data-en="Product design">Produit</button>
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="mobilier — assise sahel, rotin tressé" data-media-a="#212523" data-media-b="#2a2e2b" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;" data-en="Furniture">Mobilier</button>
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="packaging — gamme baobab" data-media-a="#262a28" data-media-b="#282e30" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;">Packaging</button>
+              <button type="button" onClick="{{ pickMedia }}" data-media="1" data-media-caption="prototype — assise, itération 4" data-media-a="#1f2321" data-media-b="#282c29" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2; background: transparent; border: 1px solid rgba(238,241,242,0.32); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background 260ms ease, color 260ms ease, border-color 260ms ease;" style-hover="border-color: #a7d3dd; color: #a7d3dd;" data-en="Prototyping">Prototypage</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projets -->
+    <section data-light="1" id="projets" style="padding: 130px 0 120px; background: #eef1f2; border-top: 1px solid rgba(11,13,14,0.12);">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 0 40px; margin-bottom: 48px; flex-wrap: wrap;">
+        <div data-reveal="1" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #0a5a70;" data-en="02 — Selected work">02 — Sélection</div>
+          <h2 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 400; font-size: clamp(32px, 4.4vw, 66px); line-height: 1; letter-spacing: -0.03em;" data-en="Recent projects">Projets récents</h2>
+        </div>
+        <div data-reveal="1" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.45);" data-en="Drag / scroll horizontally →">Faites défiler horizontalement →</div>
+      </div>
+      <div class="hs" data-hscroll="1" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 40px; padding: 0 40px 26px; cursor: grab;">
+        <a href="#" onClick="{{ goProject }}" data-reveal="1" style="flex: 0 0 clamp(280px, 34vw, 500px); scroll-snap-align: start; display: block; box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+          <div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: repeating-linear-gradient(115deg, #1e2325 0 12px, #262c2e 12px 24px);">
+            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">image — villa ngor</span>
+            </div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 8px; color: #eef1f2;">
+              <span style="font-size: 22px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase">Villa avalon</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.72);">Architecture — 2025</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" onClick="{{ goProject }}" data-reveal="1" style="flex: 0 0 clamp(280px, 34vw, 500px); scroll-snap-align: start; display: block; box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+          <div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: repeating-linear-gradient(115deg, #1c2325 0 12px, #242b2d 12px 24px);">
+            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">image — app teranga</span>
+            </div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 8px; color: #eef1f2;">
+              <span style="font-size: 22px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase">Teranga Pay</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.72);">Digital — 2025</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" onClick="{{ goProject }}" data-reveal="1" style="flex: 0 0 clamp(280px, 34vw, 500px); scroll-snap-align: start; display: block; box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+          <div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: repeating-linear-gradient(115deg, #222624 0 12px, #2a2f2c 12px 24px);">
+            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">image — assise sahel</span>
+            </div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 8px; color: #eef1f2;">
+              <span style="font-size: 22px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase">Baobab aibd</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.72);" data-en="Industrial — 2024">Industriel — 2024</span>
+            </div>
+          </div>
+        </a>
+        <a href="#" onClick="{{ goProject }}" data-reveal="1" style="flex: 0 0 clamp(280px, 34vw, 500px); scroll-snap-align: start; display: block; box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+          <div style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: repeating-linear-gradient(115deg, #202628 0 12px, #282e30 12px 24px);">
+            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">image — marché plateau</span>
+            </div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 8px; color: #eef1f2;">
+              <span style="font-size: 22px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase">Thies eden</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.72);">Architecture — 2024</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Inspirations -->
+    <section data-light="1" id="inspirations" style="padding: 120px 40px; background: #dfe5e7; border-top: 1px solid rgba(11,13,14,0.12);">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 60px; align-items: start;">
+        <div data-reveal="1" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #0a5a70;" data-en="03 — Inspirations">03 — Inspirations</div>
+          <h2 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em;" data-en="Those who guide us">Ceux qui nous guident</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px;">
+
+          <div data-reveal="1" style="box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+            <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #0b0d0e;">
+              <img src="uploads/IMG_9067.jpeg" alt="Steve Jobs" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block;">
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 12px; color: #eef1f2;">
+                <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 300; color: rgba(238,241,242,0.9); text-wrap: pretty;">« Ceux qui sont assez fous pour croire qu'ils peuvent changer le monde, sont les seuls qui y préviennent. »</p>
+                <div style="height: 1px; background: rgba(238,241,242,0.3);"></div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="font-size: 22px; letter-spacing: -0.01em;"><span style="font-weight: 200; text-transform: uppercase; letter-spacing: 2px">Steve</span> <span style="font-weight: 600; text-transform: uppercase; letter-spacing: 2px">Jobs</span></span>
+                  <span style="width: 17px; height: 17px; border-radius: 50%; background: #eef1f2; color: #0b0d0e; font-size: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">✓</span>
+                </div>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.72);" data-en="Apple founder">Fondateur Apple</span>
+              </div>
+            </div>
+          </div>
+
+          <div data-reveal="1" style="box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+            <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #0b0d0e;">
+              <img src="uploads/IMG_9066.webp" alt="Jony Ive" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; display: block;">
+              <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+            <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 12px; color: #eef1f2;">
+                <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 300; color: rgba(238,241,242,0.9); text-wrap: pretty;">« Best ideas come from quietest voices. »</p>
+                <div style="height: 1px; background: rgba(238,241,242,0.3);"></div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span style="font-size: 22px; letter-spacing: -0.01em;"><span style="font-weight: 200; text-transform: uppercase; letter-spacing: 2px">Jony</span> <span style="font-weight: 600; text-transform: uppercase; letter-spacing: 2px">Ive</span></span>
+                  <span style="width: 17px; height: 17px; border-radius: 50%; background: #eef1f2; color: #0b0d0e; font-size: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">✓</span>
+                </div>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.72);" data-en="Former Apple design chief">Ex-chef Apple design</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Partenaires -->
+    <section data-light="1" id="partenaires" style="padding: 120px 40px; background: #eef1f2; border-top: 1px solid rgba(11,13,14,0.12);">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 60px; align-items: start;">
+        <div data-reveal="1" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #0a5a70;" data-en="04 — Partners">04 — Partenaires</div>
+          <h2 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em;" data-en="Our partners">Ils nous font confiance</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px;">
+          <div data-reveal="1" style="min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+            <div style="position: relative; min-width: 0; aspect-ratio: 3 / 2; border: 1px solid rgba(11,13,14,0.1); background-color: #080473">
+              <img src="uploads/IMG_5025.jpeg" alt="Les Villas Blanches" style="position: absolute; inset: 22px; width: calc(100% - 44px); height: calc(100% - 44px); object-fit: cover; display: block">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 16px; font-weight: 300;">Les Villas Blanches</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(11,13,14,0.45);" data-en="Property development">Architecture &amp; construction</span>
+            </div>
+          </div>
+          <div data-reveal="1" style="min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+            <div style="position: relative; min-width: 0; aspect-ratio: 3 / 2; background: #ffffff; border: 1px solid rgba(11,13,14,0.1);">
+              <img src="uploads/IMG_2135.jpeg" alt="Sheznou" style="position: absolute; inset: 22px; width: calc(100% - 44px); height: calc(100% - 44px); object-fit: contain; display: block;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 16px; font-weight: 300;">Sheznou</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(11,13,14,0.45);" data-en="Furniture &amp; craft">Mobilier d’intérieur</span>
+            </div>
+          </div>
+          <div data-reveal="1" style="min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+            <div style="position: relative; min-width: 0; aspect-ratio: 3 / 2; background: #ffffff; border: 1px solid rgba(11,13,14,0.1);">
+              <img src="uploads/IMG_5436.png" alt="BudgIT Sénégal" style="position: absolute; inset: 22px; width: calc(100% - 44px); height: calc(100% - 44px); object-fit: contain; display: block;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span style="font-size: 16px; font-weight: 300;">BudgIT Sénégal</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(11,13,14,0.45);" data-en="Civic tech">Civic tech</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Autres services -->
+    <section style="position: relative; min-height: 640px; overflow: hidden; background: #0b0d0e;">
+      <div data-acc-media="1" style="position: absolute; inset: 0; background: repeating-linear-gradient(115deg, #1e2325 0 14px, #262c2e 14px 28px); transition: background 420ms ease;"></div>
+      <div style="position: absolute; left: 40px; bottom: 34px; z-index: 2;">
+        <span data-acc-media-caption="1" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">vidéo — tournage villa ngor</span>
+      </div>
+      <div style="position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); min-height: 640px;">
+        <div></div>
+        <div style="position: relative; padding: 60px 40px; display: flex; flex-direction: column; justify-content: center; gap: 34px;">
+          <div style="position: absolute; inset: 0; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to left, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to left, #000 0%, #000 55%, transparent 100%);"></div>
+          <div style="position: absolute; inset: 0; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to left, #000 0%, #000 28%, transparent 68%);"></div>
+          <div style="position: absolute; inset: 0; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to left, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to left, #000 0%, #000 8%, transparent 40%);"></div>
+          <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+          <div data-reveal="1" style="position: relative; display: flex; flex-direction: column; gap: 14px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;" data-en="05 — Also">05 — Aussi</div>
+            <h2 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; color: #eef1f2;" data-en="Other services">Autres services</h2>
+          </div>
+          <div data-acc-card="1" style="position: relative; display: flex; flex-direction: column;">
+            <div data-reveal="1" data-acc="1" data-acc-caption="vidéo — tournage villa ngor" data-acc-a="#1e2325" data-acc-b="#262c2e" style="border-top: 1px solid rgba(238,241,242,0.22);">
+              <button onClick="{{ toggleAcc }}" data-acc-btn="1" style="width: 100%; background: transparent; border: 0; padding: 20px 0; font: inherit; color: #eef1f2; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 20px; text-align: left;">
+                <span style="font-family: 'Saira Semi Condensed', sans-serif; font-size: clamp(19px, 2.1vw, 30px); font-weight: 400; letter-spacing: -0.02em;" data-en="Film &amp; motion">Vidéo &amp; motion</span>
+                <span style="display: flex; align-items: center; gap: 16px; flex-shrink: 0;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.6);" data-en="Shooting, editing, 3D">Tournage, montage, 3D</span>
+                  <span data-acc-icon="1" style="width: 13px; height: 13px; position: relative; transition: transform 500ms cubic-bezier(0.22,1,0.36,1);">
+                    <span style="position: absolute; top: 6px; left: 0; width: 13px; height: 1px; background: #eef1f2;"></span>
+                    <span data-acc-bar="1" style="position: absolute; top: 0; left: 6px; width: 1px; height: 13px; background: #eef1f2; transition: opacity 400ms ease;"></span>
+                  </span>
+                </span>
+              </button>
+              <div data-acc-panel="1" style="overflow: hidden; height: 0; opacity: 0; transition: height 520ms cubic-bezier(0.22,1,0.36,1), opacity 400ms ease;">
+                <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.65; font-weight: 300; color: rgba(238,241,242,0.78); text-wrap: pretty;" data-en="Films for architects, brands and product launches. We shoot on site, edit in-house, and add 3D when the building or object does not exist yet.">Films pour architectes, marques et lancements de produits. Nous tournons sur place, montons en interne, et ajoutons de la 3D quand le bâtiment ou l'objet n'existe pas encore.</p>
+              </div>
+            </div>
+            <div data-reveal="1" data-acc="1" data-acc-caption="charte — gamme baobab" data-acc-a="#1c2325" data-acc-b="#242b2d" style="border-top: 1px solid rgba(238,241,242,0.22);">
+              <button onClick="{{ toggleAcc }}" data-acc-btn="1" style="width: 100%; background: transparent; border: 0; padding: 20px 0; font: inherit; color: #eef1f2; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 20px; text-align: left;">
+                <span style="font-family: 'Saira Semi Condensed', sans-serif; font-size: clamp(19px, 2.1vw, 30px); font-weight: 400; letter-spacing: -0.02em;" data-en="Brand identity">Identité de marque</span>
+                <span style="display: flex; align-items: center; gap: 16px; flex-shrink: 0;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.6);" data-en="Logo, guidelines">Logo, charte</span>
+                  <span data-acc-icon="1" style="width: 13px; height: 13px; position: relative; transition: transform 500ms cubic-bezier(0.22,1,0.36,1);">
+                    <span style="position: absolute; top: 6px; left: 0; width: 13px; height: 1px; background: #eef1f2;"></span>
+                    <span data-acc-bar="1" style="position: absolute; top: 0; left: 6px; width: 1px; height: 13px; background: #eef1f2; transition: opacity 400ms ease;"></span>
+                  </span>
+                </span>
+              </button>
+              <div data-acc-panel="1" style="overflow: hidden; height: 0; opacity: 0; transition: height 520ms cubic-bezier(0.22,1,0.36,1), opacity 400ms ease;">
+                <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.65; font-weight: 300; color: rgba(238,241,242,0.78); text-wrap: pretty;" data-en="Naming, logo, typography, colour and the rules that hold them together. We deliver a guideline document plus the working files.">Naming, logo, typographie, couleurs et les règles qui les tiennent ensemble. Nous livrons une charte et les fichiers de travail.</p>
+              </div>
+            </div>
+            <div data-reveal="1" data-acc="1" data-acc-caption="photo — marché plateau, 7 h" data-acc-a="#222624" data-acc-b="#2a2f2c" style="border-top: 1px solid rgba(238,241,242,0.22); border-bottom: 1px solid rgba(238,241,242,0.22);">
+              <button onClick="{{ toggleAcc }}" data-acc-btn="1" style="width: 100%; background: transparent; border: 0; padding: 20px 0; font: inherit; color: #eef1f2; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 20px; text-align: left;">
+                <span style="font-family: 'Saira Semi Condensed', sans-serif; font-size: clamp(19px, 2.1vw, 30px); font-weight: 400; letter-spacing: -0.02em;" data-en="Photography">Photographie</span>
+                <span style="display: flex; align-items: center; gap: 16px; flex-shrink: 0;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(238,241,242,0.6);" data-en="Architecture, product">Architecture, produit</span>
+                  <span data-acc-icon="1" style="width: 13px; height: 13px; position: relative; transition: transform 500ms cubic-bezier(0.22,1,0.36,1);">
+                    <span style="position: absolute; top: 6px; left: 0; width: 13px; height: 1px; background: #eef1f2;"></span>
+                    <span data-acc-bar="1" style="position: absolute; top: 0; left: 6px; width: 1px; height: 13px; background: #eef1f2; transition: opacity 400ms ease;"></span>
+                  </span>
+                </span>
+              </button>
+              <div data-acc-panel="1" style="overflow: hidden; height: 0; opacity: 0; transition: height 520ms cubic-bezier(0.22,1,0.36,1), opacity 400ms ease;">
+                <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.65; font-weight: 300; color: rgba(238,241,242,0.78); text-wrap: pretty;" data-en="Buildings, interiors and objects, photographed in natural light. Reportage during construction, and a full set once the project is delivered.">Bâtiments, intérieurs et objets, photographiés en lumière naturelle. Reportage pendant le chantier, et une série complète à la livraison.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Créons ensemble -->
+    <section data-light="1" style="padding: 130px 40px 140px; background: #eef1f2; border-top: 1px solid rgba(11,13,14,0.12);">
+      <div data-reveal="1" style="display: flex; flex-direction: column; align-items: flex-start; gap: 34px; max-width: 900px;">
+        <h2 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 400; font-size: clamp(34px, 6vw, 92px); line-height: 1; letter-spacing: -0.035em;" data-en="Let's build together">Créons ensemble</h2>
+        <p style="margin: 0; max-width: 480px; font-size: 17px; line-height: 1.6; font-weight: 300; color: rgba(11,13,14,0.68); text-wrap: pretty;" data-en="A site, an object, a screen. Tell us where you are starting from.">Un terrain, un objet, un écran. Dites-nous d'où vous partez.</p>
+        <a href="#contact" onClick="{{ goContact }}" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #eef1f2; background: #0b0d0e; padding: 17px 34px; border-radius: 999px; transition: background 260ms ease;" style-hover="background: #0a5a70; color: #eef1f2;" data-en="Contact us">Nous contacter</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══ PROJET ══ -->
+  <main data-screen="project" data-light="1" style="display: none; padding: 150px 40px 100px;">
+    <div style="display: flex; flex-direction: column; gap: 22px; max-width: 1100px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #0a5a70;">Architecture — Dakar — 2025</div>
+      <h1 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 400; font-size: clamp(40px, 7vw, 108px); line-height: 0.95; letter-spacing: -0.035em;">Villa Ngor</h1>
+      <p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.6; font-weight: 300; color: rgba(11,13,14,0.68);" data-en="A 320 m² house facing the ocean. Thick walls, deep openings, a courtyard that runs the air through the plan.">Une maison de 320 m² face à l'océan. Des murs épais, des ouvertures profondes, une cour qui fait traverser l'air dans tout le plan.</p>
+    </div>
+    <div data-reveal="1" style="margin-top: 60px; aspect-ratio: 16 / 9; background: repeating-linear-gradient(115deg, #1e2325 0 14px, #262c2e 14px 28px); display: flex; align-items: center; justify-content: center;">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #a7d3dd;">image principale — 3000×1688</span>
+    </div>
+    <div style="margin-top: 70px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 40px; border-top: 1px solid rgba(11,13,14,0.12); padding-top: 34px;">
+      <div data-reveal="1" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.45);">Client</span><span style="font-size: 17px; font-weight: 300;" data-en="Private — M. &amp; Mme Fall">Privé — M. et Mme Fall</span></div>
+      <div data-reveal="1" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.45);">Site</span><span style="font-size: 17px; font-weight: 300;" data-en="Ngor, Dakar">Ngor, Dakar</span></div>
+      <div data-reveal="1" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.45);">Surface</span><span style="font-size: 17px; font-weight: 300;">320 m²</span></div>
+      <div data-reveal="1" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.45);" data-en="Status">Statut</span><span style="font-size: 17px; font-weight: 300;" data-en="Delivered">Livré</span></div>
+      <div data-reveal="1" style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.45);" data-en="Team">Équipe</span><span style="font-size: 17px; font-weight: 300;">Missal Studio</span></div>
+    </div>
+    <div style="margin-top: 60px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+      <div data-reveal="1" style="aspect-ratio: 3 / 4; background: repeating-linear-gradient(115deg, #1e2325 0 12px, #262c2e 12px 24px); display: flex; align-items: flex-end; padding: 16px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">détail — patio</span></div>
+      <div data-reveal="1" style="aspect-ratio: 3 / 4; background: repeating-linear-gradient(115deg, #1c2325 0 12px, #242b2d 12px 24px); display: flex; align-items: flex-end; padding: 16px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">détail — façade</span></div>
+      <div data-reveal="1" style="aspect-ratio: 3 / 4; background: repeating-linear-gradient(115deg, #222624 0 12px, #2a2f2c 12px 24px); display: flex; align-items: flex-end; padding: 16px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">plan — R+1</span></div>
+    </div>
+    <a href="#top" onClick="{{ goHome }}" style="display: inline-block; margin-top: 70px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; border-bottom: 1px solid rgba(11,13,14,0.3); padding-bottom: 4px;" data-en="← All projects">← Tous les projets</a>
+  </main>
+
+  <!-- ══ STUDIO ══ -->
+  <main data-screen="studio" data-light="1" style="display: none; padding: 150px 40px 110px;">
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 60px; align-items: start;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #0a5a70;" data-en="Studio">Le studio</div>
+      <div style="display: flex; flex-direction: column; gap: 34px;">
+        <h1 style="margin: 0; font-weight: 200; font-size: clamp(30px, 4vw, 60px); line-height: 1.12; letter-spacing: -0.03em; text-wrap: pretty;" data-en="Missal Studio is a Dakar-based studio working across architecture, digital products and industrial design.">Missal Studio est un studio basé à Dakar, qui travaille l'architecture, le produit numérique et le design industriel.</h1>
+        <p style="margin: 0; max-width: 620px; font-size: 17px; line-height: 1.65; font-weight: 300; color: rgba(11,13,14,0.68);" data-en="Founded in 2019. Nine people: architects, designers, developers. We keep every discipline in the same room, which is why a project rarely stops at one of them.">Fondé en 2019. Neuf personnes : architectes, designers, développeurs. Nous gardons toutes les disciplines dans la même pièce, c'est pourquoi un projet s'arrête rarement à l'une d'elles.</p>
+      </div>
+    </div>
+    <div style="margin-top: 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border-top: 1px solid rgba(11,13,14,0.12); padding-top: 34px;">
+      <div data-reveal="1" style="display: flex; align-items: center; gap: 20px; padding-right: 24px;">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#0a5a70" stroke-width="1.4" stroke-linecap="square" style="width: 50px; height: 50px"><rect x="3.5" y="5.5" width="17" height="15"></rect><path d="M3.5 10.5h17M8 3.5v4M16 3.5v4"></path></svg>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: clamp(30px, 3.6vw, 52px); font-weight: 100; letter-spacing: -0.03em; line-height: 1; font-family: Saira Semi Condensed">2019</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);" data-en="Founded">Fondation</span>
+        </div>
+      </div>
+      <div data-reveal="1" style="display: flex; align-items: center; gap: 20px; padding: 0 24px; border-left: 1px solid rgba(11,13,14,0.18);">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#0a5a70" stroke-width="1.4" stroke-linecap="square" style="width: 50px; height: 50px"><path d="M3.5 20.5v-9l8.5-7 8.5 7v9z"></path><path d="M9.5 20.5v-6h5v6"></path></svg>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: clamp(30px, 3.6vw, 52px); font-weight: 200; letter-spacing: -0.03em; line-height: 1; font-family: Saira Semi Condensed">41</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);" data-en="Projects delivered">Projets livrés</span>
+        </div>
+      </div>
+      <div data-reveal="1" style="display: flex; align-items: center; gap: 20px; padding: 0 24px; border-left: 1px solid rgba(11,13,14,0.18);">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#0a5a70" stroke-width="1.4" stroke-linecap="square" style="height: 50px; width: 50px"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M2.5 20.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16 5.4a3.5 3.5 0 0 1 0 6.2M18 14.9c2.1.7 3.5 2.7 3.5 5.6"></path></svg>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: clamp(30px, 3.6vw, 52px); font-weight: 200; letter-spacing: -0.03em; line-height: 1; font-family: Saira Semi Condensed">9</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);" data-en="People">Personnes</span>
+        </div>
+      </div>
+      <div data-reveal="1" style="display: flex; align-items: center; gap: 20px; padding: 0 24px; border-left: 1px solid rgba(11,13,14,0.18);">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#0a5a70" stroke-width="1.4" stroke-linecap="square" style="height: 50px; width: 50px"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"></path></svg>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: clamp(30px, 3.6vw, 52px); font-weight: 200; letter-spacing: -0.03em; line-height: 1; font-family: Saira Semi Condensed">4</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);" data-en="Countries">Pays</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px;">
+      <div data-reveal="1" style="border-radius: 18px; box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+        <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 18px; background: #0b0d0e;">
+          <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: 16px 16px 34px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: linear-gradient(to bottom, rgba(11,13,14,0.78) 0%, rgba(11,13,14,0.42) 55%, rgba(11,13,14,0) 100%);"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2;" data-en="Founder, architect">Fondateur, architecte</span>
+            <button type="button" onClick="{{ openMailer }}" data-mailer="1" data-m-name="Badara Diaw" data-m-first="Badara" data-m-last="Diaw" data-m-photo="uploads/badara-diaw.jpeg" data-m-role="Fondateur, architecte" data-m-mail="badara.diaw@missalpro.com" data-m-a="#1e2325" data-m-b="#262c2e" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: #eef1f2; border: 1px solid #eef1f2; border-radius: 999px; padding: 9px 13px; flex-shrink: 0; cursor: pointer; transition: background 260ms ease, color 260ms ease;" style-hover="background: #0a5a70; border-color: #0a5a70; color: #eef1f2;" aria-label="Contacter"><span style="font-family: Archivo, sans-serif; font-size: 14px;">&#8594;</span></button></div>
+          <img src="uploads/badara-diaw.jpeg" alt="Badara Diaw" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block;">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px; color: #eef1f2;">
+            <span style="font-size: 20px; letter-spacing: -0.01em;"><span style="font-weight: 200; text-transform: uppercase; letter-spacing: 2px; font-size: 18px">Badara</span> <span style="font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 18px">Diaw</span></span>
+            <div style="height: 1px; background: rgba(238,241,242,0.3);"></div>
+            <a href="mailto:badara.diaw@missalpro.com" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: rgba(238,241,242,0.9);">badara.diaw@missalpro.com</a>
+          </div>
+        </div>
+      </div>
+      <div data-reveal="1" style="border-radius: 18px; box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+        <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 18px; background: repeating-linear-gradient(115deg, #1c2325 0 12px, #242b2d 12px 24px);">
+          <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: 16px 16px 34px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: linear-gradient(to bottom, rgba(11,13,14,0.78) 0%, rgba(11,13,14,0.42) 55%, rgba(11,13,14,0) 100%);"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2;" data-en="Design director">Directrice design</span>
+            <button type="button" onClick="{{ openMailer }}" data-mailer="1" data-m-name="Fatou Diop" data-m-first="Fatou" data-m-last="Diop" data-m-role="Directrice design" data-m-mail="fatou.diop@missalpro.com" data-m-a="#1c2325" data-m-b="#242b2d" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: #eef1f2; border: 1px solid #eef1f2; border-radius: 999px; padding: 9px 13px; flex-shrink: 0; cursor: pointer; transition: background 260ms ease, color 260ms ease;" style-hover="background: #0a5a70; border-color: #0a5a70; color: #eef1f2;" aria-label="Contacter"><span style="font-family: Archivo, sans-serif; font-size: 14px;">&#8594;</span></button></div>
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">portrait</span></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px; color: #eef1f2;">
+            <span style="font-size: 20px; letter-spacing: -0.01em;"><span style="font-weight: 200; text-transform: uppercase; letter-spacing: 2px; font-size: 18px">Hawa</span> <span style="font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 18px">Kome</span></span>
+            <div style="height: 1px; background: rgba(238,241,242,0.3);"></div>
+            <a href="mailto:fatou.diop@missalpro.com" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: rgba(238,241,242,0.9);">fatou.diop@missalpro.com</a>
+          </div>
+        </div>
+      </div>
+      <div data-reveal="1" style="border-radius: 18px; box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+        <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 18px; background: repeating-linear-gradient(115deg, #222624 0 12px, #2a2f2c 12px 24px);">
+          <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: 16px 16px 34px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: linear-gradient(to bottom, rgba(11,13,14,0.78) 0%, rgba(11,13,14,0.42) 55%, rgba(11,13,14,0) 100%);"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2;" data-en="Lead product">Lead produit</span>
+            <button type="button" onClick="{{ openMailer }}" data-mailer="1" data-m-name="Ibrahima Ndiaye" data-m-first="Ibrahima" data-m-last="Ndiaye" data-m-role="Lead produit" data-m-mail="ibrahima.ndiaye@missalpro.com" data-m-a="#222624" data-m-b="#2a2f2c" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: #eef1f2; border: 1px solid #eef1f2; border-radius: 999px; padding: 9px 13px; flex-shrink: 0; cursor: pointer; transition: background 260ms ease, color 260ms ease;" style-hover="background: #0a5a70; border-color: #0a5a70; color: #eef1f2;" aria-label="Contacter"><span style="font-family: Archivo, sans-serif; font-size: 14px;">&#8594;</span></button></div>
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">portrait</span></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px; color: #eef1f2;">
+            <span style="font-size: 20px; letter-spacing: -0.01em;"><span style="font-weight: 200; text-transform: uppercase; letter-spacing: 2px; font-size: 18px">Alamine</span> <span style="font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 18px">Diaw</span></span>
+            <div style="height: 1px; background: rgba(238,241,242,0.3);"></div>
+            <a href="mailto:ibrahima.ndiaye@missalpro.com" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: rgba(238,241,242,0.9);">ibrahima.ndiaye@missalpro.com</a>
+          </div>
+        </div>
+      </div>
+      <div data-reveal="1" style="border-radius: 18px; box-shadow: 0 22px 50px -28px rgba(11,13,14,0.35);">
+        <div style="position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 18px; background: repeating-linear-gradient(115deg, #202628 0 12px, #282e30 12px 24px);">
+          <div style="position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: 16px 16px 34px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: linear-gradient(to bottom, rgba(11,13,14,0.78) 0%, rgba(11,13,14,0.42) 55%, rgba(11,13,14,0) 100%);"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #eef1f2;" data-en="Industrial design">Design industriel</span>
+            <button type="button" onClick="{{ openMailer }}" data-mailer="1" data-m-name="Aïssatou Bâ" data-m-first="Aïssatou" data-m-last="Bâ" data-m-role="Design industriel" data-m-mail="aissatou.ba@missalpro.com" data-m-a="#202628" data-m-b="#282e30" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: #eef1f2; border: 1px solid #eef1f2; border-radius: 999px; padding: 9px 13px; flex-shrink: 0; cursor: pointer; transition: background 260ms ease, color 260ms ease;" style-hover="background: #0a5a70; border-color: #0a5a70; color: #eef1f2;" aria-label="Contacter"><span style="font-family: Archivo, sans-serif; font-size: 14px;">&#8594;</span></button></div>
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #a7d3dd;">portrait</span></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 55%, transparent 100%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, transparent 68%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px); mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 8%, transparent 40%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none; background: linear-gradient(to top, rgba(11,13,14,0.7) 0%, rgba(11,13,14,0.34) 46%, rgba(11,13,14,0) 100%);"></div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; flex-direction: column; gap: 10px; color: #eef1f2;">
+            <span style="font-size: 20px; letter-spacing: -0.01em;"><span style="font-weight: 200; text-transform: uppercase; letter-spacing: 2px; font-size: 18px">Aïssatou</span> <span style="font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 18px">Bâ</span></span>
+            <div style="height: 1px; background: rgba(238,241,242,0.3);"></div>
+            <a href="mailto:aissatou.ba@missalpro.com" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: rgba(238,241,242,0.9);">aissatou.ba@missalpro.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ══ CONTACT ══ -->
+  <main data-screen="contact" data-light="1" style="display: none; min-height: 100vh; padding: 160px 40px 70px; flex-direction: column; justify-content: space-between;">
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 60px; align-items: start;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #0a5a70;" data-en="Get in touch">Prendre contact</div>
+      <div style="display: flex; flex-direction: column; gap: 46px;">
+        <h1 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 400; font-size: clamp(30px, 4.4vw, 66px); line-height: 1.08; letter-spacing: -0.03em; text-wrap: pretty;" data-en="Tell us about the project.">Parlez-nous du projet.</h1>
+        <div style="display: flex; flex-direction: column; gap: 26px;">
+          <a href="mailto:Services@missalpro.com" style="font-size: clamp(20px, 2.4vw, 34px); font-weight: 200; letter-spacing: -0.02em; border-bottom: 1px solid rgba(11,13,14,0.25); padding-bottom: 8px; width: fit-content;">Services@missalpro.com</a>
+          <a href="tel:+221775447082" style="font-size: clamp(20px, 2.4vw, 34px); font-weight: 200; letter-spacing: -0.02em; border-bottom: 1px solid rgba(11,13,14,0.25); padding-bottom: 8px; width: fit-content;">+221 77 544 70 82</a>
+        </div>
+        <div style="display: flex; gap: 26px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;">
+          <a href="#" style="border-bottom: 1px solid rgba(11,13,14,0.22); padding-bottom: 3px;">YouTube</a>
+          <a href="#" style="border-bottom: 1px solid rgba(11,13,14,0.22); padding-bottom: 3px;">X</a>
+        </div>
+
+        <form data-form="1" onSubmit="{{ submitForm }}" novalidate="novalidate" style="display: flex; flex-direction: column; gap: 30px; max-width: 620px; margin-top: 10px; border-top: 1px solid rgba(11,13,14,0.16); padding-top: 44px;">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <h2 style="margin: 0; font-family: 'Saira Semi Condensed', sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 42px); line-height: 1.05; letter-spacing: -0.03em;" data-en="Write to us">Nous écrire</h2>
+            <p style="margin: 0; font-size: 15px; line-height: 1.55; font-weight: 300; color: rgba(11,13,14,0.62);" data-en="You will get a reply within 5 minutes.">Vous recevrez une réponse dans 5 mn.</p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 26px;">
+            <label style="display: flex; flex-direction: column; gap: 9px;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);" data-en="Name">Nom</span>
+              <input data-field="name" name="name" type="text" placeholder="Badara Diaw" style="font-family: Archivo, sans-serif; font-size: 16px; font-weight: 300; color: #0b0d0e; background: rgba(11,13,14,0.05); border: 1px solid rgba(11,13,14,0.14); padding: 14px 15px; outline: none; transition: border-color 250ms ease, background 250ms ease;" style-focus="border-color: #0a5a70; background: rgba(10,90,112,0.06);">
+              <span data-error="name" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+            </label>
+            <label style="display: flex; flex-direction: column; gap: 9px;">
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);">Email</span>
+              <input data-field="email" name="email" type="email" placeholder="vous@exemple.com" style="font-family: Archivo, sans-serif; font-size: 16px; font-weight: 300; color: #0b0d0e; background: rgba(11,13,14,0.05); border: 1px solid rgba(11,13,14,0.14); padding: 14px 15px; outline: none; transition: border-color 250ms ease, background 250ms ease;" style-focus="border-color: #0a5a70; background: rgba(10,90,112,0.06);">
+              <span data-error="email" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+            </label>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);" data-en="Subject">Objet</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" onClick="{{ pickSubject }}" data-subject="devis" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: transparent; border: 1px solid rgba(11,13,14,0.22); border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background 250ms ease, color 250ms ease, border-color 250ms ease;" style-hover="border-color: #0a5a70;" data-en="Quote">Devis</button>
+              <button type="button" onClick="{{ pickSubject }}" data-subject="collaboration" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: transparent; border: 1px solid rgba(11,13,14,0.22); border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background 250ms ease, color 250ms ease, border-color 250ms ease;" style-hover="border-color: #0a5a70;">Collaboration</button>
+              <button type="button" onClick="{{ pickSubject }}" data-subject="autre" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: transparent; border: 1px solid rgba(11,13,14,0.22); border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background 250ms ease, color 250ms ease, border-color 250ms ease;" style-hover="border-color: #0a5a70;" data-en="Other">Autre</button>
+            </div>
+            <span data-error="subject" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+            <div data-other-wrap="1" style="overflow: hidden; height: 0; opacity: 0; transition: height 420ms cubic-bezier(0.22,1,0.36,1), opacity 320ms ease;">
+              <div style="display: flex; flex-direction: column; gap: 9px; padding-top: 6px;">
+                <input data-field="other" name="other" type="text" placeholder="Précisez l'objet" style="font-family: Archivo, sans-serif; font-size: 16px; font-weight: 300; color: #0b0d0e; background: rgba(11,13,14,0.05); border: 1px solid rgba(11,13,14,0.14); padding: 14px 15px; outline: none; transition: border-color 250ms ease, background 250ms ease;" style-focus="border-color: #0a5a70; background: rgba(10,90,112,0.06);">
+                <span data-error="other" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+              </div>
+            </div>
+          </div>
+
+          <label style="display: flex; flex-direction: column; gap: 9px;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);">Message</span>
+            <textarea data-field="message" name="message" rows="4" placeholder="Le projet, le lieu, le calendrier." style="font-family: Archivo, sans-serif; font-size: 16px; font-weight: 300; line-height: 1.55; color: #0b0d0e; background: rgba(11,13,14,0.05); border: 1px solid rgba(11,13,14,0.14); padding: 14px 15px; outline: none; resize: vertical; transition: border-color 250ms ease, background 250ms ease;" style-focus="border-color: #0a5a70; background: rgba(10,90,112,0.06);"></textarea>
+            <span data-error="message" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+          </label>
+
+          <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
+            <button type="submit" data-submit="1" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #eef1f2; background: #0b0d0e; border: 1px solid #0b0d0e; border-radius: 999px; padding: 15px 30px; cursor: pointer; transition: background 250ms ease, color 250ms ease;" style-hover="background: #0a5a70; border-color: #0a5a70;" data-en="Send">Envoyer</button>
+            <span data-status="1" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0a5a70; opacity: 0; transition: opacity 320ms ease;"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div style="margin-top: 80px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.45);">Dakar, Sénégal</div>
+  </main>
+
+  <div data-modal="1" style="position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 28px;">
+    <div data-modal-veil="1" onClick="{{ closeMailer }}" style="position: absolute; inset: 0; background: rgba(11,13,14,0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity 320ms ease;"></div>
+    <div data-modal-card="1" style="position: relative; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #eef1f2; padding: 40px; opacity: 0; transform: translateY(20px) scale(0.98); transition: opacity 380ms cubic-bezier(0.22,1,0.36,1), transform 380ms cubic-bezier(0.22,1,0.36,1); box-shadow: 0 40px 90px -40px rgba(11,13,14,0.6);">
+      <button type="button" onClick="{{ closeMailer }}" aria-label="Fermer" style="position: absolute; top: 20px; right: 20px; width: 34px; height: 34px; background: transparent; border: 1px solid rgba(11,13,14,0.22); border-radius: 50%; color: #0b0d0e; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1; cursor: pointer; transition: border-color 240ms ease, color 240ms ease;" style-hover="border-color: #0a5a70; color: #0a5a70;">×</button>
+
+      <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 30px;">
+        <div data-m-avatar="1" style="width: 74px; height: 74px; border-radius: 50%; overflow: hidden; flex-shrink: 0; position: relative; background: repeating-linear-gradient(115deg, #1e2325 0 8px, #262c2e 8px 16px);">
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; color: #a7d3dd;">photo</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+          <span data-m-title="1" style="font-size: 21px; letter-spacing: -0.01em;"></span>
+          <span data-m-sub="1" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(11,13,14,0.55);"></span>
+          <span data-m-mail-label="1" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #0a5a70;"></span>
+        </div>
+      </div>
+
+      <form data-mform="1" onSubmit="{{ submitMailer }}" novalidate="novalidate" style="display: flex; flex-direction: column; gap: 26px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px;">
+          <label style="display: flex; flex-direction: column; gap: 9px;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);" data-en="Name">Nom</span>
+            <input data-mfield="name" type="text" placeholder="Badara Diaw" style="font-family: Archivo, sans-serif; font-size: 16px; font-weight: 300; color: #0b0d0e; background: rgba(11,13,14,0.05); border: 1px solid rgba(11,13,14,0.14); padding: 14px 15px; outline: none; transition: border-color 250ms ease, background 250ms ease;" style-focus="border-color: #0a5a70; background: rgba(10,90,112,0.06);">
+            <span data-merror="name" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 9px;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);">Email</span>
+            <input data-mfield="email" type="email" placeholder="vous@exemple.com" style="font-family: Archivo, sans-serif; font-size: 16px; font-weight: 300; color: #0b0d0e; background: rgba(11,13,14,0.05); border: 1px solid rgba(11,13,14,0.14); padding: 14px 15px; outline: none; transition: border-color 250ms ease, background 250ms ease;" style-focus="border-color: #0a5a70; background: rgba(10,90,112,0.06);">
+            <span data-merror="email" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+          </label>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);" data-en="Subject">Objet</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" onClick="{{ pickMSubject }}" data-msubject="devis" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: transparent; border: 1px solid rgba(11,13,14,0.22); border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background 250ms ease, color 250ms ease, border-color 250ms ease;" style-hover="border-color: #0a5a70;" data-en="Quote">Devis</button>
+            <button type="button" onClick="{{ pickMSubject }}" data-msubject="collaboration" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: transparent; border: 1px solid rgba(11,13,14,0.22); border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background 250ms ease, color 250ms ease, border-color 250ms ease;" style-hover="border-color: #0a5a70;">Collaboration</button>
+            <button type="button" onClick="{{ pickMSubject }}" data-msubject="autre" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0b0d0e; background: transparent; border: 1px solid rgba(11,13,14,0.22); border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background 250ms ease, color 250ms ease, border-color 250ms ease;" style-hover="border-color: #0a5a70;" data-en="Other">Autre</button>
+          </div>
+          <span data-merror="subject" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+          <div data-mother-wrap="1" style="overflow: hidden; height: 0; opacity: 0; transition: height 420ms cubic-bezier(0.22,1,0.36,1), opacity 320ms ease;">
+            <div style="display: flex; flex-direction: column; gap: 9px; padding-top: 6px;">
+              <input data-mfield="other" type="text" placeholder="Précisez l'objet" style="font-family: Archivo, sans-serif; font-size: 16px; font-weight: 300; color: #0b0d0e; background: rgba(11,13,14,0.05); border: 1px solid rgba(11,13,14,0.14); padding: 14px 15px; outline: none; transition: border-color 250ms ease, background 250ms ease;" style-focus="border-color: #0a5a70; background: rgba(10,90,112,0.06);">
+              <span data-merror="other" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+            </div>
+          </div>
+        </div>
+
+        <label style="display: flex; flex-direction: column; gap: 9px;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.5);">Message</span>
+          <textarea data-mfield="message" rows="4" placeholder="Le projet, le lieu, le calendrier." style="font-family: Archivo, sans-serif; font-size: 16px; font-weight: 300; line-height: 1.55; color: #0b0d0e; background: rgba(11,13,14,0.05); border: 1px solid rgba(11,13,14,0.14); padding: 14px 15px; outline: none; resize: vertical; transition: border-color 250ms ease, background 250ms ease;" style-focus="border-color: #0a5a70; background: rgba(10,90,112,0.06);"></textarea>
+          <span data-merror="message" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #b03a2e; min-height: 12px;"></span>
+        </label>
+
+        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+          <button type="submit" data-msubmit="1" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #eef1f2; background: #0b0d0e; border: 1px solid #0b0d0e; border-radius: 999px; padding: 15px 30px; cursor: pointer; transition: background 250ms ease;" style-hover="background: #0a5a70; border-color: #0a5a70;" data-en="Send">Envoyer</button>
+          <span data-mstatus="1" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #0a5a70; opacity: 0; transition: opacity 320ms ease;"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer style="padding: 34px 40px; border-top: 1px solid rgba(11,13,14,0.12); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(11,13,14,0.45);">
+    <span>© 2026 Missal Studio</span>
+    <div style="display: flex; gap: 24px;">
+      <a href="mailto:Services@missalpro.com">Services@missalpro.com</a>
+      <a href="tel:+221775447082">+221 77 544 70 82</a>
+      <span>Dakar</span>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this.lang = 'fr';
+    this.onScroll = this.onScroll.bind(this);
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    this.initDrag();
+    this.initReveal();
+    requestAnimationFrame(this.onScroll);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    if (this.io) this.io.disconnect();
+  }
+  initReveal() {
+    const groups = new Map();
+    this.io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        const parent = el.parentElement;
+        if (!groups.has(parent)) groups.set(parent, 0);
+        const i = groups.get(parent);
+        groups.set(parent, i + 1);
+        el.style.transitionDelay = Math.min(i, 5) * 90 + 'ms';
+        el.classList.add('in');
+        this.io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => this.io.observe(el));
+  }
+  initDrag() {
+    const hs = document.querySelector('[data-hscroll]');
+    if (!hs) return;
+    let down = false, sx = 0, sl = 0;
+    hs.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sl = hs.scrollLeft; hs.style.cursor = 'grabbing'; });
+    window.addEventListener('pointerup', () => { down = false; hs.style.cursor = 'grab'; });
+    hs.addEventListener('pointermove', e => { if (down) hs.scrollLeft = sl - (e.clientX - sx); });
+  }
+  onScroll() {
+    const y = window.scrollY, vh = window.innerHeight;
+    const header = document.querySelector('[data-header]');
+    const logo = document.querySelector('[data-logo]');
+    let light = false;
+    document.querySelectorAll('[data-light]').forEach(el => {
+      if (el.offsetParent === null) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < 56 && r.bottom > 0) light = true;
+    });
+    if (header) {
+      const solid = y > 40;
+      header.style.background = solid ? (light ? 'rgba(238,241,242,0.9)' : 'rgba(11,13,14,0.72)') : 'transparent';
+      header.style.backdropFilter = solid ? 'blur(14px)' : 'none';
+      header.style.padding = solid ? '14px 40px' : '22px 40px';
+      header.style.borderBottomColor = solid ? (light ? 'rgba(11,13,14,0.12)' : 'rgba(238,241,242,0.12)') : 'transparent';
+      header.style.color = light ? '#0b0d0e' : '#eef1f2';
+      if (logo) logo.style.filter = light ? 'none' : 'brightness(0) invert(1)';
+    }
+    const hero = document.querySelector('[data-heroslot]');
+    const heroInner = document.querySelector('[data-heroinner]');
+    if (hero) {
+      const p = Math.min(1, y / vh);
+      hero.style.transform = 'scale(' + (1 + p * 0.16) + ')';
+      if (heroInner) { heroInner.style.opacity = String(1 - p * 1.15); heroInner.style.transform = 'translateY(' + (-p * 40) + 'px)'; }
+    }
+    document.querySelectorAll('[data-scroll-section]').forEach(sec => {
+      const r = sec.getBoundingClientRect();
+      const stage = sec.querySelector('[data-stage]');
+      const cap = sec.querySelector('[data-caption]');
+      // grows from the moment the section enters the viewport until it is pinned
+      const grow = Math.max(0, Math.min(1, (vh - r.top) / vh));
+      // shrinks back as the section releases at the bottom
+      const out = Math.max(0, Math.min(1, (vh * 1.25 - r.bottom) / (vh * 1.25)));
+      const s = 0.62 + grow * 0.38 - out * 0.24;
+      if (stage) {
+        stage.style.transform = 'scale(' + s + ')';
+        stage.style.borderRadius = (20 - Math.min(grow, 1 - out) * 20) + 'px';
+      }
+      if (cap) {
+        const fade = Math.min(Math.max(0, (grow - 0.45) / 0.4), Math.max(0, 1 - out / 0.5));
+        cap.style.opacity = String(fade);
+        cap.style.transform = 'translateY(' + (1 - fade) * 26 + 'px)';
+      }
+    });
+  }
+  toggleAcc(e) {
+    const item = e.currentTarget.closest('[data-acc]');
+    const panel = item.querySelector('[data-acc-panel]');
+    const icon = item.querySelector('[data-acc-icon]');
+    const bar = item.querySelector('[data-acc-bar]');
+    const open = item.getAttribute('data-open') === '1';
+    document.querySelectorAll('[data-acc][data-open="1"]').forEach(other => {
+      if (other === item) return;
+      other.removeAttribute('data-open');
+      const p = other.querySelector('[data-acc-panel]');
+      p.style.height = '0px';
+      p.style.opacity = '0';
+      other.querySelector('[data-acc-icon]').style.transform = 'rotate(0deg)';
+      other.querySelector('[data-acc-bar]').style.opacity = '1';
+    });
+    if (open) {
+      item.removeAttribute('data-open');
+      panel.style.height = '0px';
+      panel.style.opacity = '0';
+      icon.style.transform = 'rotate(0deg)';
+      bar.style.opacity = '1';
+    } else {
+      item.setAttribute('data-open', '1');
+      panel.style.height = panel.scrollHeight + 'px';
+      panel.style.opacity = '1';
+      icon.style.transform = 'rotate(180deg)';
+      bar.style.opacity = '0';
+      const host = item.closest('section') || item.closest('[data-acc-card]');
+      const media = host && host.querySelector('[data-acc-media]');
+      if (media) {
+        media.style.background = 'repeating-linear-gradient(115deg, ' + item.getAttribute('data-acc-a') + ' 0 14px, ' + item.getAttribute('data-acc-b') + ' 14px 28px)';
+        const capEl = host.querySelector('[data-acc-media-caption]');
+        if (capEl) capEl.textContent = item.getAttribute('data-acc-caption');
+      }
+    }
+  }
+
+  pickMedia(e) {
+    const btn = e.currentTarget;
+    const sec = btn.closest('[data-scroll-section]');
+    const slot = sec.querySelector('[data-mediaslot]');
+    const cap = slot.querySelector('[data-media-caption-el]');
+    const active = btn.getAttribute('data-active') === '1';
+    sec.querySelectorAll('[data-media]').forEach(b => {
+      b.removeAttribute('data-active');
+      b.style.background = 'transparent';
+      b.style.color = '#eef1f2';
+      b.style.borderColor = 'rgba(238,241,242,0.32)';
+    });
+    if (active) { slot.style.opacity = '0'; return; }
+    btn.setAttribute('data-active', '1');
+    btn.style.background = '#eef1f2';
+    btn.style.color = '#0b0d0e';
+    btn.style.borderColor = '#eef1f2';
+    const a = btn.getAttribute('data-media-a'), b2 = btn.getAttribute('data-media-b');
+    slot.style.opacity = '0';
+    setTimeout(() => {
+      slot.style.background = 'repeating-linear-gradient(115deg, ' + a + ' 0 14px, ' + b2 + ' 14px 28px)';
+      cap.textContent = btn.getAttribute('data-media-caption');
+      slot.style.opacity = '1';
+    }, 180);
+  }
+  openMailer(e) {
+    const b = e.currentTarget;
+    this.mailer = {
+      name: b.getAttribute('data-m-name'),
+      first: b.getAttribute('data-m-first'),
+      last: b.getAttribute('data-m-last'),
+      role: b.getAttribute('data-m-role'),
+      mail: b.getAttribute('data-m-mail')
+    };
+    const modal = document.querySelector('[data-modal]');
+    const av = modal.querySelector('[data-m-avatar]');
+    const photo = b.getAttribute('data-m-photo');
+    av.style.background = photo
+      ? 'url(' + photo + ') center 18% / cover no-repeat'
+      : 'repeating-linear-gradient(115deg, ' + b.getAttribute('data-m-a') + ' 0 8px, ' + b.getAttribute('data-m-b') + ' 8px 16px)';
+    const ph = av.firstElementChild;
+    if (ph) ph.style.display = photo ? 'none' : 'flex';
+    modal.querySelector('[data-m-title]').innerHTML = '<span style="font-weight:200">' + this.mailer.first + '</span> <span style="font-weight:600">' + this.mailer.last + '</span>';
+    modal.querySelector('[data-m-sub]').textContent = this.mailer.role;
+    modal.querySelector('[data-m-mail-label]').textContent = this.mailer.mail;
+    this.resetMailer();
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      modal.querySelector('[data-modal-veil]').style.opacity = '1';
+      const card = modal.querySelector('[data-modal-card]');
+      card.style.opacity = '1';
+      card.style.transform = 'none';
+    });
+    if (!this.escBound) {
+      this.escBound = true;
+      document.addEventListener('keydown', ev => { if (ev.key === 'Escape') this.closeMailer(); });
+    }
+  }
+  closeMailer() {
+    const modal = document.querySelector('[data-modal]');
+    if (!modal || modal.style.display === 'none') return;
+    modal.querySelector('[data-modal-veil]').style.opacity = '0';
+    const card = modal.querySelector('[data-modal-card]');
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px) scale(0.98)';
+    document.body.style.overflow = '';
+    setTimeout(() => { modal.style.display = 'none'; }, 340);
+  }
+  resetMailer() {
+    this.msubject = null;
+    document.querySelector('[data-mform]').reset();
+    document.querySelectorAll('[data-merror]').forEach(el => { el.textContent = ''; });
+    document.querySelectorAll('[data-mfield]').forEach(el => { el.style.borderColor = 'rgba(11,13,14,0.14)'; });
+    document.querySelectorAll('[data-msubject]').forEach(b => {
+      b.style.background = 'transparent'; b.style.color = '#0b0d0e'; b.style.borderColor = 'rgba(11,13,14,0.22)';
+    });
+    const wrap = document.querySelector('[data-mother-wrap]');
+    wrap.style.height = '0px'; wrap.style.opacity = '0';
+    const st = document.querySelector('[data-mstatus]');
+    st.style.opacity = '0'; st.textContent = '';
+  }
+  pickMSubject(e) {
+    const btn = e.currentTarget;
+    this.msubject = btn.getAttribute('data-msubject');
+    document.querySelectorAll('[data-msubject]').forEach(b => {
+      const on = b === btn;
+      b.style.background = on ? '#0b0d0e' : 'transparent';
+      b.style.color = on ? '#eef1f2' : '#0b0d0e';
+      b.style.borderColor = on ? '#0b0d0e' : 'rgba(11,13,14,0.22)';
+    });
+    const wrap = document.querySelector('[data-mother-wrap]');
+    const other = this.msubject === 'autre';
+    wrap.style.height = other ? wrap.firstElementChild.offsetHeight + 'px' : '0px';
+    wrap.style.opacity = other ? '1' : '0';
+    if (other) setTimeout(() => document.querySelector('[data-mfield="other"]').focus(), 380);
+    this.setMErr('subject', '');
+  }
+  setMErr(field, msg) {
+    const el = document.querySelector('[data-merror="' + field + '"]');
+    if (el) el.textContent = msg;
+    const input = document.querySelector('[data-mfield="' + field + '"]');
+    if (input) input.style.borderColor = msg ? '#b03a2e' : 'rgba(11,13,14,0.14)';
+  }
+  submitMailer(e) {
+    e.preventDefault();
+    const en = this.lang === 'en';
+    const val = f => { const i = document.querySelector('[data-mfield="' + f + '"]'); return i ? i.value.trim() : ''; };
+    const t = {
+      name: en ? 'Your name is required' : 'Le nom est requis',
+      email: en ? 'Email is required' : "L'email est requis",
+      emailBad: en ? 'Invalid email address' : 'Adresse email invalide',
+      subject: en ? 'Pick a subject' : 'Choisissez un objet',
+      other: en ? 'Specify the subject' : "Précisez l'objet",
+      message: en ? 'Message is required' : 'Le message est requis',
+      short: en ? 'A little more detail, please' : 'Un peu plus de détail, svp',
+      sending: en ? 'Sending…' : 'Envoi…',
+      sent: en ? 'Sent — reply within 5 minutes' : 'Envoyé — réponse dans 5 mn'
+    };
+    let ok = true;
+    const fail = (f, m) => { this.setMErr(f, m); ok = false; };
+    if (!val('name')) fail('name', t.name); else this.setMErr('name', '');
+    const mail = val('email');
+    if (!mail) fail('email', t.email);
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) fail('email', t.emailBad);
+    else this.setMErr('email', '');
+    if (!this.msubject) fail('subject', t.subject);
+    if (this.msubject === 'autre' && !val('other')) fail('other', t.other); else this.setMErr('other', '');
+    const msg = val('message');
+    if (!msg) fail('message', t.message);
+    else if (msg.length < 12) fail('message', t.short);
+    else this.setMErr('message', '');
+    const status = document.querySelector('[data-mstatus]');
+    const btn = document.querySelector('[data-msubmit]');
+    if (!ok) { status.style.opacity = '0'; return; }
+    status.textContent = t.sending;
+    status.style.opacity = '1';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    const subject = this.msubject === 'autre' ? val('other') : (this.msubject === 'devis' ? 'Devis' : 'Collaboration');
+    setTimeout(() => {
+      window.location.href = 'mailto:' + this.mailer.mail + '?subject=' + encodeURIComponent('[' + subject + '] ' + val('name')) +
+        '&body=' + encodeURIComponent(val('message') + '\n\n— ' + val('name') + ' · ' + mail);
+      status.textContent = t.sent;
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      setTimeout(() => this.closeMailer(), 1400);
+    }, 700);
+  }
+  pickSubject(e) {
+    const btn = e.currentTarget;
+    this.subject = btn.getAttribute('data-subject');
+    document.querySelectorAll('[data-subject]').forEach(b => {
+      const on = b === btn;
+      b.style.background = on ? '#0b0d0e' : 'transparent';
+      b.style.color = on ? '#eef1f2' : '#0b0d0e';
+      b.style.borderColor = on ? '#0b0d0e' : 'rgba(11,13,14,0.22)';
+    });
+    const wrap = document.querySelector('[data-other-wrap]');
+    const other = this.subject === 'autre';
+    wrap.style.height = other ? wrap.firstElementChild.offsetHeight + 'px' : '0px';
+    wrap.style.opacity = other ? '1' : '0';
+    if (other) setTimeout(() => document.querySelector('[data-field="other"]').focus(), 380);
+    this.setErr('subject', '');
+  }
+  setErr(field, msg) {
+    const el = document.querySelector('[data-error="' + field + '"]');
+    if (el) el.textContent = msg;
+    const input = document.querySelector('[data-field="' + field + '"]');
+    if (input) input.style.borderColor = msg ? '#b03a2e' : 'rgba(11,13,14,0.14)';
+  }
+  submitForm(e) {
+    e.preventDefault();
+    const en = this.lang === 'en';
+    const val = f => { const i = document.querySelector('[data-field="' + f + '"]'); return i ? i.value.trim() : ''; };
+    const t = {
+      name: en ? 'Your name is required' : 'Le nom est requis',
+      email: en ? 'Email is required' : "L'email est requis",
+      emailBad: en ? 'Invalid email address' : 'Adresse email invalide',
+      subject: en ? 'Pick a subject' : 'Choisissez un objet',
+      other: en ? 'Specify the subject' : "Précisez l'objet",
+      message: en ? 'Message is required' : 'Le message est requis',
+      short: en ? 'A little more detail, please' : 'Un peu plus de détail, svp',
+      sending: en ? 'Sending…' : 'Envoi…',
+      sent: en ? 'Sent — we reply within 48 h' : 'Envoyé — réponse sous 48 h'
+    };
+    let ok = true;
+    const fail = (f, m) => { this.setErr(f, m); ok = false; };
+    if (!val('name')) fail('name', t.name); else this.setErr('name', '');
+    const mail = val('email');
+    if (!mail) fail('email', t.email);
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) fail('email', t.emailBad);
+    else this.setErr('email', '');
+    if (!this.subject) fail('subject', t.subject);
+    if (this.subject === 'autre' && !val('other')) fail('other', t.other); else this.setErr('other', '');
+    const msg = val('message');
+    if (!msg) fail('message', t.message);
+    else if (msg.length < 12) fail('message', t.short);
+    else this.setErr('message', '');
+    const status = document.querySelector('[data-status]');
+    const btn = document.querySelector('[data-submit]');
+    if (!ok) { status.style.opacity = '0'; return; }
+    status.style.color = '#0a5a70';
+    status.textContent = t.sending;
+    status.style.opacity = '1';
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    btn.style.cursor = 'default';
+    const subject = this.subject === 'autre' ? val('other') : (this.subject === 'devis' ? 'Devis' : 'Collaboration');
+    setTimeout(() => {
+      window.location.href = 'mailto:Services@missalpro.com?subject=' + encodeURIComponent('[' + subject + '] ' + val('name')) +
+        '&body=' + encodeURIComponent(val('message') + '\n\n— ' + val('name') + ' · ' + mail);
+      status.textContent = t.sent;
+      btn.disabled = false;
+      btn.style.opacity = '1';
+      btn.style.cursor = 'pointer';
+      document.querySelector('[data-form]').reset();
+      document.querySelectorAll('[data-subject]').forEach(b => {
+        b.style.background = 'transparent'; b.style.color = '#0b0d0e'; b.style.borderColor = 'rgba(11,13,14,0.22)';
+      });
+      const wrap = document.querySelector('[data-other-wrap]');
+      wrap.style.height = '0px'; wrap.style.opacity = '0';
+      this.subject = null;
+    }, 700);
+  }
+  currentScreen() {
+    const on = [...document.querySelectorAll('[data-screen]')].find(el => el.style.display !== 'none');
+    return on ? on.getAttribute('data-screen') : 'home';
+  }
+  show(name, keep) {
+    this.scrollMemory = this.scrollMemory || {};
+    const from = this.currentScreen();
+    if (from !== name) this.scrollMemory[from] = window.scrollY;
+    document.querySelectorAll('[data-screen]').forEach(el => {
+      el.style.display = el.getAttribute('data-screen') === name ? (name === 'contact' ? 'flex' : 'block') : 'none';
+    });
+    const back = keep ? (this.scrollMemory[name] || 0) : 0;
+    const jump = () => {
+      const html = document.documentElement;
+      const prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, back);
+      html.style.scrollBehavior = prev;
+    };
+    jump();
+    // le nouvel écran doit avoir été mis en page avant que la position soit atteignable
+    requestAnimationFrame(() => { jump(); requestAnimationFrame(() => { jump(); this.onScroll(); }); });
+    document.querySelectorAll('[data-screen="' + name + '"] [data-reveal]').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) el.classList.add('in');
+    });
+    requestAnimationFrame(this.onScroll);
+  }
+  nav(name, anchor, keep) {
+    return e => {
+      e.preventDefault();
+      const wasHome = this.currentScreen() === 'home';
+      this.show(name, keep);
+      if (name === 'home' && anchor) {
+        const t = document.getElementById(anchor);
+        if (t) setTimeout(() => window.scrollTo({ top: t.offsetTop, behavior: wasHome ? 'smooth' : 'auto' }), wasHome ? 0 : 60);
+      }
+    };
+  }
+  toggleLang() {
+    const en = this.lang === 'fr';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (!el.hasAttribute('data-fr')) el.setAttribute('data-fr', el.innerHTML);
+      el.innerHTML = en ? el.getAttribute('data-en') : el.getAttribute('data-fr');
+    });
+    this.lang = en ? 'en' : 'fr';
+    const b = document.querySelector('[data-langbtn]');
+    if (b) b.innerHTML = en ? '<span style="opacity:0.45">FR</span> / EN' : 'FR / <span style="opacity:0.45">EN</span>';
+  }
+  renderVals() {
+    return {
+      goHome: this.nav('home', null, true),
+      goExpertises: this.nav('home', 'expertises'),
+      goProjets: this.nav('home', 'projets'),
+      goStudio: this.nav('studio'),
+      goContact: this.nav('contact'),
+      goProject: this.nav('project'),
+      toggleAcc: e => this.toggleAcc(e),
+      pickMedia: e => this.pickMedia(e),
+      openMailer: e => this.openMailer(e),
+      closeMailer: () => this.closeMailer(),
+      pickMSubject: e => this.pickMSubject(e),
+      submitMailer: e => this.submitMailer(e),
+      pickSubject: e => this.pickSubject(e),
+      submitForm: e => this.submitForm(e),
+      toggleLang: () => this.toggleLang()
+    };
+  }
+}
+</script>
+</body>
+</html>

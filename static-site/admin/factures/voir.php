@@ -33,11 +33,12 @@ include __DIR__ . '/../includes/layout-head.php';
 <div class="admin-card">
   <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:22px;">
     <div>
-      <h2 style="margin:0 0 6px;font-size:22px;"><?php echo htmlspecialchars($invoice['number']); ?></h2>
+      <h2 style="margin:0 0 6px;font-size:22px;"><?php echo htmlspecialchars($invoice['number']); ?><?php echo $invoice['is_proforma'] ? ' <span style="font-size:13px;font-weight:400;color:var(--ink-45);">(Proforma)</span>' : ''; ?></h2>
       <span class="badge badge-<?php echo $invoice['status']; ?>"><?php echo $statusLabels[$invoice['status']] ?? $invoice['status']; ?></span>
       <?php if ($invoice['quote_id']) { ?>
         <a href="/admin/devis/voir.php?id=<?php echo $invoice['quote_id']; ?>" style="font-size:12px;color:var(--ink-62);margin-left:10px;">Issu du devis →</a>
       <?php } ?>
+      <?php if ($invoice['subject']) { ?><div style="color:var(--ink-62);font-size:14px;margin-top:6px;"><?php echo htmlspecialchars($invoice['subject']); ?></div><?php } ?>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a href="/admin/factures/pdf.php?id=<?php echo $id; ?>" class="btn-admin btn-admin-ghost btn-admin-sm" target="_blank">Télécharger PDF</a>
@@ -95,8 +96,19 @@ include __DIR__ . '/../includes/layout-head.php';
 
   <div class="admin-totals">
     <div class="admin-totals-row"><span>Sous-total</span><span><?php echo number_format($invoice['subtotal'], 0, ',', ' ') . ' ' . $invoice['currency']; ?></span></div>
-    <div class="admin-totals-row"><span>TVA (<?php echo rtrim(rtrim(number_format($invoice['tax_rate'], 2), '0'), '.'); ?>%)</span><span><?php echo number_format($invoice['tax_amount'], 0, ',', ' ') . ' ' . $invoice['currency']; ?></span></div>
+    <?php if ($invoice['discount_amount'] > 0) { ?>
+      <div class="admin-totals-row"><span>Remise<?php echo $invoice['discount_type'] === 'percent' ? ' (' . rtrim(rtrim(number_format($invoice['discount_value'], 2), '0'), '.') . '%)' : ''; ?></span><span>-<?php echo number_format($invoice['discount_amount'], 0, ',', ' ') . ' ' . $invoice['currency']; ?></span></div>
+    <?php } ?>
+    <?php if ($invoice['apply_tax']) { ?>
+      <div class="admin-totals-row"><span>TVA (<?php echo rtrim(rtrim(number_format($invoice['tax_rate'], 2), '0'), '.'); ?>%)</span><span><?php echo number_format($invoice['tax_amount'], 0, ',', ' ') . ' ' . $invoice['currency']; ?></span></div>
+    <?php } ?>
     <div class="admin-totals-row total"><span>Total</span><span><?php echo number_format($invoice['total'], 0, ',', ' ') . ' ' . $invoice['currency']; ?></span></div>
+    <?php if ($invoice['deposit_percent']) {
+      $depositAmount = round((float) $invoice['total'] * ((float) $invoice['deposit_percent'] / 100), 2);
+    ?>
+      <div class="admin-totals-row"><span>Acompte demandé (<?php echo rtrim(rtrim(number_format($invoice['deposit_percent'], 2), '0'), '.'); ?>%)</span><span><?php echo number_format($depositAmount, 0, ',', ' ') . ' ' . $invoice['currency']; ?></span></div>
+      <div class="admin-totals-row"><span>Reliquat à la livraison</span><span><?php echo number_format((float) $invoice['total'] - $depositAmount, 0, ',', ' ') . ' ' . $invoice['currency']; ?></span></div>
+    <?php } ?>
     <?php if ((float) $invoice['paid_amount'] > 0) { ?>
       <div class="admin-totals-row"><span>Déjà payé</span><span><?php echo number_format($invoice['paid_amount'], 0, ',', ' ') . ' ' . $invoice['currency']; ?></span></div>
       <div class="admin-totals-row total"><span>Solde restant</span><span><?php echo number_format($balance, 0, ',', ' ') . ' ' . $invoice['currency']; ?></span></div>

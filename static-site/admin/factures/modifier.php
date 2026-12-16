@@ -17,17 +17,26 @@ $existingItems = $itemsStmt->fetchAll();
 
 $error = '';
 $values = [
-  'client_id' => $invoice['client_id'], 'issue_date' => $invoice['issue_date'], 'due_date' => $invoice['due_date'],
-  'currency' => $invoice['currency'], 'tax_rate' => $invoice['tax_rate'], 'notes' => $invoice['notes'],
+  'client_id' => $invoice['client_id'], 'subject' => $invoice['subject'], 'is_proforma' => (bool) $invoice['is_proforma'],
+  'issue_date' => $invoice['issue_date'], 'due_date' => $invoice['due_date'],
+  'currency' => $invoice['currency'], 'apply_tax' => (bool) $invoice['apply_tax'], 'tax_rate' => $invoice['tax_rate'],
+  'discount_type' => $invoice['discount_type'], 'discount_value' => $invoice['discount_value'],
+  'deposit_percent' => $invoice['deposit_percent'], 'notes' => $invoice['notes'],
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   csrf_check();
   $values['client_id'] = $_POST['client_id'] ?? '';
+  $values['subject'] = trim($_POST['subject'] ?? '');
+  $values['is_proforma'] = isset($_POST['is_proforma']);
   $values['issue_date'] = $_POST['issue_date'] ?? $values['issue_date'];
   $values['due_date'] = $_POST['due_date'] ?? '';
   $values['currency'] = trim($_POST['currency'] ?? DEFAULT_CURRENCY);
+  $values['apply_tax'] = isset($_POST['apply_tax']);
   $values['tax_rate'] = (float) ($_POST['tax_rate'] ?? DEFAULT_TAX_RATE);
+  $values['discount_type'] = in_array($_POST['discount_type'] ?? 'none', ['none', 'percent', 'fixed'], true) ? $_POST['discount_type'] : 'none';
+  $values['discount_value'] = (float) ($_POST['discount_value'] ?? 0);
+  $values['deposit_percent'] = trim($_POST['deposit_percent'] ?? '');
   $values['notes'] = trim($_POST['notes'] ?? '');
   $items = parse_items_from_post($_POST);
 
@@ -36,12 +45,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } elseif (!$items) {
     $error = 'Ajoute au moins une ligne valide.';
   } else {
-    [$subtotal, $tax, $total] = compute_totals($items, $values['tax_rate']);
+    [$subtotal, $discountAmount, $tax, $total] = compute_totals($items, $values['tax_rate'], $values['apply_tax'], $values['discount_type'], $values['discount_value']);
+    $depositPercent = $values['deposit_percent'] !== '' ? (float) $values['deposit_percent'] : null;
     $pdo->beginTransaction();
-    $upd = $pdo->prepare('UPDATE invoices SET client_id=?, issue_date=?, due_date=?, currency=?, tax_rate=?, subtotal=?, tax_amount=?, total=?, notes=? WHERE id=?');
+    $upd = $pdo->prepare('UPDATE invoices SET client_id=?, subject=?, is_proforma=?, issue_date=?, due_date=?, currency=?, apply_tax=?, tax_rate=?, discount_type=?, discount_value=?, discount_amount=?, subtotal=?, tax_amount=?, total=?, deposit_percent=?, notes=? WHERE id=?');
     $upd->execute([
-      $values['client_id'], $values['issue_date'], $values['due_date'] ?: null,
-      $values['currency'], $values['tax_rate'], $subtotal, $tax, $total, $values['notes'] ?: null, $id,
+      $values['client_id'], $values['subject'] ?: null, $values['is_proforma'] ? 1 : 0, $values['issue_date'], $values['due_date'] ?: null,
+      $values['currency'], $values['apply_tax'] ? 1 : 0, $values['tax_rate'], $values['discount_type'], $values['discount_value'],
+      $discountAmount, $subtotal, $tax, $total, $depositPercent, $values['notes'] ?: null, $id,
     ]);
     $pdo->prepare('DELETE FROM invoice_items WHERE invoice_id = ?')->execute([$id]);
     $itemStmt = $pdo->prepare('INSERT INTO invoice_items (invoice_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
@@ -64,6 +75,11 @@ include __DIR__ . '/../includes/layout-head.php';
   <form method="post" novalidate>
     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
 
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:18px;">
+      <input type="checkbox" name="is_proforma" <?php echo $values['is_proforma'] ? 'checked' : ''; ?> style="width:auto;">
+      Facture Proforma (document non définitif, sans valeur comptable)
+    </label>
+
     <div class="admin-form-row">
       <div class="admin-field">
         <label>Client *</label>
@@ -79,6 +95,11 @@ include __DIR__ . '/../includes/layout-head.php';
       </div>
     </div>
 
+    <div class="admin-field">
+      <label>Objet de la facture</label>
+      <input type="text" name="subject" value="<?php echo htmlspecialchars($values['subject'] ?? ''); ?>">
+    </div>
+
     <div class="admin-form-row">
       <div class="admin-field">
         <label>Date d'émission</label>
@@ -88,11 +109,6 @@ include __DIR__ . '/../includes/layout-head.php';
         <label>Échéance</label>
         <input type="date" name="due_date" value="<?php echo htmlspecialchars($values['due_date'] ?? ''); ?>">
       </div>
-    </div>
-
-    <div class="admin-field" style="max-width:160px;">
-      <label>TVA (%)</label>
-      <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
     </div>
 
     <div class="admin-field">
@@ -113,13 +129,43 @@ include __DIR__ . '/../includes/layout-head.php';
       </div>
     </div>
 
+    <div class="admin-form-row">
+      <div class="admin-field">
+        <label>Remise</label>
+        <select name="discount_type" data-discounttype>
+          <option value="none" <?php echo $values['discount_type'] === 'none' ? 'selected' : ''; ?>>Aucune</option>
+          <option value="percent" <?php echo $values['discount_type'] === 'percent' ? 'selected' : ''; ?>>Pourcentage (%)</option>
+          <option value="fixed" <?php echo $values['discount_type'] === 'fixed' ? 'selected' : ''; ?>>Montant fixe</option>
+        </select>
+      </div>
+      <div class="admin-field" data-discountvalue-wrap style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
+        <label>Valeur de la remise</label>
+        <input type="number" step="0.01" min="0" name="discount_value" data-discountvalue value="<?php echo htmlspecialchars((string) $values['discount_value']); ?>">
+      </div>
+    </div>
+
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:16px;">
+      <input type="checkbox" name="apply_tax" data-applytax <?php echo $values['apply_tax'] ? 'checked' : ''; ?> style="width:auto;">
+      Appliquer la TVA
+    </label>
+    <div class="admin-field" data-taxrate-row style="max-width:160px;<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>">
+      <label>TVA (%)</label>
+      <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
+    </div>
+
     <div class="admin-totals">
       <div class="admin-totals-row"><span>Sous-total</span><span data-total-subtotal>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
-      <div class="admin-totals-row"><span>TVA</span><span data-total-tax>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+      <div class="admin-totals-row" data-total-discount-row style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>"><span>Remise</span><span data-total-discount>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+      <div class="admin-totals-row" data-total-tax-row style="<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>"><span>TVA</span><span data-total-tax>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
       <div class="admin-totals-row total"><span>Total</span><span data-total-grand>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
     </div>
 
-    <div class="admin-field" style="margin-top:18px;">
+    <div class="admin-field" style="margin-top:18px;max-width:260px;">
+      <label>Acompte demandé (%, optionnel)</label>
+      <input type="number" step="0.01" min="0" max="100" name="deposit_percent" value="<?php echo htmlspecialchars($values['deposit_percent'] ?? ''); ?>" placeholder="Ex. 50">
+    </div>
+
+    <div class="admin-field">
       <label>Notes</label>
       <textarea name="notes"><?php echo htmlspecialchars($values['notes'] ?? ''); ?></textarea>
     </div>

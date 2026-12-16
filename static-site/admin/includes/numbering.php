@@ -4,7 +4,7 @@ require_once __DIR__ . '/db.php';
 // Génère le prochain numéro séquentiel pour un type de document donné
 // ("devis" ou "facture"), par année. Ex: DEV-2026-0001, FAC-2026-0001.
 function next_document_number(string $docType): string {
-  $prefixes = ['devis' => 'DEV', 'facture' => 'FAC'];
+  $prefixes = ['devis' => 'DEV', 'facture' => 'FAC', 'proforma' => 'PRO'];
   $prefix = $prefixes[$docType] ?? strtoupper(substr($docType, 0, 3));
   $year = (int) date('Y');
 

@@ -21,7 +21,15 @@
     var rowsHost = wrap.querySelector("[data-lineitems-rows]");
     var addBtn = wrap.querySelector("[data-lineitems-add]");
     var taxRateInput = document.querySelector("[data-taxrate]");
+    var applyTaxInput = document.querySelector("[data-applytax]");
+    var taxRateRow = document.querySelector("[data-taxrate-row]");
+    var discountTypeInput = document.querySelector("[data-discounttype]");
+    var discountValueInput = document.querySelector("[data-discountvalue]");
+    var discountValueWrap = document.querySelector("[data-discountvalue-wrap]");
     var subtotalEl = document.querySelector("[data-total-subtotal]");
+    var discountRow = document.querySelector("[data-total-discount-row]");
+    var discountEl = document.querySelector("[data-total-discount]");
+    var taxRow = document.querySelector("[data-total-tax-row]");
     var taxEl = document.querySelector("[data-total-tax]");
     var grandTotalEl = document.querySelector("[data-total-grand]");
     var currency = wrap.getAttribute("data-currency") || "FCFA";
@@ -45,12 +53,34 @@
         row.querySelector('[data-row-total]').textContent = fmt(lineTotal);
         subtotal += lineTotal;
       });
+
+      var discountType = discountTypeInput ? discountTypeInput.value : "none";
+      var discountValue = parseFloat(discountValueInput ? discountValueInput.value : 0) || 0;
+      var discountAmount = 0;
+      if (discountType === "percent") {
+        discountAmount = subtotal * (Math.min(Math.max(discountValue, 0), 100) / 100);
+      } else if (discountType === "fixed") {
+        discountAmount = Math.min(Math.max(discountValue, 0), subtotal);
+      }
+      if (discountValueWrap) discountValueWrap.style.display = discountType === "none" ? "none" : "";
+      if (discountRow) discountRow.style.display = discountType === "none" ? "none" : "";
+
+      var taxableBase = subtotal - discountAmount;
+      var applyTax = applyTaxInput ? applyTaxInput.checked : true;
       var rate = parseFloat(taxRateInput ? taxRateInput.value : 0) || 0;
-      var tax = subtotal * (rate / 100);
+      var tax = applyTax ? taxableBase * (rate / 100) : 0;
+      if (taxRateRow) taxRateRow.style.display = applyTax ? "" : "none";
+      if (taxRow) taxRow.style.display = applyTax ? "" : "none";
+
       if (subtotalEl) subtotalEl.textContent = fmt(subtotal);
+      if (discountEl) discountEl.textContent = "-" + fmt(discountAmount);
       if (taxEl) taxEl.textContent = fmt(tax);
-      if (grandTotalEl) grandTotalEl.textContent = fmt(subtotal + tax);
+      if (grandTotalEl) grandTotalEl.textContent = fmt(taxableBase + tax);
     }
+
+    if (applyTaxInput) applyTaxInput.addEventListener("change", recalc);
+    if (discountTypeInput) discountTypeInput.addEventListener("change", recalc);
+    if (discountValueInput) discountValueInput.addEventListener("input", recalc);
 
     function addRow(data) {
       data = data || {};

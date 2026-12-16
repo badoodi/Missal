@@ -17,17 +17,22 @@ $existingItems = $itemsStmt->fetchAll();
 
 $error = '';
 $values = [
-  'client_id' => $quote['client_id'], 'issue_date' => $quote['issue_date'], 'valid_until' => $quote['valid_until'],
-  'currency' => $quote['currency'], 'tax_rate' => $quote['tax_rate'], 'notes' => $quote['notes'],
+  'client_id' => $quote['client_id'], 'subject' => $quote['subject'], 'issue_date' => $quote['issue_date'], 'valid_until' => $quote['valid_until'],
+  'currency' => $quote['currency'], 'apply_tax' => (bool) $quote['apply_tax'], 'tax_rate' => $quote['tax_rate'],
+  'discount_type' => $quote['discount_type'], 'discount_value' => $quote['discount_value'], 'notes' => $quote['notes'],
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   csrf_check();
   $values['client_id'] = $_POST['client_id'] ?? '';
+  $values['subject'] = trim($_POST['subject'] ?? '');
   $values['issue_date'] = $_POST['issue_date'] ?? $values['issue_date'];
   $values['valid_until'] = $_POST['valid_until'] ?? '';
   $values['currency'] = trim($_POST['currency'] ?? DEFAULT_CURRENCY);
+  $values['apply_tax'] = isset($_POST['apply_tax']);
   $values['tax_rate'] = (float) ($_POST['tax_rate'] ?? DEFAULT_TAX_RATE);
+  $values['discount_type'] = in_array($_POST['discount_type'] ?? 'none', ['none', 'percent', 'fixed'], true) ? $_POST['discount_type'] : 'none';
+  $values['discount_value'] = (float) ($_POST['discount_value'] ?? 0);
   $values['notes'] = trim($_POST['notes'] ?? '');
   $items = parse_items_from_post($_POST);
 
@@ -36,12 +41,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } elseif (!$items) {
     $error = 'Ajoute au moins une ligne valide.';
   } else {
-    [$subtotal, $tax, $total] = compute_totals($items, $values['tax_rate']);
+    [$subtotal, $discountAmount, $tax, $total] = compute_totals($items, $values['tax_rate'], $values['apply_tax'], $values['discount_type'], $values['discount_value']);
     $pdo->beginTransaction();
-    $upd = $pdo->prepare('UPDATE quotes SET client_id=?, issue_date=?, valid_until=?, currency=?, tax_rate=?, subtotal=?, tax_amount=?, total=?, notes=? WHERE id=?');
+    $upd = $pdo->prepare('UPDATE quotes SET client_id=?, subject=?, issue_date=?, valid_until=?, currency=?, apply_tax=?, tax_rate=?, discount_type=?, discount_value=?, discount_amount=?, subtotal=?, tax_amount=?, total=?, notes=? WHERE id=?');
     $upd->execute([
-      $values['client_id'], $values['issue_date'], $values['valid_until'] ?: null,
-      $values['currency'], $values['tax_rate'], $subtotal, $tax, $total, $values['notes'] ?: null, $id,
+      $values['client_id'], $values['subject'] ?: null, $values['issue_date'], $values['valid_until'] ?: null,
+      $values['currency'], $values['apply_tax'] ? 1 : 0, $values['tax_rate'], $values['discount_type'], $values['discount_value'],
+      $discountAmount, $subtotal, $tax, $total, $values['notes'] ?: null, $id,
     ]);
     $pdo->prepare('DELETE FROM quote_items WHERE quote_id = ?')->execute([$id]);
     $itemStmt = $pdo->prepare('INSERT INTO quote_items (quote_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
@@ -79,6 +85,11 @@ include __DIR__ . '/../includes/layout-head.php';
       </div>
     </div>
 
+    <div class="admin-field">
+      <label>Objet du devis</label>
+      <input type="text" name="subject" value="<?php echo htmlspecialchars($values['subject'] ?? ''); ?>">
+    </div>
+
     <div class="admin-form-row">
       <div class="admin-field">
         <label>Date d'émission</label>
@@ -88,11 +99,6 @@ include __DIR__ . '/../includes/layout-head.php';
         <label>Valable jusqu'au</label>
         <input type="date" name="valid_until" value="<?php echo htmlspecialchars($values['valid_until'] ?? ''); ?>">
       </div>
-    </div>
-
-    <div class="admin-field" style="max-width:160px;">
-      <label>TVA (%)</label>
-      <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
     </div>
 
     <div class="admin-field">
@@ -113,9 +119,34 @@ include __DIR__ . '/../includes/layout-head.php';
       </div>
     </div>
 
+    <div class="admin-form-row">
+      <div class="admin-field">
+        <label>Remise</label>
+        <select name="discount_type" data-discounttype>
+          <option value="none" <?php echo $values['discount_type'] === 'none' ? 'selected' : ''; ?>>Aucune</option>
+          <option value="percent" <?php echo $values['discount_type'] === 'percent' ? 'selected' : ''; ?>>Pourcentage (%)</option>
+          <option value="fixed" <?php echo $values['discount_type'] === 'fixed' ? 'selected' : ''; ?>>Montant fixe</option>
+        </select>
+      </div>
+      <div class="admin-field" data-discountvalue-wrap style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
+        <label>Valeur de la remise</label>
+        <input type="number" step="0.01" min="0" name="discount_value" data-discountvalue value="<?php echo htmlspecialchars((string) $values['discount_value']); ?>">
+      </div>
+    </div>
+
+    <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:16px;">
+      <input type="checkbox" name="apply_tax" data-applytax <?php echo $values['apply_tax'] ? 'checked' : ''; ?> style="width:auto;">
+      Appliquer la TVA
+    </label>
+    <div class="admin-field" data-taxrate-row style="max-width:160px;<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>">
+      <label>TVA (%)</label>
+      <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
+    </div>
+
     <div class="admin-totals">
       <div class="admin-totals-row"><span>Sous-total</span><span data-total-subtotal>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
-      <div class="admin-totals-row"><span>TVA</span><span data-total-tax>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+      <div class="admin-totals-row" data-total-discount-row style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>"><span>Remise</span><span data-total-discount>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+      <div class="admin-totals-row" data-total-tax-row style="<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>"><span>TVA</span><span data-total-tax>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
       <div class="admin-totals-row total"><span>Total</span><span data-total-grand>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
     </div>
 

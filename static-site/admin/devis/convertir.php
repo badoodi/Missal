@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/numbering.php';
+require_once __DIR__ . '/../includes/documents.php';
 require_login();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /admin/devis/'); exit; }
@@ -24,11 +25,12 @@ $issueDate = date('Y-m-d');
 $dueDate = date('Y-m-d', strtotime('+15 days'));
 
 $pdo->beginTransaction();
-$ins = $pdo->prepare('INSERT INTO invoices (number, client_id, quote_id, status, issue_date, due_date, currency, tax_rate, subtotal, tax_amount, total, notes, created_by) VALUES (?, ?, ?, "brouillon", ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+$ins = $pdo->prepare('INSERT INTO invoices (number, client_id, quote_id, subject, status, issue_date, due_date, currency, apply_tax, tax_rate, discount_type, discount_value, discount_amount, subtotal, tax_amount, total, notes, verification_token, created_by) VALUES (?, ?, ?, ?, "brouillon", ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 $ins->execute([
-  $number, $quote['client_id'], $id, $issueDate, $dueDate, $quote['currency'],
-  $quote['tax_rate'], $quote['subtotal'], $quote['tax_amount'], $quote['total'],
-  $quote['notes'], current_user()['id'],
+  $number, $quote['client_id'], $id, $quote['subject'], $issueDate, $dueDate, $quote['currency'],
+  $quote['apply_tax'], $quote['tax_rate'], $quote['discount_type'], $quote['discount_value'], $quote['discount_amount'],
+  $quote['subtotal'], $quote['tax_amount'], $quote['total'],
+  $quote['notes'], generate_verification_token(), current_user()['id'],
 ]);
 $invoiceId = (int) $pdo->lastInsertId();
 

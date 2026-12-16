@@ -34,6 +34,7 @@ $activeNav = $activeNav ?? '';
       <a href="/admin/clients/" class="<?php echo $activeNav === 'clients' ? 'active' : ''; ?>">Clients</a>
       <?php if (is_admin()) { ?>
       <a href="/admin/membres/" class="<?php echo $activeNav === 'membres' ? 'active' : ''; ?>">Membres</a>
+      <a href="/admin/parametres.php" class="<?php echo $activeNav === 'parametres' ? 'active' : ''; ?>">Paramètres</a>
       <?php } ?>
     </nav>
     <div class="admin-sidebar-user">

@@ -29,6 +29,7 @@ include __DIR__ . '/../includes/layout-head.php';
     <div>
       <h2 style="margin:0 0 6px;font-size:22px;"><?php echo htmlspecialchars($quote['number']); ?></h2>
       <span class="badge badge-<?php echo $quote['status']; ?>"><?php echo $statusLabels[$quote['status']] ?? $quote['status']; ?></span>
+      <?php if ($quote['subject']) { ?><div style="color:var(--ink-62);font-size:14px;margin-top:6px;"><?php echo htmlspecialchars($quote['subject']); ?></div><?php } ?>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a href="/admin/devis/pdf.php?id=<?php echo $id; ?>" class="btn-admin btn-admin-ghost btn-admin-sm" target="_blank">Télécharger PDF</a>
@@ -95,7 +96,12 @@ include __DIR__ . '/../includes/layout-head.php';
 
   <div class="admin-totals">
     <div class="admin-totals-row"><span>Sous-total</span><span><?php echo number_format($quote['subtotal'], 0, ',', ' ') . ' ' . $quote['currency']; ?></span></div>
-    <div class="admin-totals-row"><span>TVA (<?php echo rtrim(rtrim(number_format($quote['tax_rate'], 2), '0'), '.'); ?>%)</span><span><?php echo number_format($quote['tax_amount'], 0, ',', ' ') . ' ' . $quote['currency']; ?></span></div>
+    <?php if ($quote['discount_amount'] > 0) { ?>
+      <div class="admin-totals-row"><span>Remise<?php echo $quote['discount_type'] === 'percent' ? ' (' . rtrim(rtrim(number_format($quote['discount_value'], 2), '0'), '.') . '%)' : ''; ?></span><span>-<?php echo number_format($quote['discount_amount'], 0, ',', ' ') . ' ' . $quote['currency']; ?></span></div>
+    <?php } ?>
+    <?php if ($quote['apply_tax']) { ?>
+      <div class="admin-totals-row"><span>TVA (<?php echo rtrim(rtrim(number_format($quote['tax_rate'], 2), '0'), '.'); ?>%)</span><span><?php echo number_format($quote['tax_amount'], 0, ',', ' ') . ' ' . $quote['currency']; ?></span></div>
+    <?php } ?>
     <div class="admin-totals-row total"><span>Total</span><span><?php echo number_format($quote['total'], 0, ',', ' ') . ' ' . $quote['currency']; ?></span></div>
   </div>
 

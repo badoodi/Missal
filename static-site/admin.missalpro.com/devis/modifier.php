@@ -65,10 +65,15 @@ $activeNav = 'devis';
 include __DIR__ . '/../includes/layout-head.php';
 ?>
 
-<div class="admin-card" style="max-width:780px;">
-  <?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
-  <form method="post" novalidate>
-    <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
+<?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
+
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+      <div><h2 class="admin-card-title">Informations du devis</h2><p class="admin-card-desc">Client, objet et dates</p></div>
+    </div>
 
     <div class="admin-form-row">
       <div class="admin-field">
@@ -100,23 +105,33 @@ include __DIR__ . '/../includes/layout-head.php';
         <input type="date" name="valid_until" value="<?php echo htmlspecialchars($values['valid_until'] ?? ''); ?>">
       </div>
     </div>
+  </div>
 
-    <div class="admin-field">
-      <label>Prestations</label>
-      <div data-lineitems data-currency="<?php echo htmlspecialchars($values['currency']); ?>">
-        <div data-lineitems-rows>
-          <?php foreach ($existingItems as $idx => $it) { ?>
-            <div class="admin-line-item" data-row="1">
-              <input type="text" name="items[<?php echo $idx; ?>][description]" value="<?php echo htmlspecialchars($it['description']); ?>" required>
-              <input type="number" step="0.01" min="0" name="items[<?php echo $idx; ?>][quantity]" value="<?php echo htmlspecialchars($it['quantity']); ?>" required>
-              <input type="number" step="0.01" min="0" name="items[<?php echo $idx; ?>][unit_price]" value="<?php echo htmlspecialchars($it['unit_price']); ?>" required>
-              <span data-row-total><?php echo number_format($it['line_total'], 0, ',', ' ') . ' ' . htmlspecialchars($values['currency']); ?></span>
-              <button type="button" class="admin-line-remove" data-row-remove aria-label="Supprimer">&times;</button>
-            </div>
-          <?php } ?>
-        </div>
-        <button type="button" class="admin-line-add" data-lineitems-add>+ Ajouter une ligne</button>
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+      <div><h2 class="admin-card-title">Prestations</h2><p class="admin-card-desc">Le détail facturé au client</p></div>
+    </div>
+    <div data-lineitems data-currency="<?php echo htmlspecialchars($values['currency']); ?>">
+      <div data-lineitems-rows>
+        <?php foreach ($existingItems as $idx => $it) { ?>
+          <div class="admin-line-item" data-row="1">
+            <input type="text" name="items[<?php echo $idx; ?>][description]" value="<?php echo htmlspecialchars($it['description']); ?>" required>
+            <input type="number" step="0.01" min="0" name="items[<?php echo $idx; ?>][quantity]" value="<?php echo htmlspecialchars($it['quantity']); ?>" required>
+            <input type="number" step="0.01" min="0" name="items[<?php echo $idx; ?>][unit_price]" value="<?php echo htmlspecialchars($it['unit_price']); ?>" required>
+            <span data-row-total><?php echo number_format($it['line_total'], 0, ',', ' ') . ' ' . htmlspecialchars($values['currency']); ?></span>
+            <button type="button" class="admin-line-remove" data-row-remove aria-label="Supprimer">&times;</button>
+          </div>
+        <?php } ?>
       </div>
+      <button type="button" class="admin-line-add" data-lineitems-add>+ Ajouter une ligne</button>
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+      <div><h2 class="admin-card-title">Tarification</h2><p class="admin-card-desc">Remise, TVA et totaux</p></div>
     </div>
 
     <div class="admin-form-row">
@@ -149,18 +164,23 @@ include __DIR__ . '/../includes/layout-head.php';
       <div class="admin-totals-row" data-total-tax-row style="<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>"><span>TVA</span><span data-total-tax>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
       <div class="admin-totals-row total"><span>Total</span><span data-total-grand>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
     </div>
+  </div>
 
-    <div class="admin-field" style="margin-top:18px;">
-      <label>Notes</label>
-      <textarea name="notes"><?php echo htmlspecialchars($values['notes'] ?? ''); ?></textarea>
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>
+      <div><h2 class="admin-card-title">Notes &amp; Conditions</h2><p class="admin-card-desc">Optionnel</p></div>
     </div>
+    <div class="admin-field">
+      <textarea name="notes" placeholder="Conditions, précisions…"><?php echo htmlspecialchars($values['notes'] ?? ''); ?></textarea>
+    </div>
+  </div>
 
-    <div class="admin-form-actions">
-      <button type="submit" class="btn-admin btn-admin-primary">Enregistrer</button>
-      <a href="/devis/voir.php?id=<?php echo $id; ?>" class="btn-admin btn-admin-ghost">Annuler</a>
-    </div>
-  </form>
-</div>
+  <div class="admin-form-actions">
+    <button type="submit" class="btn-admin btn-admin-primary">Enregistrer</button>
+    <a href="/devis/voir.php?id=<?php echo $id; ?>" class="btn-admin btn-admin-ghost">Annuler</a>
+  </div>
+</form>
 
 <div class="admin-doc-preview-card">
   <h2 class="admin-card-title" style="margin-bottom:4px;">Aperçu en direct</h2>

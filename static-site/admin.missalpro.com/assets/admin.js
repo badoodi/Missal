@@ -192,9 +192,12 @@
     var rowsHost = wrap.querySelector("[data-questions-rows]");
     var addBtn = wrap.querySelector("[data-questions-add]");
     var choiceTypes = ["choix_unique", "choix_multiple"];
+    var typeLabels = window.ADMIN_QUESTION_TYPES || {};
+    var typeIcons = window.ADMIN_QUESTION_TYPE_ICONS || {};
+    var typePreviews = window.ADMIN_QUESTION_TYPE_PREVIEWS || {};
 
     var nextIndex = 0;
-    rowsHost.querySelectorAll("[data-question-row] input, [data-question-row] select, [data-question-row] textarea").forEach(function (inp) {
+    rowsHost.querySelectorAll("[data-question-row] input, [data-question-row] textarea").forEach(function (inp) {
       var m = /\[(\d+)\]/.exec(inp.name);
       if (m) nextIndex = Math.max(nextIndex, parseInt(m[1], 10) + 1);
     });
@@ -206,19 +209,23 @@
       });
     }
 
-    function syncOptionsVisibility(row) {
-      var typeSelect = row.querySelector("[data-question-type]");
+    function applyType(row, type) {
       var optionsWrap = row.querySelector("[data-options-wrap]");
-      if (typeSelect && optionsWrap) {
-        optionsWrap.style.display = choiceTypes.indexOf(typeSelect.value) !== -1 ? "block" : "none";
-      }
+      if (optionsWrap) optionsWrap.style.display = choiceTypes.indexOf(type) !== -1 ? "block" : "none";
+      row.querySelectorAll("[data-type-value]").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-type-value") === type);
+      });
+      var previewIcon = row.querySelector("[data-question-preview-icon]");
+      var previewText = row.querySelector("[data-question-preview-text]");
+      if (previewIcon) previewIcon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (typeIcons[type] || "") + "</svg>";
+      if (previewText) previewText.textContent = typePreviews[type] || "";
     }
 
     function wireRow(row) {
       var up = row.querySelector("[data-question-up]");
       var down = row.querySelector("[data-question-down]");
       var remove = row.querySelector("[data-question-remove]");
-      var typeSelect = row.querySelector("[data-question-type]");
+      var hidden = row.querySelector("[data-question-type-hidden]");
       if (up) up.addEventListener("click", function () {
         var prev = row.previousElementSibling;
         if (prev) rowsHost.insertBefore(row, prev);
@@ -233,8 +240,14 @@
         row.remove();
         renumber();
       });
-      if (typeSelect) typeSelect.addEventListener("change", function () { syncOptionsVisibility(row); });
-      syncOptionsVisibility(row);
+      row.querySelectorAll("[data-type-value]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var type = btn.getAttribute("data-type-value");
+          if (hidden) hidden.value = type;
+          applyType(row, type);
+        });
+      });
+      if (hidden) applyType(row, hidden.value);
     }
 
     function addRow() {
@@ -242,20 +255,32 @@
       var row = document.createElement("div");
       row.className = "admin-question-item";
       row.setAttribute("data-question-row", "1");
-      var typeOptions = "";
-      for (var key in window.ADMIN_QUESTION_TYPES || {}) {
-        typeOptions += '<option value="' + key + '">' + window.ADMIN_QUESTION_TYPES[key] + '</option>';
+      var typeButtons = "";
+      for (var key in typeLabels) {
+        typeButtons +=
+          '<button type="button" class="admin-type-btn" data-type-value="' + key + '">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (typeIcons[key] || "") + "</svg>" +
+          "<span>" + typeLabels[key] + "</span>" +
+          "</button>";
       }
       row.innerHTML =
         '<span class="admin-question-number" data-question-number></span>' +
         '<div class="admin-question-item-body">' +
         '<input type="text" name="questions[' + idx + '][text]" placeholder="Votre question..." required>' +
-        '<select name="questions[' + idx + '][type]" data-question-type>' + typeOptions + '</select>' +
+        '<div class="admin-field" style="margin:0 0 12px;">' +
+        '<label>Type de réponse</label>' +
+        '<div class="admin-type-grid">' + typeButtons + "</div>" +
+        '<input type="hidden" name="questions[' + idx + '][type]" data-question-type-hidden value="texte_court">' +
+        "</div>" +
         '<div class="admin-question-options-wrap" data-options-wrap>' +
         '<textarea name="questions[' + idx + '][options]" placeholder="Une option par ligne" rows="3"></textarea>' +
         '</div>' +
-        '<label style="display:flex;align-items:center;gap:6px;font-size:12px;">' +
-        '<input type="checkbox" name="questions[' + idx + '][required]" value="1" checked style="width:auto;"> Réponse obligatoire</label>' +
+        '<div class="admin-type-preview" data-question-preview>' +
+        '<span data-question-preview-icon></span><span data-question-preview-text></span>' +
+        '</div>' +
+        '<label class="admin-switch">' +
+        '<input type="checkbox" name="questions[' + idx + '][required]" value="1" checked>' +
+        '<span class="admin-switch-track"></span> Réponse obligatoire</label>' +
         '<div class="admin-question-conditional-wrap">' +
         '<label style="font-family:var(--f-mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-45);display:block;margin-bottom:4px;">Afficher seulement si (texte exact d\'une autre question)</label>' +
         '<input type="text" name="questions[' + idx + '][depends_on_text]" placeholder="Laisser vide = toujours affichée" style="margin-bottom:6px;">' +

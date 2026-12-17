@@ -360,6 +360,46 @@ img { max-width: 100%; }
 .admin-question-options-wrap { display: none; }
 .admin-question-conditional-wrap { border-top: 1px dashed rgba(11,13,14,0.15); padding-top: 8px; margin-top: 4px; }
 
+/* ===== Sélecteur de type de réponse (formulaires) ===== */
+.admin-type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 10px; }
+.admin-type-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px;
+  border: 1px solid rgba(11,13,14,0.12); border-radius: 12px; background: #fff; color: var(--ink);
+  font-family: var(--f-archivo); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 160ms ease; text-align: center;
+}
+.admin-type-btn svg { color: var(--accent); transition: color 160ms ease; }
+.admin-type-btn:hover { border-color: var(--accent); }
+.admin-type-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.admin-type-btn.active svg { color: var(--accent-light); }
+.admin-type-preview {
+  display: flex; align-items: center; gap: 10px; border: 1px dashed rgba(11,13,14,0.2); border-radius: 10px;
+  padding: 12px 16px; font-size: 13px; color: var(--ink-62); margin-top: 2px;
+}
+.admin-type-preview svg { color: var(--accent); flex-shrink: 0; }
+
+/* ===== Interrupteur (toggle) ===== */
+.admin-switch { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; color: var(--ink); }
+.admin-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.admin-switch-track { width: 38px; height: 22px; border-radius: 999px; background: rgba(11,13,14,0.18); position: relative; transition: background 160ms ease; flex-shrink: 0; }
+.admin-switch-track::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+  transition: transform 160ms ease; box-shadow: 0 1px 2px rgba(11,13,14,0.25);
+}
+.admin-switch input:checked + .admin-switch-track { background: var(--ink); }
+.admin-switch input:checked + .admin-switch-track::after { transform: translateX(16px); }
+
+/* ===== Bandeau d'information (Questions intelligentes) ===== */
+.admin-info-callout {
+  display: flex; gap: 16px; align-items: flex-start; border-radius: 14px; padding: 22px;
+  background: linear-gradient(160deg, var(--accent) 0%, var(--accent-dark) 65%); color: #fff; position: relative; overflow: hidden; margin-bottom: 18px;
+}
+.admin-info-callout-icon {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--cream); color: var(--accent);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.admin-info-callout-title { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+.admin-info-callout-desc { font-size: 13px; color: rgba(255,255,255,0.78); margin: 0; line-height: 1.5; }
+
 /* ===== Lien partageable ===== */
 .admin-share-link { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 10px; padding: 12px 14px; }
 .admin-share-link input { flex: 1; min-width: 0; border: none; background: transparent; font-family: var(--f-mono); font-size: 12px; color: var(--ink-62); }

@@ -53,3 +53,23 @@ const FORM_QUESTION_TYPE_LABELS = [
   'nombre' => 'Nombre',
   'date' => 'Date',
 ];
+
+const FORM_QUESTION_TYPE_ICONS = [
+  'texte_court' => '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+  'texte_long' => '<line x1="21" y1="6" x2="3" y2="6"/><line x1="15" y1="12" x2="3" y2="12"/><line x1="17" y1="18" x2="3" y2="18"/>',
+  'choix_unique' => '<circle cx="12" cy="12" r="9"/>',
+  'choix_multiple' => '<path d="M9 11l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/>',
+  'oui_non' => '<circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>',
+  'nombre' => '<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>',
+  'date' => '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+];
+
+const FORM_QUESTION_TYPE_PREVIEWS = [
+  'texte_court' => 'Réponse courte du client',
+  'texte_long' => 'Réponse longue du client',
+  'choix_unique' => 'Un choix parmi les options',
+  'choix_multiple' => 'Plusieurs choix possibles',
+  'oui_non' => 'Oui ou Non',
+  'nombre' => 'Valeur numérique',
+  'date' => 'Une date',
+];

@@ -66,91 +66,114 @@ $activeNav = 'devis';
 include __DIR__ . '/../includes/layout-head.php';
 ?>
 
-<div class="admin-card" style="max-width:780px;">
-  <?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
-  <?php if (!$clients) { ?>
+<?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
+<?php if (!$clients) { ?>
+  <div class="admin-card">
     <div class="admin-empty">
       Ajoute d'abord un client avant de créer un devis.<br>
       <a href="/clients/nouveau.php" class="btn-admin btn-admin-primary" style="margin-top:14px;">+ Nouveau client</a>
     </div>
-  <?php } else { ?>
+  </div>
+<?php } else { ?>
   <form method="post" novalidate>
     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
 
-    <div class="admin-form-row">
-      <div class="admin-field">
-        <label>Client *</label>
-        <select name="client_id" required>
-          <option value="">— Choisir —</option>
-          <?php foreach ($clients as $c) { ?>
-            <option value="<?php echo $c['id']; ?>" <?php echo (string) $values['client_id'] === (string) $c['id'] ? 'selected' : ''; ?>><?php echo htmlspecialchars($c['name']); ?></option>
-          <?php } ?>
-        </select>
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+        <div><h2 class="admin-card-title">Informations du devis</h2><p class="admin-card-desc">Client, objet et dates</p></div>
       </div>
+
+      <div class="admin-form-row">
+        <div class="admin-field">
+          <label>Client *</label>
+          <select name="client_id" required>
+            <option value="">— Choisir —</option>
+            <?php foreach ($clients as $c) { ?>
+              <option value="<?php echo $c['id']; ?>" <?php echo (string) $values['client_id'] === (string) $c['id'] ? 'selected' : ''; ?>><?php echo htmlspecialchars($c['name']); ?></option>
+            <?php } ?>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label>Devise</label>
+          <input type="text" name="currency" value="<?php echo htmlspecialchars($values['currency']); ?>">
+        </div>
+      </div>
+
       <div class="admin-field">
-        <label>Devise</label>
-        <input type="text" name="currency" value="<?php echo htmlspecialchars($values['currency']); ?>">
+        <label>Objet du devis</label>
+        <input type="text" name="subject" placeholder="Ex. Création d'identité visuelle complète" value="<?php echo htmlspecialchars($values['subject']); ?>">
+      </div>
+
+      <div class="admin-form-row">
+        <div class="admin-field">
+          <label>Date d'émission</label>
+          <input type="date" name="issue_date" value="<?php echo htmlspecialchars($values['issue_date']); ?>">
+        </div>
+        <div class="admin-field">
+          <label>Valable jusqu'au</label>
+          <input type="date" name="valid_until" value="<?php echo htmlspecialchars($values['valid_until']); ?>">
+        </div>
       </div>
     </div>
 
-    <div class="admin-field">
-      <label>Objet du devis</label>
-      <input type="text" name="subject" placeholder="Ex. Création d'identité visuelle complète" value="<?php echo htmlspecialchars($values['subject']); ?>">
-    </div>
-
-    <div class="admin-form-row">
-      <div class="admin-field">
-        <label>Date d'émission</label>
-        <input type="date" name="issue_date" value="<?php echo htmlspecialchars($values['issue_date']); ?>">
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+        <div><h2 class="admin-card-title">Prestations</h2><p class="admin-card-desc">Le détail facturé au client</p></div>
       </div>
-      <div class="admin-field">
-        <label>Valable jusqu'au</label>
-        <input type="date" name="valid_until" value="<?php echo htmlspecialchars($values['valid_until']); ?>">
-      </div>
-    </div>
-
-    <div class="admin-field">
-      <label>Prestations</label>
       <div data-lineitems data-currency="<?php echo htmlspecialchars($values['currency']); ?>">
         <div data-lineitems-rows></div>
         <button type="button" class="admin-line-add" data-lineitems-add>+ Ajouter une ligne</button>
       </div>
     </div>
 
-    <div class="admin-form-row">
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+        <div><h2 class="admin-card-title">Tarification</h2><p class="admin-card-desc">Remise, TVA et totaux</p></div>
+      </div>
+
+      <div class="admin-form-row">
+        <div class="admin-field">
+          <label>Remise</label>
+          <select name="discount_type" data-discounttype>
+            <option value="none">Aucune</option>
+            <option value="percent">Pourcentage (%)</option>
+            <option value="fixed">Montant fixe</option>
+          </select>
+        </div>
+        <div class="admin-field" data-discountvalue-wrap style="display:none;">
+          <label>Valeur de la remise</label>
+          <input type="number" step="0.01" min="0" name="discount_value" data-discountvalue value="<?php echo htmlspecialchars((string) $values['discount_value']); ?>">
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:16px;">
+        <input type="checkbox" name="apply_tax" data-applytax <?php echo $values['apply_tax'] ? 'checked' : ''; ?> style="width:auto;">
+        Appliquer la TVA
+      </label>
+      <div class="admin-field" data-taxrate-row style="max-width:160px;">
+        <label>TVA (%)</label>
+        <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
+      </div>
+
+      <div class="admin-totals">
+        <div class="admin-totals-row"><span>Sous-total</span><span data-total-subtotal>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+        <div class="admin-totals-row" data-total-discount-row style="display:none;"><span>Remise</span><span data-total-discount>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+        <div class="admin-totals-row" data-total-tax-row><span>TVA</span><span data-total-tax>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+        <div class="admin-totals-row total"><span>Total</span><span data-total-grand>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>
+        <div><h2 class="admin-card-title">Notes &amp; Conditions</h2><p class="admin-card-desc">Optionnel</p></div>
+      </div>
       <div class="admin-field">
-        <label>Remise</label>
-        <select name="discount_type" data-discounttype>
-          <option value="none">Aucune</option>
-          <option value="percent">Pourcentage (%)</option>
-          <option value="fixed">Montant fixe</option>
-        </select>
+        <textarea name="notes" placeholder="Conditions, précisions…"><?php echo htmlspecialchars($values['notes']); ?></textarea>
       </div>
-      <div class="admin-field" data-discountvalue-wrap style="display:none;">
-        <label>Valeur de la remise</label>
-        <input type="number" step="0.01" min="0" name="discount_value" data-discountvalue value="<?php echo htmlspecialchars((string) $values['discount_value']); ?>">
-      </div>
-    </div>
-
-    <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:16px;">
-      <input type="checkbox" name="apply_tax" data-applytax <?php echo $values['apply_tax'] ? 'checked' : ''; ?> style="width:auto;">
-      Appliquer la TVA
-    </label>
-    <div class="admin-field" data-taxrate-row style="max-width:160px;">
-      <label>TVA (%)</label>
-      <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
-    </div>
-
-    <div class="admin-totals">
-      <div class="admin-totals-row"><span>Sous-total</span><span data-total-subtotal>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
-      <div class="admin-totals-row" data-total-discount-row style="display:none;"><span>Remise</span><span data-total-discount>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
-      <div class="admin-totals-row" data-total-tax-row><span>TVA</span><span data-total-tax>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
-      <div class="admin-totals-row total"><span>Total</span><span data-total-grand>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
-    </div>
-
-    <div class="admin-field" style="margin-top:18px;">
-      <label>Notes (conditions, précisions...)</label>
-      <textarea name="notes"><?php echo htmlspecialchars($values['notes']); ?></textarea>
     </div>
 
     <div class="admin-form-actions">
@@ -158,8 +181,7 @@ include __DIR__ . '/../includes/layout-head.php';
       <a href="/devis/" class="btn-admin btn-admin-ghost">Annuler</a>
     </div>
   </form>
-  <?php } ?>
-</div>
+<?php } ?>
 
 <?php if ($clients) { ?>
 <div class="admin-doc-preview-card">

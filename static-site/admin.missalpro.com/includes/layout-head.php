@@ -51,10 +51,13 @@ $activeNav = $activeNav ?? '';
   <div class="admin-sidebar-overlay" data-admin-sidebar-overlay="1"></div>
 
   <div class="admin-main">
-    <header class="admin-topbar">
+    <header class="admin-hero">
       <button type="button" class="admin-menu-btn" data-admin-menu-toggle="1" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
-      <h1 class="admin-page-title"><?php echo htmlspecialchars($pageTitle ?? 'Tableau de bord'); ?></h1>
+      <div class="admin-hero-body">
+        <span class="admin-hero-eyebrow">Missal Studio — Gestion</span>
+        <h1 class="admin-page-title"><?php echo htmlspecialchars($pageTitle ?? 'Tableau de bord'); ?></h1>
+      </div>
     </header>
     <main class="admin-content">

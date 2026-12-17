@@ -62,9 +62,11 @@ include __DIR__ . '/../includes/layout-head.php';
   <?php } ?>
 
   <div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <div style="font-family:var(--f-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-45);">Étapes (<?php echo $progress; ?>%)</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="font-family:var(--f-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-45);">Étapes</div>
+      <span class="admin-pill admin-pill-accent" style="margin-left:0;"><?php echo $progress; ?>%</span>
     </div>
+    <div class="admin-gauge-bar-track" style="margin-bottom:16px;"><div class="admin-gauge-bar-fill" style="width:<?php echo $progress; ?>%;background:var(--accent);"></div></div>
     <?php if (!$steps) { ?>
       <p style="color:var(--ink-45);">Aucune étape définie.</p>
     <?php } ?>

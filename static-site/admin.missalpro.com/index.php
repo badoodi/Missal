@@ -40,7 +40,7 @@ include __DIR__ . '/includes/layout-head.php';
 ?>
 
 <div class="admin-stats-grid">
-  <div class="admin-stat-tile">
+  <div class="admin-stat-tile admin-stat-tile-accent">
     <span class="admin-stat-value"><?php echo fmt_amount($monthRevenue, DEFAULT_CURRENCY); ?></span>
     <span class="admin-stat-label">Encaissé ce mois</span>
   </div>
@@ -63,13 +63,58 @@ include __DIR__ . '/includes/layout-head.php';
 </div>
 
 <div class="admin-quick-grid">
-  <a href="/devis/nouveau.php" class="admin-quick-tile">+ Nouveau devis</a>
-  <a href="/factures/nouveau.php" class="admin-quick-tile">+ Nouvelle facture</a>
-  <a href="/clients/nouveau.php" class="admin-quick-tile">+ Nouveau client</a>
-  <a href="/projets/nouveau.php" class="admin-quick-tile">+ Nouveau projet</a>
-  <a href="/formulaires/nouveau.php" class="admin-quick-tile">+ Nouveau formulaire</a>
-  <a href="/clients/" class="admin-quick-tile">Voir les clients</a>
+  <a href="/devis/nouveau.php" class="admin-quick-tile">
+    <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+    + Nouveau devis
+  </a>
+  <a href="/factures/nouveau.php" class="admin-quick-tile admin-quick-tile-dark">
+    <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+    + Nouvelle facture
+  </a>
+  <a href="/clients/nouveau.php" class="admin-quick-tile">
+    <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+    + Nouveau client
+  </a>
+  <a href="/projets/nouveau.php" class="admin-quick-tile admin-quick-tile-dark">
+    <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+    + Nouveau projet
+  </a>
+  <a href="/formulaires/nouveau.php" class="admin-quick-tile">
+    <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
+    + Nouveau formulaire
+  </a>
+  <a href="/clients/" class="admin-quick-tile admin-quick-tile-dark">
+    <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+    Voir les clients
+  </a>
 </div>
+
+<?php if ($recentProjects) { ?>
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h2 class="admin-card-title">Avancement des projets récents</h2>
+    <a href="/projets/" class="btn-admin btn-admin-ghost btn-admin-sm" style="margin-left:auto;">Tout voir</a>
+  </div>
+  <div class="admin-gauge-list">
+    <?php
+    $gaugeColors = ['var(--accent)', 'var(--ink)', '#3d7d8f'];
+    foreach ($recentProjects as $gi => $p) {
+      $pct = (int) $p['steps_total'] > 0 ? (int) round($p['steps_done'] / $p['steps_total'] * 100) : 0;
+      $color = $gaugeColors[$gi % count($gaugeColors)];
+    ?>
+      <div class="admin-gauge">
+        <div class="admin-gauge-head">
+          <span class="admin-gauge-dot" style="background:<?php echo $color; ?>;"></span>
+          <span class="admin-gauge-label"><?php echo htmlspecialchars($p['title']); ?></span>
+          <span class="admin-gauge-sub">(<?php echo htmlspecialchars($p['client_name']); ?>)</span>
+          <span class="admin-gauge-amount"><?php echo (int) $p['steps_done']; ?>/<?php echo (int) $p['steps_total']; ?> étapes <span class="admin-pill admin-pill-accent"><?php echo $pct; ?>%</span></span>
+        </div>
+        <div class="admin-gauge-bar-track"><div class="admin-gauge-bar-fill" style="width:<?php echo $pct; ?>%;background:<?php echo $color; ?>;"></div></div>
+      </div>
+    <?php } ?>
+  </div>
+</div>
+<?php } ?>
 
 <div class="admin-card">
   <div class="admin-card-head">
@@ -117,34 +162,6 @@ include __DIR__ . '/includes/layout-head.php';
               <td><?php echo date('d/m/Y', strtotime($inv['issue_date'])); ?></td>
               <td><span class="badge badge-<?php echo $inv['status']; ?>"><?php echo $statusLabels[$inv['status']] ?? $inv['status']; ?></span></td>
               <td><?php echo fmt_amount($inv['total'], $inv['currency']); ?></td>
-            </tr>
-          <?php } ?>
-        </tbody>
-      </table>
-    </div>
-  <?php } ?>
-</div>
-
-<div class="admin-card">
-  <div class="admin-card-head">
-    <h2 class="admin-card-title">Projets récents</h2>
-    <a href="/projets/" class="btn-admin btn-admin-ghost btn-admin-sm" style="margin-left:auto;">Tout voir</a>
-  </div>
-  <?php if (!$recentProjects) { ?>
-    <div class="admin-empty">Aucun projet pour l'instant.</div>
-  <?php } else { ?>
-    <div class="admin-table-wrap">
-      <table class="admin-table">
-        <thead><tr><th>Projet</th><th>Client</th><th>Statut</th><th>Étapes</th></tr></thead>
-        <tbody>
-          <?php foreach ($recentProjects as $p) {
-            $badgeClass = $p['status'] === 'termine' ? 'payee' : ($p['status'] === 'annule' ? 'annulee' : ($p['status'] === 'en_cours' ? 'envoyee' : 'brouillon'));
-          ?>
-            <tr>
-              <td><a href="/projets/voir.php?id=<?php echo $p['id']; ?>"><?php echo htmlspecialchars($p['title']); ?></a></td>
-              <td><?php echo htmlspecialchars($p['client_name']); ?></td>
-              <td><span class="badge badge-<?php echo $badgeClass; ?>"><?php echo PROJECT_STATUS_LABELS[$p['status']] ?? $p['status']; ?></span></td>
-              <td><?php echo (int) $p['steps_done']; ?>/<?php echo (int) $p['steps_total']; ?></td>
             </tr>
           <?php } ?>
         </tbody>

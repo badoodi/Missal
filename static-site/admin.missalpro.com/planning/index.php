@@ -90,73 +90,91 @@ include __DIR__ . '/../includes/layout-head.php';
 
 <?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
 
-<div class="admin-card" data-planning-form <?php echo $error ? '' : 'hidden'; ?>>
-  <div class="admin-card-head">
-    <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-    <div><h2 class="admin-card-title">Planifier un événement</h2><p class="admin-card-desc">Visible uniquement par l'équipe</p></div>
-  </div>
+<div data-planning-form <?php echo $error ? '' : 'hidden'; ?>>
   <form method="post" novalidate>
     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
-    <div class="admin-field">
-      <label>Titre</label>
-      <input type="text" name="title" required placeholder="Ex. Appel brief avec Awa Diop">
-    </div>
 
-    <div class="admin-field">
-      <label>Type</label>
-      <div class="admin-choice-group" data-choice-group>
-        <?php foreach (EVENT_TYPE_LABELS as $val => $label) { ?>
-          <button type="button" class="admin-choice-btn <?php echo $val === 'tache' ? 'active' : ''; ?>" data-choice-value="<?php echo $val; ?>"><?php echo $label; ?></button>
-        <?php } ?>
-      </div>
-      <input type="hidden" name="type" data-choice-hidden value="tache">
-    </div>
-
-    <div class="admin-form-row">
-      <div class="admin-field">
-        <label>Date</label>
-        <input type="date" name="event_date" value="<?php echo htmlspecialchars($selectedDate); ?>">
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <div><h2 class="admin-card-title">Titre &amp; Type</h2><p class="admin-card-desc">Planifier un événement</p></div>
       </div>
       <div class="admin-field">
-        <label>Heure (optionnel)</label>
-        <input type="time" name="event_time">
+        <label>Titre</label>
+        <input type="text" name="title" required placeholder="Ex. Appel brief avec Awa Diop">
       </div>
-    </div>
-
-    <div class="admin-field">
-      <label>Durée</label>
-      <select name="duration_minutes">
-        <option value="">—</option>
-        <?php foreach (EVENT_DURATION_OPTIONS as $minutes => $label) { ?>
-          <option value="<?php echo $minutes; ?>" <?php echo $minutes === 60 ? 'selected' : ''; ?>><?php echo $label; ?></option>
-        <?php } ?>
-      </select>
-    </div>
-
-    <div class="admin-form-row">
       <div class="admin-field">
-        <label>Client (optionnel)</label>
-        <select name="client_id">
-          <option value="">— Aucun —</option>
-          <?php foreach ($clients as $c) { ?>
-            <option value="<?php echo $c['id']; ?>"><?php echo htmlspecialchars($c['name']); ?></option>
+        <label>Type</label>
+        <div class="admin-choice-group" data-choice-group>
+          <?php foreach (EVENT_TYPE_LABELS as $val => $label) { ?>
+            <button type="button" class="admin-choice-btn <?php echo $val === 'tache' ? 'active' : ''; ?>" data-choice-value="<?php echo $val; ?>"><?php echo $label; ?></button>
           <?php } ?>
-        </select>
+        </div>
+        <input type="hidden" name="type" data-choice-hidden value="tache">
       </div>
-      <div class="admin-field">
-        <label>Projet (optionnel)</label>
-        <select name="project_id">
-          <option value="">— Aucun —</option>
-          <?php foreach ($projects as $p) { ?>
-            <option value="<?php echo $p['id']; ?>"><?php echo htmlspecialchars($p['title']); ?></option>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <div><h2 class="admin-card-title">Date &amp; Durée</h2><p class="admin-card-desc">Quand est-ce que ça se passe</p></div>
+      </div>
+      <div class="admin-form-row">
+        <div class="admin-field">
+          <label>Date</label>
+          <input type="date" name="event_date" value="<?php echo htmlspecialchars($selectedDate); ?>">
+        </div>
+        <div class="admin-field">
+          <label>Heure (optionnel)</label>
+          <input type="time" name="event_time">
+        </div>
+      </div>
+      <div class="admin-field" style="max-width:200px;">
+        <label>Durée</label>
+        <select name="duration_minutes">
+          <option value="">—</option>
+          <?php foreach (EVENT_DURATION_OPTIONS as $minutes => $label) { ?>
+            <option value="<?php echo $minutes; ?>" <?php echo $minutes === 60 ? 'selected' : ''; ?>><?php echo $label; ?></option>
           <?php } ?>
         </select>
       </div>
     </div>
 
-    <div class="admin-field">
-      <label>Notes</label>
-      <textarea name="notes" placeholder="Lien de visio, points à préparer…"></textarea>
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+        <div><h2 class="admin-card-title">Client &amp; Projet</h2><p class="admin-card-desc">Optionnel</p></div>
+      </div>
+      <div class="admin-form-row">
+        <div class="admin-field">
+          <label>Client (optionnel)</label>
+          <select name="client_id">
+            <option value="">— Aucun —</option>
+            <?php foreach ($clients as $c) { ?>
+              <option value="<?php echo $c['id']; ?>"><?php echo htmlspecialchars($c['name']); ?></option>
+            <?php } ?>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label>Projet (optionnel)</label>
+          <select name="project_id">
+            <option value="">— Aucun —</option>
+            <?php foreach ($projects as $p) { ?>
+              <option value="<?php echo $p['id']; ?>"><?php echo htmlspecialchars($p['title']); ?></option>
+            <?php } ?>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>
+        <div><h2 class="admin-card-title">Notes</h2><p class="admin-card-desc">Optionnel</p></div>
+      </div>
+      <div class="admin-field">
+        <textarea name="notes" placeholder="Lien de visio, points à préparer…"></textarea>
+      </div>
     </div>
 
     <div class="admin-form-actions">

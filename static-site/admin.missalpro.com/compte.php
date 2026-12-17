@@ -77,7 +77,7 @@ $activeNav = 'compte';
 include __DIR__ . '/includes/layout-head.php';
 ?>
 
-<div class="admin-card" style="max-width:640px;">
+<div class="admin-card">
   <div class="admin-profile-header">
     <div class="admin-profile-avatar-wrap">
       <div class="admin-profile-avatar">
@@ -99,17 +99,29 @@ include __DIR__ . '/includes/layout-head.php';
     <a href="/compte.php?tab=profil" class="admin-tab <?php echo $tab === 'profil' ? 'active' : ''; ?>">Profil</a>
     <a href="/compte.php?tab=securite" class="admin-tab <?php echo $tab === 'securite' ? 'active' : ''; ?>">Sécurité</a>
   </div>
+</div>
 
-  <?php if ($tab === 'profil') { ?>
-    <?php if ($successProfil) { ?><div class="admin-success-box">Profil mis à jour.</div><?php } ?>
-    <?php if ($errorProfil) { ?><div class="admin-error-box"><?php echo htmlspecialchars($errorProfil); ?></div><?php } ?>
-    <form method="post" enctype="multipart/form-data" novalidate>
-      <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
-      <input type="hidden" name="action" value="profil">
+<?php if ($tab === 'profil') { ?>
+  <?php if ($successProfil) { ?><div class="admin-success-box">Profil mis à jour.</div><?php } ?>
+  <?php if ($errorProfil) { ?><div class="admin-error-box"><?php echo htmlspecialchars($errorProfil); ?></div><?php } ?>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
+    <input type="hidden" name="action" value="profil">
 
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+        <div><h2 class="admin-card-title">Photo de profil</h2><p class="admin-card-desc">PNG, JPG ou WEBP, 4 Mo max</p></div>
+      </div>
       <div class="admin-field">
-        <label>Photo de profil</label>
         <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp">
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+        <div><h2 class="admin-card-title">Identité</h2><p class="admin-card-desc">Nom et fonction affichés dans l'équipe</p></div>
       </div>
       <div class="admin-field">
         <label>Nom complet</label>
@@ -119,21 +131,34 @@ include __DIR__ . '/includes/layout-head.php';
         <label>Fonction (optionnel)</label>
         <input type="text" name="headline" placeholder="Ex. Designer &amp; créatif" value="<?php echo htmlspecialchars($member['headline'] ?? ''); ?>">
       </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        <div><h2 class="admin-card-title">Email</h2><p class="admin-card-desc">Pour se connecter</p></div>
+      </div>
       <div class="admin-field">
-        <label>Email</label>
         <input type="email" name="email" required value="<?php echo htmlspecialchars($member['email']); ?>">
       </div>
-      <div class="admin-form-actions">
-        <button type="submit" class="btn-admin btn-admin-primary">Enregistrer</button>
-      </div>
-    </form>
-  <?php } else { ?>
-    <?php if ($successSecurite) { ?><div class="admin-success-box">Mot de passe mis à jour.</div><?php } ?>
-    <?php if ($errorSecurite) { ?><div class="admin-error-box"><?php echo htmlspecialchars($errorSecurite); ?></div><?php } ?>
-    <form method="post" novalidate>
-      <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
-      <input type="hidden" name="action" value="securite">
+    </div>
 
+    <div class="admin-form-actions">
+      <button type="submit" class="btn-admin btn-admin-primary">Enregistrer</button>
+    </div>
+  </form>
+<?php } else { ?>
+  <?php if ($successSecurite) { ?><div class="admin-success-box">Mot de passe mis à jour.</div><?php } ?>
+  <?php if ($errorSecurite) { ?><div class="admin-error-box"><?php echo htmlspecialchars($errorSecurite); ?></div><?php } ?>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
+    <input type="hidden" name="action" value="securite">
+
+    <div class="admin-card">
+      <div class="admin-card-head">
+        <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <div><h2 class="admin-card-title">Mot de passe</h2><p class="admin-card-desc">Déconnecte tes autres sessions</p></div>
+      </div>
       <div class="admin-field">
         <label>Mot de passe actuel</label>
         <input type="password" name="current_password" required>
@@ -148,11 +173,12 @@ include __DIR__ . '/includes/layout-head.php';
           <input type="password" name="confirm_password" required minlength="8">
         </div>
       </div>
-      <div class="admin-form-actions">
-        <button type="submit" class="btn-admin btn-admin-primary">Changer le mot de passe</button>
-      </div>
-    </form>
-  <?php } ?>
-</div>
+    </div>
+
+    <div class="admin-form-actions">
+      <button type="submit" class="btn-admin btn-admin-primary">Changer le mot de passe</button>
+    </div>
+  </form>
+<?php } ?>
 
 <?php include __DIR__ . '/includes/layout-foot.php'; ?>

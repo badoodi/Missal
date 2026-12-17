@@ -49,48 +49,68 @@ $activeNav = 'clients';
 include __DIR__ . '/../includes/layout-head.php';
 ?>
 
-<div class="admin-card" style="max-width:640px;">
-  <div class="admin-card-head">
-    <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
-    <div><h2 class="admin-card-title">Modifier le client</h2><p class="admin-card-desc">Coordonnées et notes internes</p></div>
-  </div>
-  <?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
-  <form method="post" novalidate>
-    <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
+<?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
+
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+      <div><h2 class="admin-card-title">Identité</h2><p class="admin-card-desc">Nom et entreprise</p></div>
+    </div>
     <div class="admin-field">
       <label>Nom complet *</label>
       <input type="text" name="name" required value="<?php echo htmlspecialchars($values['name']); ?>">
     </div>
+    <div class="admin-field">
+      <label>Entreprise</label>
+      <input type="text" name="company" value="<?php echo htmlspecialchars($values['company'] ?? ''); ?>">
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+      <div><h2 class="admin-card-title">Coordonnées</h2><p class="admin-card-desc">Pour le contacter</p></div>
+    </div>
     <div class="admin-form-row">
-      <div class="admin-field">
-        <label>Entreprise</label>
-        <input type="text" name="company" value="<?php echo htmlspecialchars($values['company'] ?? ''); ?>">
-      </div>
       <div class="admin-field">
         <label>Email</label>
         <input type="email" name="email" value="<?php echo htmlspecialchars($values['email'] ?? ''); ?>">
       </div>
-    </div>
-    <div class="admin-form-row">
       <div class="admin-field">
         <label>Téléphone</label>
         <input type="text" name="phone" value="<?php echo htmlspecialchars($values['phone'] ?? ''); ?>">
       </div>
-      <div class="admin-field">
-        <label>Adresse</label>
-        <input type="text" name="address" value="<?php echo htmlspecialchars($values['address'] ?? ''); ?>">
-      </div>
     </div>
     <div class="admin-field">
-      <label>Notes internes</label>
+      <label>Adresse</label>
+      <input type="text" name="address" value="<?php echo htmlspecialchars($values['address'] ?? ''); ?>">
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>
+      <div><h2 class="admin-card-title">Notes internes</h2><p class="admin-card-desc">Optionnel</p></div>
+    </div>
+    <div class="admin-field">
       <textarea name="notes"><?php echo htmlspecialchars($values['notes'] ?? ''); ?></textarea>
     </div>
-    <div class="admin-form-actions">
-      <button type="submit" class="btn-admin btn-admin-primary">Enregistrer</button>
-      <a href="/clients/" class="btn-admin btn-admin-ghost">Retour</a>
-    </div>
-  </form>
-  <form method="post" action="/clients/supprimer.php" data-confirm="Supprimer définitivement ce client ?" style="margin-top:14px;">
+  </div>
+
+  <div class="admin-form-actions">
+    <button type="submit" class="btn-admin btn-admin-primary">Enregistrer</button>
+    <a href="/clients/" class="btn-admin btn-admin-ghost">Retour</a>
+  </div>
+</form>
+
+<div class="admin-card">
+  <div class="admin-card-head">
+    <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+    <div><h2 class="admin-card-title">Zone de danger</h2><p class="admin-card-desc">Action irréversible</p></div>
+  </div>
+  <form method="post" action="/clients/supprimer.php" data-confirm="Supprimer définitivement ce client ?">
     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
     <input type="hidden" name="id" value="<?php echo $id; ?>">
     <button type="submit" class="btn-admin btn-admin-danger">Supprimer ce client</button>

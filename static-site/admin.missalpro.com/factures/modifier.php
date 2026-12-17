@@ -76,33 +76,41 @@ include __DIR__ . '/../includes/layout-head.php';
 
   <div class="admin-card">
     <div class="admin-card-head">
-      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
-      <div><h2 class="admin-card-title">Informations de la facture</h2><p class="admin-card-desc">Client, objet et dates</p></div>
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+      <div><h2 class="admin-card-title">Type de document</h2><p class="admin-card-desc">Facture définitive ou proforma</p></div>
     </div>
-
-    <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:18px;">
-      <input type="checkbox" name="is_proforma" <?php echo $values['is_proforma'] ? 'checked' : ''; ?> style="width:auto;">
+    <label class="admin-switch">
+      <input type="checkbox" name="is_proforma" <?php echo $values['is_proforma'] ? 'checked' : ''; ?>>
+      <span class="admin-switch-track"></span>
       Facture Proforma (document non définitif, sans valeur comptable)
     </label>
+  </div>
 
-    <div class="admin-form-row">
-      <div class="admin-field">
-        <label>Client *</label>
-        <select name="client_id" required>
-          <?php foreach ($clients as $c) { ?>
-            <option value="<?php echo $c['id']; ?>" <?php echo (string) $values['client_id'] === (string) $c['id'] ? 'selected' : ''; ?>><?php echo htmlspecialchars($c['name']); ?></option>
-          <?php } ?>
-        </select>
-      </div>
-      <div class="admin-field">
-        <label>Devise</label>
-        <input type="text" name="currency" value="<?php echo htmlspecialchars($values['currency']); ?>">
-      </div>
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+      <div><h2 class="admin-card-title">Client &amp; Objet</h2><p class="admin-card-desc">Destinataire de la facture</p></div>
+    </div>
+
+    <div class="admin-field">
+      <label>Client *</label>
+      <select name="client_id" required>
+        <?php foreach ($clients as $c) { ?>
+          <option value="<?php echo $c['id']; ?>" <?php echo (string) $values['client_id'] === (string) $c['id'] ? 'selected' : ''; ?>><?php echo htmlspecialchars($c['name']); ?></option>
+        <?php } ?>
+      </select>
     </div>
 
     <div class="admin-field">
       <label>Objet de la facture</label>
       <input type="text" name="subject" value="<?php echo htmlspecialchars($values['subject'] ?? ''); ?>">
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <div><h2 class="admin-card-title">Dates &amp; Devise</h2><p class="admin-card-desc">Émission, échéance et monnaie</p></div>
     </div>
 
     <div class="admin-form-row">
@@ -114,6 +122,10 @@ include __DIR__ . '/../includes/layout-head.php';
         <label>Échéance</label>
         <input type="date" name="due_date" value="<?php echo htmlspecialchars($values['due_date'] ?? ''); ?>">
       </div>
+    </div>
+    <div class="admin-field" style="max-width:200px;">
+      <label>Devise</label>
+      <input type="text" name="currency" value="<?php echo htmlspecialchars($values['currency']); ?>">
     </div>
   </div>
 
@@ -140,8 +152,8 @@ include __DIR__ . '/../includes/layout-head.php';
 
   <div class="admin-card">
     <div class="admin-card-head">
-      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
-      <div><h2 class="admin-card-title">Tarification</h2><p class="admin-card-desc">Remise, TVA et totaux</p></div>
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+      <div><h2 class="admin-card-title">TVA &amp; Remise</h2><p class="admin-card-desc">Totaux calculés automatiquement</p></div>
     </div>
 
     <div class="admin-form-row">

@@ -69,12 +69,31 @@ include __DIR__ . '/../includes/layout-head.php';
   <div class="admin-card">
     <div class="admin-card-head">
       <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-      <div><h2 class="admin-card-title">Informations du projet</h2><p class="admin-card-desc">L'essentiel pour démarrer</p></div>
+      <div><h2 class="admin-card-title">Titre &amp; Type</h2><p class="admin-card-desc">L'essentiel pour démarrer</p></div>
     </div>
 
     <div class="admin-field">
       <label>Titre du projet *</label>
       <input type="text" name="title" required value="<?php echo htmlspecialchars($values['title']); ?>">
+    </div>
+
+    <div class="admin-field">
+      <label>Type de projet</label>
+      <div class="admin-choice-group" data-choice-group>
+        <?php foreach ($predefinedTypes as $t) { ?>
+          <button type="button" class="admin-choice-btn <?php echo !$isCustomType && $values['project_type'] === $t ? 'active' : ''; ?>" data-choice-value="<?php echo htmlspecialchars($t); ?>"><?php echo htmlspecialchars($t); ?></button>
+        <?php } ?>
+        <button type="button" class="admin-choice-btn admin-choice-btn-dashed <?php echo $isCustomType ? 'active' : ''; ?>" data-choice-custom>+ Autre</button>
+      </div>
+      <input type="text" class="admin-choice-custom" data-choice-custom-input placeholder="Préciser le type de projet" value="<?php echo $isCustomType ? htmlspecialchars($values['project_type']) : ''; ?>" <?php echo $isCustomType ? '' : 'hidden'; ?>>
+      <input type="hidden" name="project_type" data-choice-hidden value="<?php echo htmlspecialchars($values['project_type']); ?>">
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+      <div><h2 class="admin-card-title">Client &amp; Statut</h2><p class="admin-card-desc">Qui, et où en est le projet</p></div>
     </div>
 
     <div class="admin-form-row">
@@ -94,18 +113,6 @@ include __DIR__ . '/../includes/layout-head.php';
           <?php } ?>
         </select>
       </div>
-    </div>
-
-    <div class="admin-field">
-      <label>Type de projet</label>
-      <div class="admin-choice-group" data-choice-group>
-        <?php foreach ($predefinedTypes as $t) { ?>
-          <button type="button" class="admin-choice-btn <?php echo !$isCustomType && $values['project_type'] === $t ? 'active' : ''; ?>" data-choice-value="<?php echo htmlspecialchars($t); ?>"><?php echo htmlspecialchars($t); ?></button>
-        <?php } ?>
-        <button type="button" class="admin-choice-btn admin-choice-btn-dashed <?php echo $isCustomType ? 'active' : ''; ?>" data-choice-custom>+ Autre</button>
-      </div>
-      <input type="text" class="admin-choice-custom" data-choice-custom-input placeholder="Préciser le type de projet" value="<?php echo $isCustomType ? htmlspecialchars($values['project_type']) : ''; ?>" <?php echo $isCustomType ? '' : 'hidden'; ?>>
-      <input type="hidden" name="project_type" data-choice-hidden value="<?php echo htmlspecialchars($values['project_type']); ?>">
     </div>
   </div>
 

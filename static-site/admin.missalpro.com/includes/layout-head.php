@@ -1,6 +1,7 @@
 <?php
 /**
- * Expects (optional): $pageTitle, $activeNav (one of: dashboard, devis, factures, clients, membres, profil)
+ * Expects (optional): $pageTitle, $activeNav (one of: dashboard, planning, devis, factures,
+ * finances, clients, projets, formulaires, membres, parametres, compte)
  * Requires auth.php to already be included and require_login() already called by the page.
  */
 $user = current_user();
@@ -28,12 +29,14 @@ $activeNav = $activeNav ?? '';
     </div>
     <nav class="admin-nav">
       <a href="/" class="<?php echo $activeNav === 'dashboard' ? 'active' : ''; ?>">Tableau de bord</a>
+      <a href="/planning/" class="<?php echo $activeNav === 'planning' ? 'active' : ''; ?>">Planning</a>
       <a href="/devis/" class="<?php echo $activeNav === 'devis' ? 'active' : ''; ?>">Devis</a>
       <a href="/factures/" class="<?php echo $activeNav === 'factures' ? 'active' : ''; ?>">Factures</a>
       <a href="/finances.php" class="<?php echo $activeNav === 'finances' ? 'active' : ''; ?>">Finances</a>
       <a href="/clients/" class="<?php echo $activeNav === 'clients' ? 'active' : ''; ?>">Clients</a>
       <a href="/projets/" class="<?php echo $activeNav === 'projets' ? 'active' : ''; ?>">Projets</a>
       <a href="/formulaires/" class="<?php echo $activeNav === 'formulaires' ? 'active' : ''; ?>">Formulaires</a>
+      <a href="/compte.php" class="<?php echo $activeNav === 'compte' ? 'active' : ''; ?>">Mon compte</a>
       <?php if (is_admin()) { ?>
       <a href="/membres/" class="<?php echo $activeNav === 'membres' ? 'active' : ''; ?>">Membres</a>
       <a href="/parametres.php" class="<?php echo $activeNav === 'parametres' ? 'active' : ''; ?>">Paramètres</a>
@@ -55,6 +58,9 @@ $activeNav = $activeNav ?? '';
     <?php if ($activeNav === 'dashboard') {
       $nameParts = preg_split('/\s+/', trim($user['name']));
       $initials = mb_strtoupper(mb_substr($nameParts[0] ?? '', 0, 1) . mb_substr(end($nameParts), 0, 1));
+      $avatarPath = db()->prepare('SELECT avatar_path FROM mf_members WHERE id = ?');
+      $avatarPath->execute([$user['id']]);
+      $avatarPath = $avatarPath->fetchColumn();
     ?>
     <header class="admin-greeting">
       <div class="admin-greeting-row">
@@ -63,7 +69,13 @@ $activeNav = $activeNav ?? '';
         </button>
         <h1 class="admin-greeting-title">Bonjour,<br><span><?php echo htmlspecialchars($user['name']); ?></span></h1>
       </div>
-      <div class="admin-greeting-avatar"><?php echo htmlspecialchars($initials); ?></div>
+      <div class="admin-greeting-avatar">
+        <?php if ($avatarPath) { ?>
+          <img src="<?php echo htmlspecialchars(public_base_url() . $avatarPath); ?>" alt="">
+        <?php } else { ?>
+          <?php echo htmlspecialchars($initials); ?>
+        <?php } ?>
+      </div>
     </header>
     <?php } else { ?>
     <header class="admin-hero">

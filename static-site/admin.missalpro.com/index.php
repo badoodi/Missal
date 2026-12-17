@@ -72,27 +72,31 @@ include __DIR__ . '/includes/layout-head.php';
 </div>
 
 <div class="admin-quick-grid">
-  <a href="/devis/nouveau.php" class="admin-quick-tile">
+  <a href="/planning/" class="admin-quick-tile">
+    <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+    + Planifier un événement
+  </a>
+  <a href="/devis/nouveau.php" class="admin-quick-tile admin-quick-tile-dark">
     <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
     + Nouveau devis
   </a>
-  <a href="/factures/nouveau.php" class="admin-quick-tile admin-quick-tile-dark">
+  <a href="/factures/nouveau.php" class="admin-quick-tile">
     <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
     + Nouvelle facture
   </a>
-  <a href="/clients/nouveau.php" class="admin-quick-tile">
+  <a href="/clients/nouveau.php" class="admin-quick-tile admin-quick-tile-dark">
     <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
     + Nouveau client
   </a>
-  <a href="/projets/nouveau.php" class="admin-quick-tile admin-quick-tile-dark">
+  <a href="/projets/nouveau.php" class="admin-quick-tile">
     <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
     + Nouveau projet
   </a>
-  <a href="/formulaires/nouveau.php" class="admin-quick-tile">
+  <a href="/formulaires/nouveau.php" class="admin-quick-tile admin-quick-tile-dark">
     <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></span>
     + Nouveau formulaire
   </a>
-  <a href="/clients/" class="admin-quick-tile admin-quick-tile-dark">
+  <a href="/clients/" class="admin-quick-tile">
     <span class="admin-quick-tile-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
     Voir les clients
   </a>

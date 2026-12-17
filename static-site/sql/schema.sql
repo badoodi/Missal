@@ -16,8 +16,17 @@ CREATE TABLE IF NOT EXISTS mf_members (
   password_hash VARCHAR(255) NOT NULL,
   role ENUM('admin', 'membre') NOT NULL DEFAULT 'membre',
   active TINYINT(1) NOT NULL DEFAULT 1,
+  avatar_path VARCHAR(255) NULL,
+  headline VARCHAR(160) NULL COMMENT 'Courte fonction affichée sous le nom (ex. "Designer & créatif")',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Si mf_members existait déjà avant l'ajout de ces 2 colonnes (import précédent
+-- de ce schéma), cette ALTER les ajoute sans erreur ; sinon elle ne fait rien
+-- puisqu'elles sont déjà dans la CREATE TABLE ci-dessus.
+ALTER TABLE mf_members
+  ADD COLUMN IF NOT EXISTS avatar_path VARCHAR(255) NULL,
+  ADD COLUMN IF NOT EXISTS headline VARCHAR(160) NULL COMMENT 'Courte fonction affichée sous le nom (ex. "Designer & créatif")';
 
 CREATE TABLE IF NOT EXISTS mf_clients (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -223,4 +232,24 @@ CREATE TABLE IF NOT EXISTS mf_form_response_answers (
   answer_text TEXT NULL,
   FOREIGN KEY (response_id) REFERENCES mf_form_responses(id) ON DELETE CASCADE,
   FOREIGN KEY (question_id) REFERENCES mf_form_questions(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ===================== Planning =====================
+
+CREATE TABLE IF NOT EXISTS mf_events (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(190) NOT NULL,
+  type ENUM('tache', 'rendez_vous', 'projet', 'livraison') NOT NULL DEFAULT 'tache',
+  event_date DATE NOT NULL,
+  event_time TIME NULL,
+  duration_minutes SMALLINT UNSIGNED NULL,
+  client_id INT UNSIGNED NULL,
+  project_id INT UNSIGNED NULL,
+  notes TEXT NULL,
+  created_by INT UNSIGNED NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_mf_events_date (event_date),
+  FOREIGN KEY (client_id) REFERENCES mf_clients(id) ON DELETE SET NULL,
+  FOREIGN KEY (project_id) REFERENCES mf_projects(id) ON DELETE SET NULL,
+  FOREIGN KEY (created_by) REFERENCES mf_members(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

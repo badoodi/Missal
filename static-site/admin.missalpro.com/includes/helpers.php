@@ -73,3 +73,48 @@ const FORM_QUESTION_TYPE_PREVIEWS = [
   'nombre' => 'Valeur numérique',
   'date' => 'Une date',
 ];
+
+const EVENT_TYPE_LABELS = [
+  'tache' => 'Tâche',
+  'rendez_vous' => 'Rendez-vous',
+  'projet' => 'Projet',
+  'livraison' => 'Livraison',
+];
+
+const EVENT_TYPE_ICONS = [
+  'tache' => '<path d="M9 11l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/>',
+  'rendez_vous' => '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  'projet' => '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  'livraison' => '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+];
+
+const EVENT_DURATION_OPTIONS = [
+  15 => '15 min', 30 => '30 min', 45 => '45 min', 60 => '1 h',
+  90 => '1 h 30', 120 => '2 h', 180 => '3 h', 240 => '4 h',
+];
+
+// Reçoit un champ $_FILES, le valide (image PNG/JPG/WEBP, 4 Mo max) et le déplace
+// vers $destDir (chemin absolu disque). Retourne le chemin web public (relatif à
+// la racine du site, ex. "/uploads/avatars/xxx.png") ou null si aucun fichier envoyé.
+function handle_upload(string $field, string $destDir, string $publicPrefix): ?string {
+  if (empty($_FILES[$field]['name']) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) {
+    return null;
+  }
+  if ($_FILES[$field]['error'] !== UPLOAD_ERR_OK) {
+    throw new RuntimeException("Erreur lors de l'envoi du fichier.");
+  }
+  $allowed = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp'];
+  $mime = mime_content_type($_FILES[$field]['tmp_name']);
+  if (!isset($allowed[$mime])) {
+    throw new RuntimeException('Format non supporté (PNG, JPG ou WEBP uniquement).');
+  }
+  if ($_FILES[$field]['size'] > 4 * 1024 * 1024) {
+    throw new RuntimeException('Fichier trop volumineux (4 Mo max).');
+  }
+  $filename = $field . '-' . bin2hex(random_bytes(6)) . '.' . $allowed[$mime];
+  $destPath = rtrim($destDir, '/') . '/' . $filename;
+  if (!move_uploaded_file($_FILES[$field]['tmp_name'], $destPath)) {
+    throw new RuntimeException("Impossible d'enregistrer le fichier.");
+  }
+  return rtrim($publicPrefix, '/') . '/' . $filename;
+}

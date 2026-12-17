@@ -8,35 +8,12 @@ $settings = get_company_settings();
 $error = '';
 $success = false;
 
-function handle_upload(string $field, string $destDir): ?string {
-  if (empty($_FILES[$field]['name']) || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE) {
-    return null;
-  }
-  if ($_FILES[$field]['error'] !== UPLOAD_ERR_OK) {
-    throw new RuntimeException("Erreur lors de l'envoi du fichier.");
-  }
-  $allowed = ['image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp'];
-  $mime = mime_content_type($_FILES[$field]['tmp_name']);
-  if (!isset($allowed[$mime])) {
-    throw new RuntimeException('Format non supporté (PNG, JPG ou WEBP uniquement).');
-  }
-  if ($_FILES[$field]['size'] > 4 * 1024 * 1024) {
-    throw new RuntimeException('Fichier trop volumineux (4 Mo max).');
-  }
-  $filename = $field . '-' . bin2hex(random_bytes(6)) . '.' . $allowed[$mime];
-  $destPath = $destDir . '/' . $filename;
-  if (!move_uploaded_file($_FILES[$field]['tmp_name'], $destPath)) {
-    throw new RuntimeException("Impossible d'enregistrer le fichier.");
-  }
-  return '/uploads/company/' . $filename;
-}
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   csrf_check();
   try {
     $uploadsDir = __DIR__ . '/../uploads/company';
-    $stampPath = handle_upload('stamp', $uploadsDir) ?? ($settings['stamp_path'] ?? null);
-    $signaturePath = handle_upload('signature', $uploadsDir) ?? ($settings['signature_path'] ?? null);
+    $stampPath = handle_upload('stamp', $uploadsDir, '/uploads/company') ?? ($settings['stamp_path'] ?? null);
+    $signaturePath = handle_upload('signature', $uploadsDir, '/uploads/company') ?? ($settings['signature_path'] ?? null);
     $signatureName = trim($_POST['signature_name'] ?? '');
     $paymentInstructions = trim($_POST['payment_instructions'] ?? '');
     $footerMentions = trim($_POST['footer_mentions'] ?? '');
@@ -60,9 +37,9 @@ include __DIR__ . '/includes/layout-head.php';
 
 <div class="admin-card" style="max-width:640px;">
   <div class="admin-card-head">
-    <h2 class="admin-card-title">Cachet &amp; signature</h2>
+    <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+    <div><h2 class="admin-card-title">Cachet &amp; signature</h2><p class="admin-card-desc">Apposés automatiquement en bas de chaque devis et facture générés en PDF.</p></div>
   </div>
-  <p class="admin-card-desc" style="margin-bottom:18px;">Apposés automatiquement en bas de chaque devis et facture générés en PDF.</p>
   <form method="post" enctype="multipart/form-data">
     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
 

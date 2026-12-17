@@ -303,6 +303,18 @@
     renumber();
   }
 
+  // Affiche/masque le formulaire "Planifier un événement" (page Planning).
+  function initPlanningToggle() {
+    var form = document.querySelector("[data-planning-form]");
+    if (!form) return;
+    document.querySelectorAll("[data-planning-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        form.hidden = !form.hidden;
+        if (!form.hidden) form.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
   function initConfirmDelete() {
     document.querySelectorAll("[data-confirm]").forEach(function (form) {
       form.addEventListener("submit", function (e) {
@@ -497,6 +509,7 @@
     initProjectForm();
     initSteps();
     initQuestions();
+    initPlanningToggle();
     initConfirmDelete();
   });
 })();

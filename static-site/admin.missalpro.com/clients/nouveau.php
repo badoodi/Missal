@@ -29,6 +29,10 @@ include __DIR__ . '/../includes/layout-head.php';
 ?>
 
 <div class="admin-card" style="max-width:640px;">
+  <div class="admin-card-head">
+    <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+    <div><h2 class="admin-card-title">Nouveau client</h2><p class="admin-card-desc">Coordonnées et notes internes</p></div>
+  </div>
   <?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
   <form method="post" novalidate>
     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">

@@ -50,6 +50,10 @@ include __DIR__ . '/../includes/layout-head.php';
 ?>
 
 <div class="admin-card" style="max-width:640px;">
+  <div class="admin-card-head">
+    <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+    <div><h2 class="admin-card-title">Modifier le client</h2><p class="admin-card-desc">Coordonnées et notes internes</p></div>
+  </div>
   <?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
   <form method="post" novalidate>
     <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
@@ -95,7 +99,10 @@ include __DIR__ . '/../includes/layout-head.php';
 
 <?php if ($quotes || $invoices) { ?>
 <div class="admin-card">
-  <h2 class="admin-card-title" style="margin-bottom:14px;">Documents liés</h2>
+  <div class="admin-card-head" style="margin-bottom:14px;">
+    <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span>
+    <h2 class="admin-card-title">Documents liés</h2>
+  </div>
   <?php foreach ($quotes as $q) { ?>
     <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(11,13,14,0.07);">
       <a href="/devis/voir.php?id=<?php echo $q['id']; ?>">Devis <?php echo htmlspecialchars($q['number']); ?></a>

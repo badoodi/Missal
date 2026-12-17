@@ -1,0 +1,20 @@
+# --- Accès à l'administration via le sous-domaine admin.missalpro.com ---
+# Permet d'ouvrir https://admin.missalpro.com/ directement sur le tableau
+# de bord (qui redirige vers la connexion si besoin), sans changer aucun
+# lien interne : tout /admin/... continue de fonctionner tel quel.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^admin\.missalpro\.com$ [NC]
+RewriteCond %{REQUEST_URI} ^/$
+RewriteRule ^$ /admin/ [L]
+
+# --- Étape 2 (à activer une fois le sous-domaine en ligne et testé) ---
+# Une fois que https://admin.missalpro.com fonctionne correctement, retire
+# les "#" des 3 lignes ci-dessous : /admin/ ne sera alors plus accessible
+# du tout depuis missalpro.com ou www.missalpro.com, uniquement depuis
+# admin.missalpro.com. Teste bien le sous-domaine AVANT d'activer ce bloc,
+# sinon l'administration devient inaccessible tant que le sous-domaine
+# n'est pas opérationnel (propagation DNS, certificat SSL, etc.).
+#
+# RewriteCond %{HTTP_HOST} !^admin\.missalpro\.com$ [NC]
+# RewriteCond %{REQUEST_URI} ^/admin
+# RewriteRule ^ - [R=404]

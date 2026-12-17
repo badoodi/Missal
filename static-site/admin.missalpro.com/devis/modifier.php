@@ -139,28 +139,36 @@ include __DIR__ . '/../includes/layout-head.php';
       <div><h2 class="admin-card-title">TVA &amp; Remise</h2><p class="admin-card-desc">Totaux calculés automatiquement</p></div>
     </div>
 
-    <div class="admin-form-row">
+    <label class="admin-switch" style="margin-bottom:14px;">
+      <input type="checkbox" data-discount-toggle <?php echo $values['discount_type'] !== 'none' ? 'checked' : ''; ?>>
+      <span class="admin-switch-track"></span>
+      Appliquer une remise / réduction
+    </label>
+    <div class="admin-form-row" data-discount-fields style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
       <div class="admin-field">
-        <label>Remise</label>
-        <select name="discount_type" data-discounttype>
-          <option value="none" <?php echo $values['discount_type'] === 'none' ? 'selected' : ''; ?>>Aucune</option>
+        <label>Type de remise</label>
+        <select data-discount-choice>
           <option value="percent" <?php echo $values['discount_type'] === 'percent' ? 'selected' : ''; ?>>Pourcentage (%)</option>
           <option value="fixed" <?php echo $values['discount_type'] === 'fixed' ? 'selected' : ''; ?>>Montant fixe</option>
         </select>
       </div>
-      <div class="admin-field" data-discountvalue-wrap style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
+      <div class="admin-field">
         <label>Valeur de la remise</label>
         <input type="number" step="0.01" min="0" name="discount_value" data-discountvalue value="<?php echo htmlspecialchars((string) $values['discount_value']); ?>">
       </div>
     </div>
+    <input type="hidden" name="discount_type" data-discounttype value="<?php echo htmlspecialchars($values['discount_type']); ?>">
 
-    <label style="display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:16px;">
-      <input type="checkbox" name="apply_tax" data-applytax <?php echo $values['apply_tax'] ? 'checked' : ''; ?> style="width:auto;">
-      Appliquer la TVA
-    </label>
-    <div class="admin-field" data-taxrate-row style="max-width:160px;<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>">
-      <label>TVA (%)</label>
-      <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
+    <div class="admin-form-row">
+      <label class="admin-switch" style="margin-top:28px;">
+        <input type="checkbox" name="apply_tax" data-applytax <?php echo $values['apply_tax'] ? 'checked' : ''; ?>>
+        <span class="admin-switch-track"></span>
+        Appliquer la TVA
+      </label>
+      <div class="admin-field" data-taxrate-row style="<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>">
+        <label>TVA (%)</label>
+        <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
+      </div>
     </div>
 
     <div class="admin-totals">
@@ -193,8 +201,7 @@ include __DIR__ . '/../includes/layout-head.php';
   <div class="admin-doc-preview-page" data-doc-preview>
     <div class="admin-doc-preview-top">
       <div class="admin-doc-preview-brand">
-        <div class="admin-doc-preview-logo"><?php echo htmlspecialchars(mb_substr(COMPANY_NAME, 0, 1)); ?></div>
-        <div class="admin-doc-preview-companyname"><?php echo htmlspecialchars(COMPANY_NAME); ?></div>
+        <img class="admin-doc-preview-logo" src="<?php echo htmlspecialchars(public_base_url() . '/uploads/logo-1785414228721.png'); ?>" alt="<?php echo htmlspecialchars(COMPANY_NAME); ?>">
       </div>
       <div class="admin-doc-preview-label" data-preview-label>DEVIS</div>
     </div>

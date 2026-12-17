@@ -303,6 +303,27 @@
     renumber();
   }
 
+  // Interrupteur "Appliquer une remise" : bascule le type+valeur de remise et garde
+  // un champ caché "discount_type" à "none" quand l'interrupteur est désactivé.
+  function initDiscountToggle() {
+    document.querySelectorAll("[data-discount-toggle]").forEach(function (toggle) {
+      var scope = toggle.closest(".admin-card") || document;
+      var fieldsWrap = scope.querySelector("[data-discount-fields], [data-project-discount-fields]");
+      var choiceSelect = scope.querySelector("[data-discount-choice], [data-project-discount-choice]");
+      var hidden = scope.querySelector("[data-discounttype], [data-project-discount-type]");
+      function sync() {
+        var on = toggle.checked;
+        if (fieldsWrap) fieldsWrap.style.display = on ? "" : "none";
+        if (hidden) {
+          hidden.value = on ? (choiceSelect ? choiceSelect.value : "percent") : "none";
+          hidden.dispatchEvent(new Event("change"));
+        }
+      }
+      toggle.addEventListener("change", sync);
+      if (choiceSelect) choiceSelect.addEventListener("change", sync);
+    });
+  }
+
   // Affiche/masque le formulaire "Planifier un événement" (page Planning).
   function initPlanningToggle() {
     var form = document.querySelector("[data-planning-form]");
@@ -509,6 +530,7 @@
     initProjectForm();
     initSteps();
     initQuestions();
+    initDiscountToggle();
     initPlanningToggle();
     initConfirmDelete();
   });

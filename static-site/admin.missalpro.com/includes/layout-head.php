@@ -4,6 +4,7 @@
  * finances, clients, projets, formulaires, membres, parametres, compte)
  * Requires auth.php to already be included and require_login() already called by the page.
  */
+require_once __DIR__ . '/helpers.php';
 $user = current_user();
 $activeNav = $activeNav ?? '';
 ?>

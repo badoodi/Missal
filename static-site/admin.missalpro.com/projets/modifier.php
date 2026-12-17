@@ -142,7 +142,7 @@ include __DIR__ . '/../includes/layout-head.php';
       <span class="admin-switch-track"></span>
       Appliquer une remise / réduction
     </label>
-    <div class="admin-form-row" data-project-discount-fields style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
+    <div class="admin-row-inline" data-project-discount-fields style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
       <div class="admin-field">
         <label>Type de remise</label>
         <select data-project-discount-choice>

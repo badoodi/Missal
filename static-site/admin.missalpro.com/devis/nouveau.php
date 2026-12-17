@@ -144,7 +144,7 @@ include __DIR__ . '/../includes/layout-head.php';
         <span class="admin-switch-track"></span>
         Appliquer une remise / réduction
       </label>
-      <div class="admin-form-row" data-discount-fields style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
+      <div class="admin-row-inline" data-discount-fields style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
         <div class="admin-field">
           <label>Type de remise</label>
           <select data-discount-choice>
@@ -159,8 +159,8 @@ include __DIR__ . '/../includes/layout-head.php';
       </div>
       <input type="hidden" name="discount_type" data-discounttype value="<?php echo htmlspecialchars($values['discount_type']); ?>">
 
-      <div class="admin-form-row">
-        <label class="admin-switch" style="margin-top:28px;">
+      <div class="admin-row-inline">
+        <label class="admin-switch">
           <input type="checkbox" name="apply_tax" data-applytax <?php echo $values['apply_tax'] ? 'checked' : ''; ?>>
           <span class="admin-switch-track"></span>
           Appliquer la TVA

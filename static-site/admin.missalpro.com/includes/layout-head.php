@@ -76,13 +76,14 @@ $activeNav = $activeNav ?? '';
   <div class="admin-sidebar-overlay" data-admin-sidebar-overlay="1"></div>
 
   <div class="admin-main">
-    <?php if ($activeNav === 'dashboard') {
+    <?php
       $nameParts = preg_split('/\s+/', trim($user['name']));
       $initials = mb_strtoupper(mb_substr($nameParts[0] ?? '', 0, 1) . mb_substr(end($nameParts), 0, 1));
       $avatarPath = db()->prepare('SELECT avatar_path FROM mf_members WHERE id = ?');
       $avatarPath->execute([$user['id']]);
       $avatarPath = $avatarPath->fetchColumn();
     ?>
+    <?php if ($activeNav === 'dashboard') { ?>
     <header class="admin-greeting">
       <div class="admin-greeting-row">
         <button type="button" class="admin-menu-btn admin-menu-btn-dark" data-admin-menu-toggle="1" aria-label="Menu">
@@ -106,6 +107,13 @@ $activeNav = $activeNav ?? '';
       <div class="admin-hero-body">
         <span class="admin-hero-eyebrow">Missal Studio — Gestion</span>
         <h1 class="admin-page-title"><?php echo htmlspecialchars($pageTitle ?? 'Tableau de bord'); ?></h1>
+      </div>
+      <div class="admin-greeting-avatar admin-hero-avatar">
+        <?php if ($avatarPath) { ?>
+          <img src="<?php echo htmlspecialchars(public_base_url() . $avatarPath); ?>" alt="">
+        <?php } else { ?>
+          <?php echo htmlspecialchars($initials); ?>
+        <?php } ?>
       </div>
     </header>
     <?php } ?>

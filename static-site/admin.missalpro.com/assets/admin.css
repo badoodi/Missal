@@ -99,6 +99,9 @@ img { max-width: 100%; }
   border: 1px solid rgba(238,241,242,0.08); pointer-events: none;
 }
 .admin-hero-body { position: relative; z-index: 1; min-width: 0; }
+.admin-greeting-avatar.admin-hero-avatar {
+  position: relative; z-index: 1; margin-left: auto; width: 46px; height: 46px; border: 2px solid rgba(238,241,242,0.3);
+}
 .admin-hero-eyebrow {
   font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--accent-light); display: block; margin-bottom: 6px;
@@ -274,7 +277,12 @@ img { max-width: 100%; }
   background: var(--bg); border-color: transparent; text-align: center; color-scheme: light;
 }
 .admin-field input[type="date"]:focus, .admin-field input[type="time"]:focus { background: #fff; border-color: var(--accent); }
+.admin-field input[type="date"]::-webkit-calendar-picker-indicator,
+.admin-field input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.4; filter: none; }
 .admin-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 18px; }
+.admin-row-inline { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; align-items: center; }
+.admin-row-inline .admin-switch { margin: 0; }
+.admin-row-inline .admin-field { margin-bottom: 0; }
 .admin-form-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
 .admin-error-box { background: rgba(176,58,46,0.08); border: 1px solid rgba(176,58,46,0.25); color: var(--error); padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 18px; }
 
@@ -302,16 +310,19 @@ img { max-width: 100%; }
 .admin-success-box { background: rgba(10,90,112,0.08); border: 1px solid rgba(10,90,112,0.25); color: var(--accent); padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 18px; }
 
 /* ===== Line items (devis/facture) ===== */
-.admin-line-item { display: grid; grid-template-columns: 1fr 90px 130px 130px 36px; gap: 10px; align-items: start; margin-bottom: 10px; }
+.admin-line-item {
+  display: grid; grid-template-columns: 1fr 90px 130px 130px 36px; gap: 10px; align-items: start; margin-bottom: 10px;
+  padding: 14px; background: rgba(10,90,112,0.06); border-radius: 14px;
+}
 .admin-line-item input { font-size: 13px; padding: 10px 12px; }
 .admin-line-remove { background: none; border: none; color: var(--ink-45); cursor: pointer; font-size: 18px; padding: 8px; }
 .admin-line-remove:hover { color: var(--error); }
 .admin-line-add {
-  width: 100%; margin-top: 4px; padding: 12px; border: 1px dashed rgba(11,13,14,0.25); border-radius: 10px;
-  background: transparent; color: var(--ink-62); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em;
+  width: 100%; margin-top: 4px; padding: 12px; border: 1px dashed rgba(10,90,112,0.3); border-radius: 14px;
+  background: rgba(10,90,112,0.06); color: var(--accent); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em;
   text-transform: uppercase; cursor: pointer;
 }
-.admin-line-add:hover { border-color: var(--accent); color: var(--accent); }
+.admin-line-add:hover { border-color: var(--accent); background: rgba(10,90,112,0.1); }
 .admin-totals { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-top: 18px; padding: 18px 20px; background: rgba(10,90,112,0.06); border-radius: 16px; }
 .admin-totals-row { display: flex; gap: 30px; font-size: 14px; min-width: 240px; justify-content: space-between; }
 .admin-totals-row.total { font-size: 18px; font-weight: 500; }
@@ -550,9 +561,10 @@ img { max-width: 100%; }
   .admin-finance-hero { padding: 22px 20px; }
   .admin-finance-actions .btn-admin-primary { min-width: 0; }
   .admin-content { padding: 0 16px 50px; }
-  .admin-line-item { grid-template-columns: 1fr; gap: 6px; padding: 12px; border: 1px solid rgba(11,13,14,0.1); border-radius: 10px; }
+  .admin-line-item { grid-template-columns: 1fr; gap: 6px; padding: 12px; border-radius: 10px; }
   .admin-line-remove { justify-self: end; }
   .admin-form-row { grid-template-columns: 1fr; }
+  .admin-greeting-avatar.admin-hero-avatar { width: 38px; height: 38px; font-size: 12px; }
   .admin-step-item, .admin-question-item { flex-direction: column; }
   .admin-step-actions, .admin-question-actions { flex-direction: row; align-self: flex-end; }
 }

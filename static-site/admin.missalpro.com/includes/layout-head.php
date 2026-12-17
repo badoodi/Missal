@@ -51,6 +51,20 @@ $activeNav = $activeNav ?? '';
   <div class="admin-sidebar-overlay" data-admin-sidebar-overlay="1"></div>
 
   <div class="admin-main">
+    <?php if ($activeNav === 'dashboard') {
+      $nameParts = preg_split('/\s+/', trim($user['name']));
+      $initials = mb_strtoupper(mb_substr($nameParts[0] ?? '', 0, 1) . mb_substr(end($nameParts), 0, 1));
+    ?>
+    <header class="admin-greeting">
+      <div class="admin-greeting-row">
+        <button type="button" class="admin-menu-btn admin-menu-btn-dark" data-admin-menu-toggle="1" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <h1 class="admin-greeting-title">Bonjour,<br><span><?php echo htmlspecialchars($user['name']); ?></span></h1>
+      </div>
+      <div class="admin-greeting-avatar"><?php echo htmlspecialchars($initials); ?></div>
+    </header>
+    <?php } else { ?>
     <header class="admin-hero">
       <button type="button" class="admin-menu-btn" data-admin-menu-toggle="1" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -60,4 +74,5 @@ $activeNav = $activeNav ?? '';
         <h1 class="admin-page-title"><?php echo htmlspecialchars($pageTitle ?? 'Tableau de bord'); ?></h1>
       </div>
     </header>
+    <?php } ?>
     <main class="admin-content">

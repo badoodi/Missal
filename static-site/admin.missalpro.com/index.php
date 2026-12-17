@@ -34,16 +34,25 @@ function fmt_amount($n, $currency) {
   return number_format((float) $n, 0, ',', ' ') . ' ' . $currency;
 }
 
+$moisFr = [1=>'Janvier',2=>'Février',3=>'Mars',4=>'Avril',5=>'Mai',6=>'Juin',7=>'Juillet',8=>'Août',9=>'Septembre',10=>'Octobre',11=>'Novembre',12=>'Décembre'];
+$currentMonthLabel = $moisFr[(int) date('n')];
+
 $pageTitle = 'Tableau de bord';
 $activeNav = 'dashboard';
 include __DIR__ . '/includes/layout-head.php';
 ?>
 
-<div class="admin-stats-grid">
-  <div class="admin-stat-tile admin-stat-tile-accent">
-    <span class="admin-stat-value"><?php echo fmt_amount($monthRevenue, DEFAULT_CURRENCY); ?></span>
-    <span class="admin-stat-label">Encaissé ce mois</span>
+<div class="admin-finance-hero">
+  <span class="admin-finance-eyebrow">» Finances · <?php echo htmlspecialchars($currentMonthLabel); ?></span>
+  <span class="admin-finance-label">Encaissé ce mois</span>
+  <span class="admin-finance-value"><?php echo fmt_amount($monthRevenue, DEFAULT_CURRENCY); ?></span>
+  <div class="admin-finance-actions">
+    <a href="/factures/" class="btn-admin btn-admin-primary">Voir les factures</a>
+    <a href="/devis/" class="btn-admin btn-admin-ghost">Devis</a>
   </div>
+</div>
+
+<div class="admin-stats-grid">
   <div class="admin-stat-tile">
     <span class="admin-stat-value"><?php echo $pendingInvoices; ?></span>
     <span class="admin-stat-label">Factures en attente</span>

@@ -47,8 +47,8 @@ include __DIR__ . '/includes/layout-head.php';
   <span class="admin-finance-label">Encaissé ce mois</span>
   <span class="admin-finance-value"><?php echo fmt_amount($monthRevenue, DEFAULT_CURRENCY); ?></span>
   <div class="admin-finance-actions">
-    <a href="/factures/" class="btn-admin btn-admin-primary">Voir les factures</a>
-    <a href="/devis/" class="btn-admin btn-admin-ghost">Devis</a>
+    <a href="/finances.php" class="btn-admin btn-admin-primary">Voir les finances</a>
+    <a href="/factures/" class="btn-admin btn-admin-ghost">Factures</a>
   </div>
 </div>
 

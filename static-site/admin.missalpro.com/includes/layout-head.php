@@ -30,6 +30,7 @@ $activeNav = $activeNav ?? '';
       <a href="/" class="<?php echo $activeNav === 'dashboard' ? 'active' : ''; ?>">Tableau de bord</a>
       <a href="/devis/" class="<?php echo $activeNav === 'devis' ? 'active' : ''; ?>">Devis</a>
       <a href="/factures/" class="<?php echo $activeNav === 'factures' ? 'active' : ''; ?>">Factures</a>
+      <a href="/finances.php" class="<?php echo $activeNav === 'finances' ? 'active' : ''; ?>">Finances</a>
       <a href="/clients/" class="<?php echo $activeNav === 'clients' ? 'active' : ''; ?>">Clients</a>
       <a href="/projets/" class="<?php echo $activeNav === 'projets' ? 'active' : ''; ?>">Projets</a>
       <a href="/formulaires/" class="<?php echo $activeNav === 'formulaires' ? 'active' : ''; ?>">Formulaires</a>

@@ -1,0 +1,10 @@
+Options -Indexes
+
+# Ce dossier est le dossier racine du sous-domaine admin.missalpro.com.
+# Comme il reste physiquement rangé à l'intérieur du dossier du site
+# principal sur l'hébergement, il resterait par défaut aussi joignable
+# via missalpro.com/admin.missalpro.com/... : le bloc ci-dessous referme
+# cet accès, pour qu'il ne reste accessible que via le sous-domaine.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} !^admin\.missalpro\.com(:\d+)?$ [NC]
+RewriteRule ^ - [R=404]

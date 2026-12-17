@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/admin/includes/db.php';
+require_once __DIR__ . '/includes/db.php';
 
 $code = $_GET['code'] ?? '';
 $project = null;

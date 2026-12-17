@@ -142,3 +142,80 @@ CREATE TABLE IF NOT EXISTS document_counters (
   last_number INT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY (doc_type, year)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ===================== Projets =====================
+
+CREATE TABLE IF NOT EXISTS projects (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(190) NOT NULL,
+  client_id INT UNSIGNED NOT NULL,
+  project_type VARCHAR(60) NULL,
+  status ENUM('a_faire', 'en_cours', 'termine', 'annule') NOT NULL DEFAULT 'a_faire',
+  currency VARCHAR(10) NOT NULL DEFAULT 'FCFA',
+  initial_amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  discount_type ENUM('none', 'percent', 'fixed') NOT NULL DEFAULT 'none',
+  discount_value DECIMAL(14,2) NOT NULL DEFAULT 0,
+  final_amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  notes TEXT NULL,
+  share_code VARCHAR(20) NOT NULL UNIQUE,
+  created_by INT UNSIGNED NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE RESTRICT,
+  FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS project_steps (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  project_id INT UNSIGNED NOT NULL,
+  position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  title VARCHAR(190) NOT NULL,
+  description VARCHAR(255) NULL,
+  done TINYINT(1) NOT NULL DEFAULT 0,
+  FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ===================== Formulaires =====================
+
+CREATE TABLE IF NOT EXISTS forms (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(190) NOT NULL,
+  description TEXT NULL,
+  share_code VARCHAR(20) NOT NULL UNIQUE,
+  created_by INT UNSIGNED NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS form_questions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  form_id INT UNSIGNED NOT NULL,
+  position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  question_text VARCHAR(255) NOT NULL,
+  type ENUM('texte_court', 'texte_long', 'choix_unique', 'choix_multiple', 'oui_non', 'nombre', 'date') NOT NULL DEFAULT 'texte_court',
+  options TEXT NULL COMMENT 'Options séparées par des retours à la ligne, pour choix_unique/choix_multiple',
+  required TINYINT(1) NOT NULL DEFAULT 1,
+  show_if_question_id INT UNSIGNED NULL COMMENT 'Question conditionnelle : affichée seulement si la question référencée a la valeur show_if_value',
+  show_if_value VARCHAR(190) NULL,
+  FOREIGN KEY (form_id) REFERENCES forms(id) ON DELETE CASCADE,
+  FOREIGN KEY (show_if_question_id) REFERENCES form_questions(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS form_responses (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  form_id INT UNSIGNED NOT NULL,
+  respondent_name VARCHAR(190) NULL,
+  respondent_email VARCHAR(190) NULL,
+  submitted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (form_id) REFERENCES forms(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS form_response_answers (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  response_id INT UNSIGNED NOT NULL,
+  question_id INT UNSIGNED NOT NULL,
+  answer_text TEXT NULL,
+  FOREIGN KEY (response_id) REFERENCES form_responses(id) ON DELETE CASCADE,
+  FOREIGN KEY (question_id) REFERENCES form_questions(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

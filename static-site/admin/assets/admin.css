@@ -142,6 +142,44 @@
 .admin-chip input { display: none; }
 .admin-chip.checked, .admin-chip:has(input:checked) { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 
+/* ===== Étapes de projet / Questions de formulaire ===== */
+.admin-step-item, .admin-question-item {
+  display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid rgba(11,13,14,0.1);
+  border-radius: 10px; margin-bottom: 10px; background: #fff;
+}
+.admin-step-item-body, .admin-question-item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.admin-step-item-body input, .admin-question-item-body input[type="text"], .admin-question-item-body textarea, .admin-question-item-body select {
+  font-family: var(--f-archivo); font-size: 13.5px; padding: 9px 12px; border-radius: 7px; border: 1px solid rgba(11,13,14,0.15); width: 100%;
+}
+.admin-step-number, .admin-question-number {
+  width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--cream); font-family: var(--f-mono);
+  font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.admin-step-actions, .admin-question-actions { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+.admin-step-actions button, .admin-question-actions button {
+  background: none; border: none; cursor: pointer; color: var(--ink-45); padding: 4px; font-size: 13px; line-height: 1;
+}
+.admin-step-actions button:hover, .admin-question-actions button:hover { color: var(--ink); }
+.admin-step-done-toggle { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-62); }
+.admin-add-row {
+  width: 100%; margin-top: 4px; padding: 12px; border: 1px dashed rgba(11,13,14,0.25); border-radius: 10px;
+  background: transparent; color: var(--ink-62); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; cursor: pointer;
+}
+.admin-add-row:hover { border-color: var(--accent); color: var(--accent); }
+.admin-question-options-wrap { display: none; }
+.admin-question-conditional-wrap { border-top: 1px dashed rgba(11,13,14,0.15); padding-top: 8px; margin-top: 4px; }
+
+/* ===== Lien partageable ===== */
+.admin-share-link { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 10px; padding: 12px 14px; }
+.admin-share-link input { flex: 1; min-width: 0; border: none; background: transparent; font-family: var(--f-mono); font-size: 12px; color: var(--ink-62); }
+.admin-share-link input:focus { outline: none; }
+
+/* ===== Anneau de progression ===== */
+.progress-ring-wrap { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+.progress-ring-wrap svg { transform: rotate(-90deg); }
+.progress-ring-value { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--f-saira); font-size: 18px; font-weight: 400; }
+
 /* ===== Responsive ===== */
 @media (max-width: 860px) {
   .admin-sidebar {
@@ -156,4 +194,6 @@
   .admin-line-item { grid-template-columns: 1fr; gap: 6px; padding: 12px; border: 1px solid rgba(11,13,14,0.1); border-radius: 10px; }
   .admin-line-remove { justify-self: end; }
   .admin-form-row { grid-template-columns: 1fr; }
+  .admin-step-item, .admin-question-item { flex-direction: column; }
+  .admin-step-actions, .admin-question-actions { flex-direction: row; align-self: flex-end; }
 }

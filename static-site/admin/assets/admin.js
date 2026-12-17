@@ -117,6 +117,167 @@
     recalc();
   }
 
+  // Étapes de projet : ajout, suppression, réordonnancement.
+  function initSteps() {
+    var wrap = document.querySelector("[data-steps]");
+    if (!wrap) return;
+    var rowsHost = wrap.querySelector("[data-steps-rows]");
+    var addBtn = wrap.querySelector("[data-steps-add]");
+
+    var nextIndex = 0;
+    rowsHost.querySelectorAll("[data-step-row] input").forEach(function (inp) {
+      var m = /\[(\d+)\]/.exec(inp.name);
+      if (m) nextIndex = Math.max(nextIndex, parseInt(m[1], 10) + 1);
+    });
+
+    function renumber() {
+      rowsHost.querySelectorAll("[data-step-row]").forEach(function (row, i) {
+        var num = row.querySelector("[data-step-number]");
+        if (num) num.textContent = i + 1;
+      });
+    }
+
+    function wireRow(row) {
+      var up = row.querySelector("[data-step-up]");
+      var down = row.querySelector("[data-step-down]");
+      var remove = row.querySelector("[data-step-remove]");
+      if (up) up.addEventListener("click", function () {
+        var prev = row.previousElementSibling;
+        if (prev) rowsHost.insertBefore(row, prev);
+        renumber();
+      });
+      if (down) down.addEventListener("click", function () {
+        var next = row.nextElementSibling;
+        if (next) rowsHost.insertBefore(next, row);
+        renumber();
+      });
+      if (remove) remove.addEventListener("click", function () {
+        row.remove();
+        renumber();
+      });
+    }
+
+    function addRow(data) {
+      data = data || {};
+      var idx = nextIndex++;
+      var row = document.createElement("div");
+      row.className = "admin-step-item";
+      row.setAttribute("data-step-row", "1");
+      row.innerHTML =
+        '<span class="admin-step-number" data-step-number></span>' +
+        '<div class="admin-step-item-body">' +
+        '<input type="text" name="steps[' + idx + '][title]" placeholder="Titre de l\'\u00e9tape" value="' + (data.title || "") + '" required>' +
+        '<input type="text" name="steps[' + idx + '][description]" placeholder="Description (optionnel)" value="' + (data.description || "") + '">' +
+        '<label class="admin-step-done-toggle"><input type="checkbox" name="steps[' + idx + '][done]" value="1" style="width:auto;"' + (data.done ? ' checked' : '') + '> Étape terminée</label>' +
+        '</div>' +
+        '<div class="admin-step-actions">' +
+        '<button type="button" data-step-up aria-label="Monter">&uarr;</button>' +
+        '<button type="button" data-step-down aria-label="Descendre">&darr;</button>' +
+        '<button type="button" data-step-remove aria-label="Supprimer">&times;</button>' +
+        '</div>';
+      rowsHost.appendChild(row);
+      wireRow(row);
+      renumber();
+    }
+
+    rowsHost.querySelectorAll("[data-step-row]").forEach(wireRow);
+    if (addBtn) addBtn.addEventListener("click", function () { addRow(); });
+    renumber();
+  }
+
+  // Questions de formulaire : ajout, suppression, réordonnancement, type dynamique.
+  function initQuestions() {
+    var wrap = document.querySelector("[data-questions]");
+    if (!wrap) return;
+    var rowsHost = wrap.querySelector("[data-questions-rows]");
+    var addBtn = wrap.querySelector("[data-questions-add]");
+    var choiceTypes = ["choix_unique", "choix_multiple"];
+
+    var nextIndex = 0;
+    rowsHost.querySelectorAll("[data-question-row] input, [data-question-row] select, [data-question-row] textarea").forEach(function (inp) {
+      var m = /\[(\d+)\]/.exec(inp.name);
+      if (m) nextIndex = Math.max(nextIndex, parseInt(m[1], 10) + 1);
+    });
+
+    function renumber() {
+      rowsHost.querySelectorAll("[data-question-row]").forEach(function (row, i) {
+        var num = row.querySelector("[data-question-number]");
+        if (num) num.textContent = i + 1;
+      });
+    }
+
+    function syncOptionsVisibility(row) {
+      var typeSelect = row.querySelector("[data-question-type]");
+      var optionsWrap = row.querySelector("[data-options-wrap]");
+      if (typeSelect && optionsWrap) {
+        optionsWrap.style.display = choiceTypes.indexOf(typeSelect.value) !== -1 ? "block" : "none";
+      }
+    }
+
+    function wireRow(row) {
+      var up = row.querySelector("[data-question-up]");
+      var down = row.querySelector("[data-question-down]");
+      var remove = row.querySelector("[data-question-remove]");
+      var typeSelect = row.querySelector("[data-question-type]");
+      if (up) up.addEventListener("click", function () {
+        var prev = row.previousElementSibling;
+        if (prev) rowsHost.insertBefore(row, prev);
+        renumber();
+      });
+      if (down) down.addEventListener("click", function () {
+        var next = row.nextElementSibling;
+        if (next) rowsHost.insertBefore(next, row);
+        renumber();
+      });
+      if (remove) remove.addEventListener("click", function () {
+        row.remove();
+        renumber();
+      });
+      if (typeSelect) typeSelect.addEventListener("change", function () { syncOptionsVisibility(row); });
+      syncOptionsVisibility(row);
+    }
+
+    function addRow() {
+      var idx = nextIndex++;
+      var row = document.createElement("div");
+      row.className = "admin-question-item";
+      row.setAttribute("data-question-row", "1");
+      var typeOptions = "";
+      for (var key in window.ADMIN_QUESTION_TYPES || {}) {
+        typeOptions += '<option value="' + key + '">' + window.ADMIN_QUESTION_TYPES[key] + '</option>';
+      }
+      row.innerHTML =
+        '<span class="admin-question-number" data-question-number></span>' +
+        '<div class="admin-question-item-body">' +
+        '<input type="text" name="questions[' + idx + '][text]" placeholder="Votre question..." required>' +
+        '<select name="questions[' + idx + '][type]" data-question-type>' + typeOptions + '</select>' +
+        '<div class="admin-question-options-wrap" data-options-wrap>' +
+        '<textarea name="questions[' + idx + '][options]" placeholder="Une option par ligne" rows="3"></textarea>' +
+        '</div>' +
+        '<label style="display:flex;align-items:center;gap:6px;font-size:12px;">' +
+        '<input type="checkbox" name="questions[' + idx + '][required]" value="1" checked style="width:auto;"> Réponse obligatoire</label>' +
+        '<div class="admin-question-conditional-wrap">' +
+        '<label style="font-family:var(--f-mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-45);display:block;margin-bottom:4px;">Afficher seulement si (texte exact d\'une autre question)</label>' +
+        '<input type="text" name="questions[' + idx + '][depends_on_text]" placeholder="Laisser vide = toujours affichée" style="margin-bottom:6px;">' +
+        '<input type="text" name="questions[' + idx + '][depends_on_value]" placeholder="Valeur déclenchante (ex: Oui)">' +
+        '</div>' +
+        '</div>' +
+        '<div class="admin-question-actions">' +
+        '<button type="button" data-question-up aria-label="Monter">&uarr;</button>' +
+        '<button type="button" data-question-down aria-label="Descendre">&darr;</button>' +
+        '<button type="button" data-question-remove aria-label="Supprimer">&times;</button>' +
+        '</div>';
+      rowsHost.appendChild(row);
+      wireRow(row);
+      renumber();
+    }
+
+    rowsHost.querySelectorAll("[data-question-row]").forEach(wireRow);
+    if (addBtn) addBtn.addEventListener("click", addRow);
+    if (rowsHost.querySelectorAll("[data-question-row]").length === 0) addRow();
+    renumber();
+  }
+
   function initConfirmDelete() {
     document.querySelectorAll("[data-confirm]").forEach(function (form) {
       form.addEventListener("submit", function (e) {
@@ -130,6 +291,8 @@
   document.addEventListener("DOMContentLoaded", function () {
     initSidebar();
     initLineItems();
+    initSteps();
+    initQuestions();
     initConfirmDelete();
   });
 })();

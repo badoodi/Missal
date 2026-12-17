@@ -3,12 +3,7 @@ require_once __DIR__ . '/../../lib/fpdf/fpdf.php';
 require_once __DIR__ . '/../../lib/phpqrcode/qrlib.php';
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/documents.php';
-
-function site_base_url(): string {
-  $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-  $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-  return $scheme . '://' . $host;
-}
+require_once __DIR__ . '/helpers.php';
 
 /**
  * Génère le PDF d'un devis ou d'une facture.

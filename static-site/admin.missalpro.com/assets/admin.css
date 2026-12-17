@@ -526,6 +526,8 @@ img { max-width: 100%; }
   .admin-sidebar {
     position: fixed; inset: 0; width: 100%; height: 100dvh; transform: translateY(-100%);
     transition: transform 260ms ease; z-index: 60; overflow-y: auto;
+    background: linear-gradient(165deg, rgba(10,90,112,0.82) 0%, rgba(6,53,65,0.88) 60%);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   }
   .admin-sidebar.open { transform: translateY(0); }
   .admin-sidebar-close { display: block; font-size: 28px; }

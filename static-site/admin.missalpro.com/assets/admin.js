@@ -289,6 +289,83 @@
   }
 
   // Aperçu en direct du devis/facture (se met à jour pendant la saisie).
+  // Groupes de pastilles de choix (type de projet, devise...), avec option "+ Autre" custom.
+  function initChoiceGroups() {
+    document.querySelectorAll("[data-choice-group]").forEach(function (group) {
+      var field = group.closest(".admin-field");
+      if (!field) return;
+      var hidden = field.querySelector("[data-choice-hidden]");
+      var customInput = field.querySelector("[data-choice-custom-input]");
+      var buttons = group.querySelectorAll(".admin-choice-btn");
+
+      function select(value, isCustomBtn) {
+        buttons.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-choice-value") === value || (isCustomBtn && b.hasAttribute("data-choice-custom")));
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (btn.hasAttribute("data-choice-custom")) {
+            if (customInput) {
+              customInput.hidden = false;
+              customInput.focus();
+              if (hidden) hidden.value = customInput.value;
+            }
+            select(null, true);
+          } else {
+            var value = btn.getAttribute("data-choice-value");
+            if (hidden) hidden.value = value;
+            if (customInput) customInput.hidden = true;
+            select(value, false);
+          }
+        });
+      });
+
+      if (customInput) {
+        customInput.addEventListener("input", function () {
+          if (hidden) hidden.value = customInput.value;
+        });
+      }
+    });
+  }
+
+  // Résumé tarifaire live du formulaire projet (montant initial, remise, prix final).
+  function initProjectForm() {
+    var initialInput = document.querySelector("[data-project-initial]");
+    if (!initialInput) return;
+    var discountTypeSelect = document.querySelector("[data-project-discount-type]");
+    var discountValueInput = document.querySelector("[data-project-discount-value]");
+    var discountValueWrap = document.querySelector("[data-project-discountvalue-wrap]");
+    var currencyHidden = document.querySelector('input[name="currency"][data-choice-hidden]');
+    var totalInitial = document.querySelector("[data-project-total-initial]");
+    var totalFinal = document.querySelector("[data-project-total-final]");
+
+    function fmt(n) {
+      var currency = currencyHidden && currencyHidden.value ? currencyHidden.value : "FCFA";
+      return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(n || 0)) + " " + currency;
+    }
+
+    function update() {
+      var initial = parseFloat(initialInput.value) || 0;
+      var type = discountTypeSelect ? discountTypeSelect.value : "none";
+      var value = discountValueInput ? parseFloat(discountValueInput.value) || 0 : 0;
+      if (discountValueWrap) discountValueWrap.style.display = type === "none" ? "none" : "";
+
+      var final = initial;
+      if (type === "percent") final = initial - initial * (value / 100);
+      else if (type === "fixed") final = initial - value;
+      if (final < 0) final = 0;
+
+      if (totalInitial) totalInitial.textContent = fmt(initial);
+      if (totalFinal) totalFinal.textContent = fmt(final);
+    }
+
+    document.addEventListener("input", update);
+    document.addEventListener("change", update);
+    update();
+  }
+
   function initDocPreview() {
     var preview = document.querySelector("[data-doc-preview]");
     if (!preview) return;
@@ -391,6 +468,8 @@
     initSidebar();
     initLineItems();
     initDocPreview();
+    initChoiceGroups();
+    initProjectForm();
     initSteps();
     initQuestions();
     initConfirmDelete();

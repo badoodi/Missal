@@ -267,6 +267,28 @@ img { max-width: 100%; }
 .admin-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 18px; }
 .admin-form-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
 .admin-error-box { background: rgba(176,58,46,0.08); border: 1px solid rgba(176,58,46,0.25); color: var(--error); padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 18px; }
+
+/* ===== Choice pills (type de projet, devise...) ===== */
+.admin-choice-group { display: flex; flex-wrap: wrap; gap: 10px; }
+.admin-choice-btn {
+  font-family: var(--f-archivo); font-size: 13px; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid rgba(11,13,14,0.14); background: #fff; color: var(--ink); cursor: pointer; transition: all 160ms ease;
+}
+.admin-choice-btn:hover { border-color: var(--accent); color: var(--accent); }
+.admin-choice-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.admin-choice-btn-dashed { border-style: dashed; color: var(--ink-62); }
+.admin-choice-btn-dashed.active { border-style: solid; }
+.admin-choice-custom { margin-top: 10px; max-width: 320px; }
+.admin-choice-custom[hidden] { display: none; }
+
+/* ===== Project pricing summary ===== */
+.admin-total-box {
+  background: linear-gradient(160deg, var(--accent) 0%, var(--accent-dark) 65%); color: #fff;
+  border-radius: 14px; padding: 6px 22px; margin: 4px 0 16px;
+}
+.admin-total-box .row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-size: 14px; }
+.admin-total-box .row + .row { border-top: 1px solid rgba(255,255,255,0.15); }
+.admin-total-box .row.final { font-size: 20px; font-weight: 600; }
 .admin-success-box { background: rgba(10,90,112,0.08); border: 1px solid rgba(10,90,112,0.25); color: var(--accent); padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 18px; }
 
 /* ===== Line items (devis/facture) ===== */

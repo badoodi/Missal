@@ -10,7 +10,7 @@ csrf_check();
 
 $id = (int) ($_POST['id'] ?? 0);
 try {
-  $stmt = db()->prepare('DELETE FROM clients WHERE id = ?');
+  $stmt = db()->prepare('DELETE FROM mf_clients WHERE id = ?');
   $stmt->execute([$id]);
 } catch (PDOException $e) {
   // Contrainte de clé étrangère : le client a des devis/factures liés.

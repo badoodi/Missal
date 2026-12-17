@@ -3,8 +3,8 @@ require_once __DIR__ . '/../includes/auth.php';
 require_login();
 
 $forms = db()->query("
-  SELECT f.*, (SELECT COUNT(*) FROM form_responses r WHERE r.form_id = f.id) AS response_count
-  FROM forms f ORDER BY f.created_at DESC
+  SELECT f.*, (SELECT COUNT(*) FROM mf_form_responses r WHERE r.form_id = f.id) AS response_count
+  FROM mf_forms f ORDER BY f.created_at DESC
 ")->fetchAll();
 
 $pageTitle = 'Formulaires';

@@ -8,8 +8,8 @@ $token = $_GET['token'] ?? '';
 $doc = null;
 $clientName = null;
 if (in_array($type, ['devis', 'facture'], true) && $number !== '' && $token !== '') {
-  $table = $type === 'devis' ? 'quotes' : 'invoices';
-  $stmt = db()->prepare("SELECT d.number, d.status, d.total, d.currency, d.issue_date, c.name AS client_name FROM {$table} d JOIN clients c ON c.id = d.client_id WHERE d.number = ? AND d.verification_token = ? LIMIT 1");
+  $table = $type === 'devis' ? 'mf_quotes' : 'mf_invoices';
+  $stmt = db()->prepare("SELECT d.number, d.status, d.total, d.currency, d.issue_date, c.name AS client_name FROM {$table} d JOIN mf_clients c ON c.id = d.client_id WHERE d.number = ? AND d.verification_token = ? LIMIT 1");
   $stmt->execute([$number, $token]);
   $doc = $stmt->fetch();
 }

@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_login();
 
-$clients = db()->query("SELECT id, name, company, email, phone, created_at FROM clients ORDER BY name ASC")->fetchAll();
+$clients = db()->query("SELECT id, name, company, email, phone, created_at FROM mf_clients ORDER BY name ASC")->fetchAll();
 
 $pageTitle = 'Clients';
 $activeNav = 'clients';

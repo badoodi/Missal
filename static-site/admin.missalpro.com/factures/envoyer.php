@@ -8,14 +8,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /factures/'); exi
 csrf_check();
 
 $id = (int) ($_POST['id'] ?? 0);
-$stmt = db()->prepare('SELECT i.*, c.name, c.company, c.email, c.phone FROM invoices i JOIN clients c ON c.id = i.client_id WHERE i.id = ?');
+$stmt = db()->prepare('SELECT i.*, c.name, c.company, c.email, c.phone FROM mf_invoices i JOIN mf_clients c ON c.id = i.client_id WHERE i.id = ?');
 $stmt->execute([$id]);
 $invoice = $stmt->fetch();
 if (!$invoice) { http_response_code(404); die('Facture introuvable.'); }
 if (empty($invoice['email'])) { header('Location: /factures/voir.php?id=' . $id . '&notice=sans_email'); exit; }
 
 $client = ['name' => $invoice['name'], 'company' => $invoice['company'], 'email' => $invoice['email'], 'phone' => $invoice['phone']];
-$itemsStmt = db()->prepare('SELECT * FROM invoice_items WHERE invoice_id = ? ORDER BY position ASC');
+$itemsStmt = db()->prepare('SELECT * FROM mf_invoice_items WHERE invoice_id = ? ORDER BY position ASC');
 $itemsStmt->execute([$id]);
 $items = $itemsStmt->fetchAll();
 
@@ -29,7 +29,7 @@ $text = "Bonjour " . $invoice['name'] . ",\n\nVeuillez trouver ci-joint notre fa
 $result = send_document_email($invoice['email'], 'Facture ' . $invoice['number'] . ' — ' . COMPANY_NAME, $text, $pdfContent, $invoice['number'] . '.pdf');
 
 if ($result['ok'] && $invoice['status'] === 'brouillon') {
-  db()->prepare('UPDATE invoices SET status = "envoyee" WHERE id = ?')->execute([$id]);
+  db()->prepare('UPDATE mf_invoices SET status = "envoyee" WHERE id = ?')->execute([$id]);
 }
 
 header('Location: /factures/voir.php?id=' . $id . '&notice=' . ($result['ok'] ? 'envoye' : 'erreur_envoi'));

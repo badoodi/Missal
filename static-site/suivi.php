@@ -5,11 +5,11 @@ $code = $_GET['code'] ?? '';
 $project = null;
 $steps = [];
 if ($code !== '') {
-  $stmt = db()->prepare('SELECT p.title, p.project_type, p.status, c.name AS client_name FROM projects p JOIN clients c ON c.id = p.client_id WHERE p.share_code = ? LIMIT 1');
+  $stmt = db()->prepare('SELECT p.title, p.project_type, p.status, c.name AS client_name FROM mf_projects p JOIN mf_clients c ON c.id = p.client_id WHERE p.share_code = ? LIMIT 1');
   $stmt->execute([$code]);
   $project = $stmt->fetch();
   if ($project) {
-    $pStmt = db()->prepare('SELECT ps.* FROM projects p JOIN project_steps ps ON ps.project_id = p.id WHERE p.share_code = ? ORDER BY ps.position ASC');
+    $pStmt = db()->prepare('SELECT ps.* FROM mf_projects p JOIN mf_project_steps ps ON ps.project_id = p.id WHERE p.share_code = ? ORDER BY ps.position ASC');
     $pStmt->execute([$code]);
     $steps = $pStmt->fetchAll();
   }

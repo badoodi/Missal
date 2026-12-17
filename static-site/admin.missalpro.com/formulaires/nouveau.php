@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } else {
     $pdo = db();
     $pdo->beginTransaction();
-    $stmt = $pdo->prepare('INSERT INTO forms (title, description, share_code, created_by) VALUES (?, ?, ?, ?)');
+    $stmt = $pdo->prepare('INSERT INTO mf_forms (title, description, share_code, created_by) VALUES (?, ?, ?, ?)');
     $stmt->execute([$values['title'], $values['description'] ?: null, generate_share_code(), current_user()['id']]);
     $formId = (int) $pdo->lastInsertId();
     save_form_questions($pdo, $formId, $questions);

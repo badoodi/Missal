@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_admin();
 
-$members = db()->query('SELECT id, name, email, role, active, created_at FROM members ORDER BY created_at ASC')->fetchAll();
+$members = db()->query('SELECT id, name, email, role, active, created_at FROM mf_members ORDER BY created_at ASC')->fetchAll();
 
 $pageTitle = 'Membres';
 $activeNav = 'membres';

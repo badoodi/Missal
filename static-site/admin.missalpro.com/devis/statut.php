@@ -10,7 +10,7 @@ $status = $_POST['status'] ?? '';
 $allowed = ['brouillon', 'envoye', 'accepte', 'refuse', 'expire'];
 if (!in_array($status, $allowed, true)) { header('Location: /devis/voir.php?id=' . $id); exit; }
 
-$stmt = db()->prepare('UPDATE quotes SET status = ? WHERE id = ?');
+$stmt = db()->prepare('UPDATE mf_quotes SET status = ? WHERE id = ?');
 $stmt->execute([$status, $id]);
 
 header('Location: /devis/voir.php?id=' . $id);

@@ -6,13 +6,13 @@ require_login();
 
 $id = (int) ($_GET['id'] ?? 0);
 $pdo = db();
-$stmt = $pdo->prepare('SELECT * FROM projects WHERE id = ?');
+$stmt = $pdo->prepare('SELECT * FROM mf_projects WHERE id = ?');
 $stmt->execute([$id]);
 $project = $stmt->fetch();
 if (!$project) { http_response_code(404); die('Projet introuvable.'); }
 
-$clients = $pdo->query('SELECT id, name FROM clients ORDER BY name ASC')->fetchAll();
-$stepsStmt = $pdo->prepare('SELECT * FROM project_steps WHERE project_id = ? ORDER BY position ASC');
+$clients = $pdo->query('SELECT id, name FROM mf_clients ORDER BY name ASC')->fetchAll();
+$stepsStmt = $pdo->prepare('SELECT * FROM mf_project_steps WHERE project_id = ? ORDER BY position ASC');
 $stepsStmt->execute([$id]);
 $existingSteps = $stepsStmt->fetchAll();
 
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } else {
     [$discountAmount, $finalAmount] = compute_discounted_amount($values['initial_amount'], $values['discount_type'], $values['discount_value']);
     $pdo->beginTransaction();
-    $upd = $pdo->prepare('UPDATE projects SET title=?, client_id=?, project_type=?, status=?, currency=?, initial_amount=?, discount_type=?, discount_value=?, final_amount=?, notes=? WHERE id=?');
+    $upd = $pdo->prepare('UPDATE mf_projects SET title=?, client_id=?, project_type=?, status=?, currency=?, initial_amount=?, discount_type=?, discount_value=?, final_amount=?, notes=? WHERE id=?');
     $upd->execute([
       $values['title'], $values['client_id'], $values['project_type'] ?: null, $values['status'],
       $values['currency'], $values['initial_amount'], $values['discount_type'], $values['discount_value'], $finalAmount,

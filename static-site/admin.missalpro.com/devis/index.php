@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_login();
 
-$quotes = db()->query("SELECT q.id, q.number, q.status, q.total, q.currency, q.issue_date, c.name AS client_name FROM quotes q JOIN clients c ON c.id = q.client_id ORDER BY q.created_at DESC")->fetchAll();
+$quotes = db()->query("SELECT q.id, q.number, q.status, q.total, q.currency, q.issue_date, c.name AS client_name FROM mf_quotes q JOIN mf_clients c ON c.id = q.client_id ORDER BY q.created_at DESC")->fetchAll();
 
 $statusLabels = ['brouillon' => 'Brouillon', 'envoye' => 'Envoyé', 'accepte' => 'Accepté', 'refuse' => 'Refusé', 'expire' => 'Expiré'];
 

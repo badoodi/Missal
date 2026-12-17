@@ -5,13 +5,13 @@ require_login();
 
 $id = (int) ($_GET['id'] ?? 0);
 $pdo = db();
-$stmt = $pdo->prepare('SELECT * FROM quotes WHERE id = ?');
+$stmt = $pdo->prepare('SELECT * FROM mf_quotes WHERE id = ?');
 $stmt->execute([$id]);
 $quote = $stmt->fetch();
 if (!$quote) { http_response_code(404); die('Devis introuvable.'); }
 
-$clients = $pdo->query('SELECT id, name FROM clients ORDER BY name ASC')->fetchAll();
-$itemsStmt = $pdo->prepare('SELECT * FROM quote_items WHERE quote_id = ? ORDER BY position ASC');
+$clients = $pdo->query('SELECT id, name FROM mf_clients ORDER BY name ASC')->fetchAll();
+$itemsStmt = $pdo->prepare('SELECT * FROM mf_quote_items WHERE quote_id = ? ORDER BY position ASC');
 $itemsStmt->execute([$id]);
 $existingItems = $itemsStmt->fetchAll();
 
@@ -43,14 +43,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } else {
     [$subtotal, $discountAmount, $tax, $total] = compute_totals($items, $values['tax_rate'], $values['apply_tax'], $values['discount_type'], $values['discount_value']);
     $pdo->beginTransaction();
-    $upd = $pdo->prepare('UPDATE quotes SET client_id=?, subject=?, issue_date=?, valid_until=?, currency=?, apply_tax=?, tax_rate=?, discount_type=?, discount_value=?, discount_amount=?, subtotal=?, tax_amount=?, total=?, notes=? WHERE id=?');
+    $upd = $pdo->prepare('UPDATE mf_quotes SET client_id=?, subject=?, issue_date=?, valid_until=?, currency=?, apply_tax=?, tax_rate=?, discount_type=?, discount_value=?, discount_amount=?, subtotal=?, tax_amount=?, total=?, notes=? WHERE id=?');
     $upd->execute([
       $values['client_id'], $values['subject'] ?: null, $values['issue_date'], $values['valid_until'] ?: null,
       $values['currency'], $values['apply_tax'] ? 1 : 0, $values['tax_rate'], $values['discount_type'], $values['discount_value'],
       $discountAmount, $subtotal, $tax, $total, $values['notes'] ?: null, $id,
     ]);
-    $pdo->prepare('DELETE FROM quote_items WHERE quote_id = ?')->execute([$id]);
-    $itemStmt = $pdo->prepare('INSERT INTO quote_items (quote_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
+    $pdo->prepare('DELETE FROM mf_quote_items WHERE quote_id = ?')->execute([$id]);
+    $itemStmt = $pdo->prepare('INSERT INTO mf_quote_items (quote_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
     foreach ($items as $i => $item) {
       $itemStmt->execute([$id, $i, $item['description'], $item['quantity'], $item['unit_price'], $item['line_total']]);
     }

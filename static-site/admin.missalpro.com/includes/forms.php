@@ -28,10 +28,10 @@ function parse_questions_from_post(array $post): array {
 
 /** Remplace toutes les questions d'un formulaire et résout les dépendances conditionnelles par texte. */
 function save_form_questions(PDO $pdo, int $formId, array $questions): void {
-  $pdo->prepare('DELETE FROM form_questions WHERE form_id = ?')->execute([$formId]);
+  $pdo->prepare('DELETE FROM mf_form_questions WHERE form_id = ?')->execute([$formId]);
 
   $insertedIdsByText = [];
-  $stmt = $pdo->prepare('INSERT INTO form_questions (form_id, position, question_text, type, options, required) VALUES (?, ?, ?, ?, ?, ?)');
+  $stmt = $pdo->prepare('INSERT INTO mf_form_questions (form_id, position, question_text, type, options, required) VALUES (?, ?, ?, ?, ?, ?)');
   foreach ($questions as $i => $q) {
     $stmt->execute([$formId, $i, $q['text'], $q['type'], $q['options'], $q['required']]);
     $questions[$i]['id'] = (int) $pdo->lastInsertId();
@@ -40,7 +40,7 @@ function save_form_questions(PDO $pdo, int $formId, array $questions): void {
     }
   }
 
-  $updStmt = $pdo->prepare('UPDATE form_questions SET show_if_question_id = ?, show_if_value = ? WHERE id = ?');
+  $updStmt = $pdo->prepare('UPDATE mf_form_questions SET show_if_question_id = ?, show_if_value = ? WHERE id = ?');
   foreach ($questions as $q) {
     if (!empty($q['depends_on_text']) && isset($insertedIdsByText[$q['depends_on_text']])) {
       $targetId = $insertedIdsByText[$q['depends_on_text']];

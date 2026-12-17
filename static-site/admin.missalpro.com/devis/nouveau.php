@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/numbering.php';
 require_once __DIR__ . '/../includes/documents.php';
 require_login();
 
-$clients = db()->query('SELECT id, name FROM clients ORDER BY name ASC')->fetchAll();
+$clients = db()->query('SELECT id, name FROM mf_clients ORDER BY name ASC')->fetchAll();
 $error = '';
 
 $values = [
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $number = next_document_number('devis');
     $pdo = db();
     $pdo->beginTransaction();
-    $stmt = $pdo->prepare('INSERT INTO quotes (number, client_id, subject, status, issue_date, valid_until, currency, apply_tax, tax_rate, discount_type, discount_value, discount_amount, subtotal, tax_amount, total, notes, verification_token, created_by) VALUES (?, ?, ?, "brouillon", ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $stmt = $pdo->prepare('INSERT INTO mf_quotes (number, client_id, subject, status, issue_date, valid_until, currency, apply_tax, tax_rate, discount_type, discount_value, discount_amount, subtotal, tax_amount, total, notes, verification_token, created_by) VALUES (?, ?, ?, "brouillon", ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([
       $number, $values['client_id'], $values['subject'] ?: null, $values['issue_date'], $values['valid_until'] ?: null,
       $values['currency'], $values['apply_tax'] ? 1 : 0, $values['tax_rate'], $values['discount_type'], $values['discount_value'],
@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       current_user()['id'],
     ]);
     $quoteId = (int) $pdo->lastInsertId();
-    $itemStmt = $pdo->prepare('INSERT INTO quote_items (quote_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
+    $itemStmt = $pdo->prepare('INSERT INTO mf_quote_items (quote_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
     foreach ($items as $i => $item) {
       $itemStmt->execute([$quoteId, $i, $item['description'], $item['quantity'], $item['unit_price'], $item['line_total']]);
     }

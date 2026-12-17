@@ -6,12 +6,12 @@ require_login();
 
 $id = (int) ($_GET['id'] ?? 0);
 $pdo = db();
-$stmt = $pdo->prepare('SELECT * FROM forms WHERE id = ?');
+$stmt = $pdo->prepare('SELECT * FROM mf_forms WHERE id = ?');
 $stmt->execute([$id]);
 $form = $stmt->fetch();
 if (!$form) { http_response_code(404); die('Formulaire introuvable.'); }
 
-$questionsStmt = $pdo->prepare('SELECT * FROM form_questions WHERE form_id = ? ORDER BY position ASC');
+$questionsStmt = $pdo->prepare('SELECT * FROM mf_form_questions WHERE form_id = ? ORDER BY position ASC');
 $questionsStmt->execute([$id]);
 $existingQuestions = $questionsStmt->fetchAll();
 // Résout l'id de dépendance vers le texte de la question correspondante (pour pré-remplir le champ libre).
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = 'Ajoute au moins une question.';
   } else {
     $pdo->beginTransaction();
-    $upd = $pdo->prepare('UPDATE forms SET title=?, description=? WHERE id=?');
+    $upd = $pdo->prepare('UPDATE mf_forms SET title=?, description=? WHERE id=?');
     $upd->execute([$values['title'], $values['description'] ?: null, $id]);
     save_form_questions($pdo, $id, $questions);
     $pdo->commit();

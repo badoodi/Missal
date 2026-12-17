@@ -5,23 +5,23 @@ require_login();
 
 $pdo = db();
 
-$monthRevenue = (float) $pdo->query("SELECT COALESCE(SUM(paid_amount),0) FROM invoices WHERE status IN ('payee','partiellement_payee') AND DATE_FORMAT(issue_date, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')")->fetchColumn();
-$pendingInvoices = (int) $pdo->query("SELECT COUNT(*) FROM invoices WHERE status IN ('envoyee','en_retard','partiellement_payee')")->fetchColumn();
-$pendingQuotes = (int) $pdo->query("SELECT COUNT(*) FROM quotes WHERE status = 'envoye'")->fetchColumn();
-$clientCount = (int) $pdo->query("SELECT COUNT(*) FROM clients")->fetchColumn();
-$activeProjects = (int) $pdo->query("SELECT COUNT(*) FROM projects WHERE status IN ('a_faire','en_cours')")->fetchColumn();
+$monthRevenue = (float) $pdo->query("SELECT COALESCE(SUM(paid_amount),0) FROM mf_invoices WHERE status IN ('payee','partiellement_payee') AND DATE_FORMAT(issue_date, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')")->fetchColumn();
+$pendingInvoices = (int) $pdo->query("SELECT COUNT(*) FROM mf_invoices WHERE status IN ('envoyee','en_retard','partiellement_payee')")->fetchColumn();
+$pendingQuotes = (int) $pdo->query("SELECT COUNT(*) FROM mf_quotes WHERE status = 'envoye'")->fetchColumn();
+$clientCount = (int) $pdo->query("SELECT COUNT(*) FROM mf_clients")->fetchColumn();
+$activeProjects = (int) $pdo->query("SELECT COUNT(*) FROM mf_projects WHERE status IN ('a_faire','en_cours')")->fetchColumn();
 
-$recentQuotes = $pdo->query("SELECT q.id, q.number, q.status, q.total, q.currency, q.issue_date, c.name AS client_name FROM quotes q JOIN clients c ON c.id = q.client_id ORDER BY q.created_at DESC LIMIT 5")->fetchAll();
-$recentInvoices = $pdo->query("SELECT i.id, i.number, i.status, i.total, i.currency, i.issue_date, c.name AS client_name FROM invoices i JOIN clients c ON c.id = i.client_id ORDER BY i.created_at DESC LIMIT 5")->fetchAll();
+$recentQuotes = $pdo->query("SELECT q.id, q.number, q.status, q.total, q.currency, q.issue_date, c.name AS client_name FROM mf_quotes q JOIN mf_clients c ON c.id = q.client_id ORDER BY q.created_at DESC LIMIT 5")->fetchAll();
+$recentInvoices = $pdo->query("SELECT i.id, i.number, i.status, i.total, i.currency, i.issue_date, c.name AS client_name FROM mf_invoices i JOIN mf_clients c ON c.id = i.client_id ORDER BY i.created_at DESC LIMIT 5")->fetchAll();
 $recentProjects = $pdo->query("
   SELECT p.id, p.title, p.status, c.name AS client_name,
-    (SELECT COUNT(*) FROM project_steps WHERE project_id = p.id) AS steps_total,
-    (SELECT COUNT(*) FROM project_steps WHERE project_id = p.id AND done = 1) AS steps_done
-  FROM projects p JOIN clients c ON c.id = p.client_id ORDER BY p.created_at DESC LIMIT 5
+    (SELECT COUNT(*) FROM mf_project_steps WHERE project_id = p.id) AS steps_total,
+    (SELECT COUNT(*) FROM mf_project_steps WHERE project_id = p.id AND done = 1) AS steps_done
+  FROM mf_projects p JOIN mf_clients c ON c.id = p.client_id ORDER BY p.created_at DESC LIMIT 5
 ")->fetchAll();
 $recentForms = $pdo->query("
-  SELECT f.id, f.title, (SELECT COUNT(*) FROM form_responses WHERE form_id = f.id) AS response_count
-  FROM forms f ORDER BY f.created_at DESC LIMIT 5
+  SELECT f.id, f.title, (SELECT COUNT(*) FROM mf_form_responses WHERE form_id = f.id) AS response_count
+  FROM mf_forms f ORDER BY f.created_at DESC LIMIT 5
 ")->fetchAll();
 
 $statusLabels = [

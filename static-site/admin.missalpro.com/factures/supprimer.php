@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: /factures/'); exi
 csrf_check();
 
 $id = (int) ($_POST['id'] ?? 0);
-db()->prepare('DELETE FROM invoices WHERE id = ?')->execute([$id]);
+db()->prepare('DELETE FROM mf_invoices WHERE id = ?')->execute([$id]);
 
 header('Location: /factures/');
 exit;

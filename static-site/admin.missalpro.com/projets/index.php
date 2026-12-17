@@ -5,9 +5,9 @@ require_login();
 
 $projects = db()->query("
   SELECT p.*, c.name AS client_name,
-    (SELECT COUNT(*) FROM project_steps s WHERE s.project_id = p.id) AS steps_count,
-    (SELECT COUNT(*) FROM project_steps s WHERE s.project_id = p.id AND s.done = 1) AS steps_done
-  FROM projects p JOIN clients c ON c.id = p.client_id
+    (SELECT COUNT(*) FROM mf_project_steps s WHERE s.project_id = p.id) AS steps_count,
+    (SELECT COUNT(*) FROM mf_project_steps s WHERE s.project_id = p.id AND s.done = 1) AS steps_done
+  FROM mf_projects p JOIN mf_clients c ON c.id = p.client_id
   ORDER BY p.created_at DESC
 ")->fetchAll();
 

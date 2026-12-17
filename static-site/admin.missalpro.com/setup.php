@@ -4,7 +4,7 @@
 // donc pas besoin de la supprimer après usage — mais tu peux le faire par sécurité.
 require_once __DIR__ . '/includes/auth.php';
 
-$hasMembers = (int) db()->query('SELECT COUNT(*) FROM members')->fetchColumn() > 0;
+$hasMembers = (int) db()->query('SELECT COUNT(*) FROM mf_members')->fetchColumn() > 0;
 if ($hasMembers) {
   header('Location: /login.php');
   exit;
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } elseif ($password !== $passwordConfirm) {
     $error = 'Les deux mots de passe ne correspondent pas.';
   } else {
-    $stmt = db()->prepare('INSERT INTO members (name, email, password_hash, role) VALUES (?, ?, ?, ?)');
+    $stmt = db()->prepare('INSERT INTO mf_members (name, email, password_hash, role) VALUES (?, ?, ?, ?)');
     $stmt->execute([$name, $email, password_hash($password, PASSWORD_DEFAULT), 'admin']);
     header('Location: /login.php');
     exit;

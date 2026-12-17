@@ -1,10 +1,15 @@
 -- Missal Studio — Gestion factures & devis
 -- Schéma MySQL à importer une fois (phpMyAdmin / LWS) avant la mise en ligne du dashboard.
 -- Charset utf8mb4 pour les accents français.
+--
+-- Toutes les tables sont préfixées par "mf_" (Missal Factures) : la base
+-- MySQL de l'hébergement est partagée avec d'autres applications, et ce
+-- préfixe évite tout conflit de nom avec leurs propres tables (ex. un
+-- "clients" ou "invoices" déjà existant ailleurs dans la même base).
 
 SET NAMES utf8mb4;
 
-CREATE TABLE IF NOT EXISTS members (
+CREATE TABLE IF NOT EXISTS mf_members (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(120) NOT NULL,
   email VARCHAR(190) NOT NULL UNIQUE,
@@ -14,7 +19,7 @@ CREATE TABLE IF NOT EXISTS members (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS clients (
+CREATE TABLE IF NOT EXISTS mf_clients (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(190) NOT NULL,
   company VARCHAR(190) NULL,
@@ -24,10 +29,10 @@ CREATE TABLE IF NOT EXISTS clients (
   notes TEXT NULL,
   created_by INT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE SET NULL
+  FOREIGN KEY (created_by) REFERENCES mf_members(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS quotes (
+CREATE TABLE IF NOT EXISTS mf_quotes (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   number VARCHAR(40) NOT NULL UNIQUE,
   client_id INT UNSIGNED NOT NULL,
@@ -50,11 +55,11 @@ CREATE TABLE IF NOT EXISTS quotes (
   created_by INT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE RESTRICT,
-  FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE SET NULL
+  FOREIGN KEY (client_id) REFERENCES mf_clients(id) ON DELETE RESTRICT,
+  FOREIGN KEY (created_by) REFERENCES mf_members(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS quote_items (
+CREATE TABLE IF NOT EXISTS mf_quote_items (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   quote_id INT UNSIGNED NOT NULL,
   position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
@@ -62,10 +67,10 @@ CREATE TABLE IF NOT EXISTS quote_items (
   quantity DECIMAL(10,2) NOT NULL DEFAULT 1,
   unit_price DECIMAL(14,2) NOT NULL DEFAULT 0,
   line_total DECIMAL(14,2) NOT NULL DEFAULT 0,
-  FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE CASCADE
+  FOREIGN KEY (quote_id) REFERENCES mf_quotes(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS invoices (
+CREATE TABLE IF NOT EXISTS mf_invoices (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   number VARCHAR(40) NOT NULL UNIQUE,
   client_id INT UNSIGNED NOT NULL,
@@ -91,12 +96,12 @@ CREATE TABLE IF NOT EXISTS invoices (
   created_by INT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE RESTRICT,
-  FOREIGN KEY (quote_id) REFERENCES quotes(id) ON DELETE SET NULL,
-  FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE SET NULL
+  FOREIGN KEY (client_id) REFERENCES mf_clients(id) ON DELETE RESTRICT,
+  FOREIGN KEY (quote_id) REFERENCES mf_quotes(id) ON DELETE SET NULL,
+  FOREIGN KEY (created_by) REFERENCES mf_members(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS invoice_items (
+CREATE TABLE IF NOT EXISTS mf_invoice_items (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   invoice_id INT UNSIGNED NOT NULL,
   position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
@@ -104,10 +109,10 @@ CREATE TABLE IF NOT EXISTS invoice_items (
   quantity DECIMAL(10,2) NOT NULL DEFAULT 1,
   unit_price DECIMAL(14,2) NOT NULL DEFAULT 0,
   line_total DECIMAL(14,2) NOT NULL DEFAULT 0,
-  FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE
+  FOREIGN KEY (invoice_id) REFERENCES mf_invoices(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS invoice_payments (
+CREATE TABLE IF NOT EXISTS mf_invoice_payments (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   invoice_id INT UNSIGNED NOT NULL,
   amount DECIMAL(14,2) NOT NULL,
@@ -116,13 +121,13 @@ CREATE TABLE IF NOT EXISTS invoice_payments (
   notes VARCHAR(255) NULL,
   created_by INT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (invoice_id) REFERENCES invoices(id) ON DELETE CASCADE,
-  FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE SET NULL
+  FOREIGN KEY (invoice_id) REFERENCES mf_invoices(id) ON DELETE CASCADE,
+  FOREIGN KEY (created_by) REFERENCES mf_members(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Réglages de l'entreprise (une seule ligne, id=1) : cachet, signature,
 -- moyens de paiement et mention de pied de page réutilisés sur tous les documents.
-CREATE TABLE IF NOT EXISTS company_settings (
+CREATE TABLE IF NOT EXISTS mf_company_settings (
   id TINYINT UNSIGNED PRIMARY KEY DEFAULT 1,
   stamp_path VARCHAR(255) NULL,
   signature_path VARCHAR(255) NULL,
@@ -132,11 +137,11 @@ CREATE TABLE IF NOT EXISTS company_settings (
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO company_settings (id, footer_mentions) VALUES (1, 'Merci pour votre confiance !')
+INSERT INTO mf_company_settings (id, footer_mentions) VALUES (1, 'Merci pour votre confiance !')
   ON DUPLICATE KEY UPDATE id = id;
 
 -- Compteurs de numérotation (un par type de document, par année)
-CREATE TABLE IF NOT EXISTS document_counters (
+CREATE TABLE IF NOT EXISTS mf_document_counters (
   doc_type VARCHAR(20) NOT NULL,
   year SMALLINT UNSIGNED NOT NULL,
   last_number INT UNSIGNED NOT NULL DEFAULT 0,
@@ -145,7 +150,7 @@ CREATE TABLE IF NOT EXISTS document_counters (
 
 -- ===================== Projets =====================
 
-CREATE TABLE IF NOT EXISTS projects (
+CREATE TABLE IF NOT EXISTS mf_projects (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(190) NOT NULL,
   client_id INT UNSIGNED NOT NULL,
@@ -161,23 +166,23 @@ CREATE TABLE IF NOT EXISTS projects (
   created_by INT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE RESTRICT,
-  FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE SET NULL
+  FOREIGN KEY (client_id) REFERENCES mf_clients(id) ON DELETE RESTRICT,
+  FOREIGN KEY (created_by) REFERENCES mf_members(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS project_steps (
+CREATE TABLE IF NOT EXISTS mf_project_steps (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   project_id INT UNSIGNED NOT NULL,
   position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
   title VARCHAR(190) NOT NULL,
   description VARCHAR(255) NULL,
   done TINYINT(1) NOT NULL DEFAULT 0,
-  FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+  FOREIGN KEY (project_id) REFERENCES mf_projects(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ===================== Formulaires =====================
 
-CREATE TABLE IF NOT EXISTS forms (
+CREATE TABLE IF NOT EXISTS mf_forms (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   title VARCHAR(190) NOT NULL,
   description TEXT NULL,
@@ -185,10 +190,10 @@ CREATE TABLE IF NOT EXISTS forms (
   created_by INT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE SET NULL
+  FOREIGN KEY (created_by) REFERENCES mf_members(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS form_questions (
+CREATE TABLE IF NOT EXISTS mf_form_questions (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   form_id INT UNSIGNED NOT NULL,
   position SMALLINT UNSIGNED NOT NULL DEFAULT 0,
@@ -198,24 +203,24 @@ CREATE TABLE IF NOT EXISTS form_questions (
   required TINYINT(1) NOT NULL DEFAULT 1,
   show_if_question_id INT UNSIGNED NULL COMMENT 'Question conditionnelle : affichée seulement si la question référencée a la valeur show_if_value',
   show_if_value VARCHAR(190) NULL,
-  FOREIGN KEY (form_id) REFERENCES forms(id) ON DELETE CASCADE,
-  FOREIGN KEY (show_if_question_id) REFERENCES form_questions(id) ON DELETE SET NULL
+  FOREIGN KEY (form_id) REFERENCES mf_forms(id) ON DELETE CASCADE,
+  FOREIGN KEY (show_if_question_id) REFERENCES mf_form_questions(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS form_responses (
+CREATE TABLE IF NOT EXISTS mf_form_responses (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   form_id INT UNSIGNED NOT NULL,
   respondent_name VARCHAR(190) NULL,
   respondent_email VARCHAR(190) NULL,
   submitted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (form_id) REFERENCES forms(id) ON DELETE CASCADE
+  FOREIGN KEY (form_id) REFERENCES mf_forms(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS form_response_answers (
+CREATE TABLE IF NOT EXISTS mf_form_response_answers (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   response_id INT UNSIGNED NOT NULL,
   question_id INT UNSIGNED NOT NULL,
   answer_text TEXT NULL,
-  FOREIGN KEY (response_id) REFERENCES form_responses(id) ON DELETE CASCADE,
-  FOREIGN KEY (question_id) REFERENCES form_questions(id) ON DELETE CASCADE
+  FOREIGN KEY (response_id) REFERENCES mf_form_responses(id) ON DELETE CASCADE,
+  FOREIGN KEY (question_id) REFERENCES mf_form_questions(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

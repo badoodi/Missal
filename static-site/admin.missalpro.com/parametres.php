@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $paymentInstructions = trim($_POST['payment_instructions'] ?? '');
     $footerMentions = trim($_POST['footer_mentions'] ?? '');
 
-    $stmt = db()->prepare('UPDATE company_settings SET stamp_path=?, signature_path=?, signature_name=?, payment_instructions=?, footer_mentions=? WHERE id=1');
+    $stmt = db()->prepare('UPDATE mf_company_settings SET stamp_path=?, signature_path=?, signature_name=?, payment_instructions=?, footer_mentions=? WHERE id=1');
     $stmt->execute([$stampPath, $signaturePath, $signatureName ?: null, $paymentInstructions ?: null, $footerMentions ?: null]);
     $settings = get_company_settings();
     $success = true;

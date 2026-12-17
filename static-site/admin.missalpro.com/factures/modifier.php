@@ -5,13 +5,13 @@ require_login();
 
 $id = (int) ($_GET['id'] ?? 0);
 $pdo = db();
-$stmt = $pdo->prepare('SELECT * FROM invoices WHERE id = ?');
+$stmt = $pdo->prepare('SELECT * FROM mf_invoices WHERE id = ?');
 $stmt->execute([$id]);
 $invoice = $stmt->fetch();
 if (!$invoice) { http_response_code(404); die('Facture introuvable.'); }
 
-$clients = $pdo->query('SELECT id, name FROM clients ORDER BY name ASC')->fetchAll();
-$itemsStmt = $pdo->prepare('SELECT * FROM invoice_items WHERE invoice_id = ? ORDER BY position ASC');
+$clients = $pdo->query('SELECT id, name FROM mf_clients ORDER BY name ASC')->fetchAll();
+$itemsStmt = $pdo->prepare('SELECT * FROM mf_invoice_items WHERE invoice_id = ? ORDER BY position ASC');
 $itemsStmt->execute([$id]);
 $existingItems = $itemsStmt->fetchAll();
 
@@ -48,14 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     [$subtotal, $discountAmount, $tax, $total] = compute_totals($items, $values['tax_rate'], $values['apply_tax'], $values['discount_type'], $values['discount_value']);
     $depositPercent = $values['deposit_percent'] !== '' ? (float) $values['deposit_percent'] : null;
     $pdo->beginTransaction();
-    $upd = $pdo->prepare('UPDATE invoices SET client_id=?, subject=?, is_proforma=?, issue_date=?, due_date=?, currency=?, apply_tax=?, tax_rate=?, discount_type=?, discount_value=?, discount_amount=?, subtotal=?, tax_amount=?, total=?, deposit_percent=?, notes=? WHERE id=?');
+    $upd = $pdo->prepare('UPDATE mf_invoices SET client_id=?, subject=?, is_proforma=?, issue_date=?, due_date=?, currency=?, apply_tax=?, tax_rate=?, discount_type=?, discount_value=?, discount_amount=?, subtotal=?, tax_amount=?, total=?, deposit_percent=?, notes=? WHERE id=?');
     $upd->execute([
       $values['client_id'], $values['subject'] ?: null, $values['is_proforma'] ? 1 : 0, $values['issue_date'], $values['due_date'] ?: null,
       $values['currency'], $values['apply_tax'] ? 1 : 0, $values['tax_rate'], $values['discount_type'], $values['discount_value'],
       $discountAmount, $subtotal, $tax, $total, $depositPercent, $values['notes'] ?: null, $id,
     ]);
-    $pdo->prepare('DELETE FROM invoice_items WHERE invoice_id = ?')->execute([$id]);
-    $itemStmt = $pdo->prepare('INSERT INTO invoice_items (invoice_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
+    $pdo->prepare('DELETE FROM mf_invoice_items WHERE invoice_id = ?')->execute([$id]);
+    $itemStmt = $pdo->prepare('INSERT INTO mf_invoice_items (invoice_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
     foreach ($items as $i => $item) {
       $itemStmt->execute([$id, $i, $item['description'], $item['quantity'], $item['unit_price'], $item['line_total']]);
     }

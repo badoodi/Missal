@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/helpers.php';
 require_once __DIR__ . '/../includes/projects.php';
 require_login();
 
-$clients = db()->query('SELECT id, name FROM clients ORDER BY name ASC')->fetchAll();
+$clients = db()->query('SELECT id, name FROM mf_clients ORDER BY name ASC')->fetchAll();
 $error = '';
 
 $values = [
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     [$discountAmount, $finalAmount] = compute_discounted_amount($values['initial_amount'], $values['discount_type'], $values['discount_value']);
     $pdo = db();
     $pdo->beginTransaction();
-    $stmt = $pdo->prepare('INSERT INTO projects (title, client_id, project_type, status, currency, initial_amount, discount_type, discount_value, final_amount, notes, share_code, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $stmt = $pdo->prepare('INSERT INTO mf_projects (title, client_id, project_type, status, currency, initial_amount, discount_type, discount_value, final_amount, notes, share_code, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([
       $values['title'], $values['client_id'], $values['project_type'] ?: null, $values['status'],
       $values['currency'], $values['initial_amount'], $values['discount_type'], $values['discount_value'], $finalAmount,

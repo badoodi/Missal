@@ -4,12 +4,12 @@ require_once __DIR__ . '/../includes/helpers.php';
 require_login();
 
 $id = (int) ($_GET['id'] ?? 0);
-$stmt = db()->prepare('SELECT p.*, c.name AS client_name FROM projects p JOIN clients c ON c.id = p.client_id WHERE p.id = ?');
+$stmt = db()->prepare('SELECT p.*, c.name AS client_name FROM mf_projects p JOIN mf_clients c ON c.id = p.client_id WHERE p.id = ?');
 $stmt->execute([$id]);
 $project = $stmt->fetch();
 if (!$project) { http_response_code(404); die('Projet introuvable.'); }
 
-$stepsStmt = db()->prepare('SELECT * FROM project_steps WHERE project_id = ? ORDER BY position ASC');
+$stepsStmt = db()->prepare('SELECT * FROM mf_project_steps WHERE project_id = ? ORDER BY position ASC');
 $stepsStmt->execute([$id]);
 $steps = $stepsStmt->fetchAll();
 $total = count($steps);

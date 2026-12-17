@@ -3,19 +3,19 @@ require_once __DIR__ . '/../includes/auth.php';
 require_login();
 
 $id = (int) ($_GET['id'] ?? 0);
-$stmt = db()->prepare('SELECT * FROM form_responses WHERE id = ?');
+$stmt = db()->prepare('SELECT * FROM mf_form_responses WHERE id = ?');
 $stmt->execute([$id]);
 $response = $stmt->fetch();
 if (!$response) { http_response_code(404); die('Réponse introuvable.'); }
 
-$formStmt = db()->prepare('SELECT * FROM forms WHERE id = ?');
+$formStmt = db()->prepare('SELECT * FROM mf_forms WHERE id = ?');
 $formStmt->execute([$response['form_id']]);
 $form = $formStmt->fetch();
 
 $answersStmt = db()->prepare(
     'SELECT a.answer_text, q.question_text, q.position
-     FROM form_response_answers a
-     JOIN form_questions q ON q.id = a.question_id
+     FROM mf_form_response_answers a
+     JOIN mf_form_questions q ON q.id = a.question_id
      WHERE a.response_id = ?
      ORDER BY q.position ASC'
 );

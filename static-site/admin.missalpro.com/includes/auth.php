@@ -43,7 +43,7 @@ function require_admin(): void {
 }
 
 function attempt_login(string $email, string $password): bool {
-  $stmt = db()->prepare('SELECT id, name, email, password_hash, role, active FROM members WHERE email = ? LIMIT 1');
+  $stmt = db()->prepare('SELECT id, name, email, password_hash, role, active FROM mf_members WHERE email = ? LIMIT 1');
   $stmt->execute([$email]);
   $row = $stmt->fetch();
   if (!$row || !$row['active'] || !password_verify($password, $row['password_hash'])) {

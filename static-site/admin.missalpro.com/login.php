@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 
-$hasMembers = (int) db()->query('SELECT COUNT(*) FROM members')->fetchColumn() > 0;
+$hasMembers = (int) db()->query('SELECT COUNT(*) FROM mf_members')->fetchColumn() > 0;
 ?>
 <!DOCTYPE html>
 <html lang="fr">

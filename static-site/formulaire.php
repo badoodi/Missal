@@ -5,11 +5,11 @@ $code = $_GET['code'] ?? ($_POST['code'] ?? '');
 $form = null;
 $questions = [];
 if ($code !== '') {
-  $stmt = db()->prepare('SELECT * FROM forms WHERE share_code = ? LIMIT 1');
+  $stmt = db()->prepare('SELECT * FROM mf_forms WHERE share_code = ? LIMIT 1');
   $stmt->execute([$code]);
   $form = $stmt->fetch();
   if ($form) {
-    $qStmt = db()->prepare('SELECT * FROM form_questions WHERE form_id = ? ORDER BY position ASC');
+    $qStmt = db()->prepare('SELECT * FROM mf_form_questions WHERE form_id = ? ORDER BY position ASC');
     $qStmt->execute([$form['id']]);
     $questions = $qStmt->fetchAll();
   }
@@ -34,11 +34,11 @@ if ($form && $_SERVER['REQUEST_METHOD'] === 'POST') {
   } else {
     $pdo = db();
     $pdo->beginTransaction();
-    $stmt = $pdo->prepare('INSERT INTO form_responses (form_id, respondent_name, respondent_email) VALUES (?, ?, ?)');
+    $stmt = $pdo->prepare('INSERT INTO mf_form_responses (form_id, respondent_name, respondent_email) VALUES (?, ?, ?)');
     $stmt->execute([$form['id'], $respondentName ?: null, $respondentEmail ?: null]);
     $responseId = (int) $pdo->lastInsertId();
 
-    $ansStmt = $pdo->prepare('INSERT INTO form_response_answers (response_id, question_id, answer_text) VALUES (?, ?, ?)');
+    $ansStmt = $pdo->prepare('INSERT INTO mf_form_response_answers (response_id, question_id, answer_text) VALUES (?, ?, ?)');
     foreach ($questions as $q) {
       $val = $answersPost[$q['id']] ?? '';
       $text = is_array($val) ? implode(', ', array_map('trim', $val)) : trim((string) $val);

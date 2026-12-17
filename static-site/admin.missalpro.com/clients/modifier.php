@@ -3,7 +3,7 @@ require_once __DIR__ . '/../includes/auth.php';
 require_login();
 
 $id = (int) ($_GET['id'] ?? 0);
-$stmt = db()->prepare('SELECT * FROM clients WHERE id = ?');
+$stmt = db()->prepare('SELECT * FROM mf_clients WHERE id = ?');
 $stmt->execute([$id]);
 $client = $stmt->fetch();
 if (!$client) {
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($values['name'] === '') {
     $error = 'Le nom du client est requis.';
   } else {
-    $stmt = db()->prepare('UPDATE clients SET name=?, company=?, email=?, phone=?, address=?, notes=? WHERE id=?');
+    $stmt = db()->prepare('UPDATE mf_clients SET name=?, company=?, email=?, phone=?, address=?, notes=? WHERE id=?');
     $stmt->execute([
       $values['name'], $values['company'] ?: null, $values['email'] ?: null,
       $values['phone'] ?: null, $values['address'] ?: null, $values['notes'] ?: null, $id,
@@ -37,10 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Documents liés, pour affichage rapide
-$quotes = db()->prepare('SELECT id, number, status, total, currency FROM quotes WHERE client_id = ? ORDER BY created_at DESC');
+$quotes = db()->prepare('SELECT id, number, status, total, currency FROM mf_quotes WHERE client_id = ? ORDER BY created_at DESC');
 $quotes->execute([$id]);
 $quotes = $quotes->fetchAll();
-$invoices = db()->prepare('SELECT id, number, status, total, currency FROM invoices WHERE client_id = ? ORDER BY created_at DESC');
+$invoices = db()->prepare('SELECT id, number, status, total, currency FROM mf_invoices WHERE client_id = ? ORDER BY created_at DESC');
 $invoices->execute([$id]);
 $invoices = $invoices->fetchAll();
 

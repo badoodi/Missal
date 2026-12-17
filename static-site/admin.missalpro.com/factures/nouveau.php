@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/numbering.php';
 require_once __DIR__ . '/../includes/documents.php';
 require_login();
 
-$clients = db()->query('SELECT id, name FROM clients ORDER BY name ASC')->fetchAll();
+$clients = db()->query('SELECT id, name FROM mf_clients ORDER BY name ASC')->fetchAll();
 $error = '';
 
 $values = [
@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $depositPercent = $values['deposit_percent'] !== '' ? (float) $values['deposit_percent'] : null;
     $pdo = db();
     $pdo->beginTransaction();
-    $stmt = $pdo->prepare('INSERT INTO invoices (number, client_id, subject, is_proforma, status, issue_date, due_date, currency, apply_tax, tax_rate, discount_type, discount_value, discount_amount, subtotal, tax_amount, total, deposit_percent, notes, verification_token, created_by) VALUES (?, ?, ?, ?, "brouillon", ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $stmt = $pdo->prepare('INSERT INTO mf_invoices (number, client_id, subject, is_proforma, status, issue_date, due_date, currency, apply_tax, tax_rate, discount_type, discount_value, discount_amount, subtotal, tax_amount, total, deposit_percent, notes, verification_token, created_by) VALUES (?, ?, ?, ?, "brouillon", ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([
       $number, $values['client_id'], $values['subject'] ?: null, $values['is_proforma'] ? 1 : 0, $values['issue_date'], $values['due_date'] ?: null,
       $values['currency'], $values['apply_tax'] ? 1 : 0, $values['tax_rate'], $values['discount_type'], $values['discount_value'],
@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       current_user()['id'],
     ]);
     $invoiceId = (int) $pdo->lastInsertId();
-    $itemStmt = $pdo->prepare('INSERT INTO invoice_items (invoice_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
+    $itemStmt = $pdo->prepare('INSERT INTO mf_invoice_items (invoice_id, position, description, quantity, unit_price, line_total) VALUES (?, ?, ?, ?, ?, ?)');
     foreach ($items as $i => $item) {
       $itemStmt->execute([$invoiceId, $i, $item['description'], $item['quantity'], $item['unit_price'], $item['line_total']]);
     }

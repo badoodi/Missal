@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_login();
 
-$invoices = db()->query("SELECT i.id, i.number, i.status, i.total, i.currency, i.issue_date, c.name AS client_name FROM invoices i JOIN clients c ON c.id = i.client_id ORDER BY i.created_at DESC")->fetchAll();
+$invoices = db()->query("SELECT i.id, i.number, i.status, i.total, i.currency, i.issue_date, c.name AS client_name FROM mf_invoices i JOIN mf_clients c ON c.id = i.client_id ORDER BY i.created_at DESC")->fetchAll();
 
 $statusLabels = ['brouillon' => 'Brouillon', 'envoyee' => 'Envoyée', 'payee' => 'Payée', 'partiellement_payee' => 'Partiel', 'en_retard' => 'En retard', 'annulee' => 'Annulée'];
 

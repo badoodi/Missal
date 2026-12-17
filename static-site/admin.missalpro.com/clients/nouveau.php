@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($values['name'] === '') {
     $error = 'Le nom du client est requis.';
   } else {
-    $stmt = db()->prepare('INSERT INTO clients (name, company, email, phone, address, notes, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    $stmt = db()->prepare('INSERT INTO mf_clients (name, company, email, phone, address, notes, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([
       $values['name'], $values['company'] ?: null, $values['email'] ?: null,
       $values['phone'] ?: null, $values['address'] ?: null, $values['notes'] ?: null,

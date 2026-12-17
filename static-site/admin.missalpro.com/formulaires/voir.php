@@ -4,16 +4,16 @@ require_once __DIR__ . '/../includes/helpers.php';
 require_login();
 
 $id = (int) ($_GET['id'] ?? 0);
-$stmt = db()->prepare('SELECT * FROM forms WHERE id = ?');
+$stmt = db()->prepare('SELECT * FROM mf_forms WHERE id = ?');
 $stmt->execute([$id]);
 $form = $stmt->fetch();
 if (!$form) { http_response_code(404); die('Formulaire introuvable.'); }
 
-$questionsStmt = db()->prepare('SELECT * FROM form_questions WHERE form_id = ? ORDER BY position ASC');
+$questionsStmt = db()->prepare('SELECT * FROM mf_form_questions WHERE form_id = ? ORDER BY position ASC');
 $questionsStmt->execute([$id]);
 $questions = $questionsStmt->fetchAll();
 
-$responsesStmt = db()->prepare('SELECT * FROM form_responses WHERE form_id = ? ORDER BY submitted_at DESC');
+$responsesStmt = db()->prepare('SELECT * FROM mf_form_responses WHERE form_id = ? ORDER BY submitted_at DESC');
 $responsesStmt->execute([$id]);
 $responses = $responsesStmt->fetchAll();
 

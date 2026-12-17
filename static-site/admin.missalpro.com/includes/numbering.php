@@ -11,16 +11,16 @@ function next_document_number(string $docType): string {
   $pdo = db();
   $pdo->beginTransaction();
   try {
-    $stmt = $pdo->prepare('SELECT last_number FROM document_counters WHERE doc_type = ? AND year = ? FOR UPDATE');
+    $stmt = $pdo->prepare('SELECT last_number FROM mf_document_counters WHERE doc_type = ? AND year = ? FOR UPDATE');
     $stmt->execute([$docType, $year]);
     $row = $stmt->fetch();
     $next = ($row['last_number'] ?? 0) + 1;
 
     if ($row) {
-      $upd = $pdo->prepare('UPDATE document_counters SET last_number = ? WHERE doc_type = ? AND year = ?');
+      $upd = $pdo->prepare('UPDATE mf_document_counters SET last_number = ? WHERE doc_type = ? AND year = ?');
       $upd->execute([$next, $docType, $year]);
     } else {
-      $ins = $pdo->prepare('INSERT INTO document_counters (doc_type, year, last_number) VALUES (?, ?, ?)');
+      $ins = $pdo->prepare('INSERT INTO mf_document_counters (doc_type, year, last_number) VALUES (?, ?, ?)');
       $ins->execute([$docType, $year, $next]);
     }
     $pdo->commit();

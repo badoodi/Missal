@@ -3,7 +3,7 @@ require_once __DIR__ . '/../includes/auth.php';
 require_admin();
 
 $id = (int) ($_GET['id'] ?? 0);
-$stmt = db()->prepare('SELECT * FROM members WHERE id = ?');
+$stmt = db()->prepare('SELECT * FROM mf_members WHERE id = ?');
 $stmt->execute([$id]);
 $member = $stmt->fetch();
 if (!$member) { http_response_code(404); die('Membre introuvable.'); }
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $newPassword = $_POST['password'] ?? '';
 
   // Empêche de se retrouver sans aucun administrateur actif.
-  $activeAdminCount = (int) db()->query("SELECT COUNT(*) FROM members WHERE role = 'admin' AND active = 1")->fetchColumn();
+  $activeAdminCount = (int) db()->query("SELECT COUNT(*) FROM mf_members WHERE role = 'admin' AND active = 1")->fetchColumn();
   $wasActiveAdmin = $member['role'] === 'admin' && $member['active'];
   $willStillBeActiveAdmin = $values['role'] === 'admin' && $values['active'];
   if ($wasActiveAdmin && !$willStillBeActiveAdmin && $activeAdminCount <= 1) {
@@ -33,10 +33,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = 'Le nouveau mot de passe doit contenir au moins 8 caractères.';
   } else {
     if ($newPassword !== '') {
-      $stmt = db()->prepare('UPDATE members SET name=?, email=?, role=?, active=?, password_hash=? WHERE id=?');
+      $stmt = db()->prepare('UPDATE mf_members SET name=?, email=?, role=?, active=?, password_hash=? WHERE id=?');
       $stmt->execute([$values['name'], $values['email'], $values['role'], $values['active'] ? 1 : 0, password_hash($newPassword, PASSWORD_DEFAULT), $id]);
     } else {
-      $stmt = db()->prepare('UPDATE members SET name=?, email=?, role=?, active=? WHERE id=?');
+      $stmt = db()->prepare('UPDATE mf_members SET name=?, email=?, role=?, active=? WHERE id=?');
       $stmt->execute([$values['name'], $values['email'], $values['role'], $values['active'] ? 1 : 0, $id]);
     }
     header('Location: /membres/');

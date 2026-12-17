@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = 'Le mot de passe doit contenir au moins 8 caractères.';
   } else {
     try {
-      $stmt = db()->prepare('INSERT INTO members (name, email, password_hash, role) VALUES (?, ?, ?, ?)');
+      $stmt = db()->prepare('INSERT INTO mf_members (name, email, password_hash, role) VALUES (?, ?, ?, ?)');
       $stmt->execute([$values['name'], $values['email'], password_hash($password, PASSWORD_DEFAULT), $values['role']]);
       header('Location: /membres/');
       exit;

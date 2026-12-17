@@ -47,6 +47,6 @@ function generate_verification_token(): string {
 }
 
 function get_company_settings(): array {
-  $row = db()->query('SELECT * FROM company_settings WHERE id = 1')->fetch();
+  $row = db()->query('SELECT * FROM mf_company_settings WHERE id = 1')->fetch();
   return $row ?: [];
 }

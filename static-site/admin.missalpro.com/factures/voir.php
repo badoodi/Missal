@@ -41,7 +41,7 @@ include __DIR__ . '/../includes/layout-head.php';
       <?php if ($invoice['subject']) { ?><div style="color:var(--ink-62);font-size:14px;margin-top:6px;"><?php echo htmlspecialchars($invoice['subject']); ?></div><?php } ?>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <a href="/factures/pdf.php?id=<?php echo $id; ?>" class="btn-admin btn-admin-ghost btn-admin-sm" target="_blank">Télécharger PDF</a>
+      <a href="/factures/pdf.php?id=<?php echo $id; ?>" class="btn-admin btn-admin-ghost btn-admin-sm" target="_blank">Télécharger / Imprimer (PDF)</a>
       <?php if (!empty($invoice['client_email'])) { ?>
       <form method="post" action="/factures/envoyer.php" style="display:inline;">
         <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">

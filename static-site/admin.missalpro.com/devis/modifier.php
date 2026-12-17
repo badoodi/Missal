@@ -66,7 +66,7 @@ include __DIR__ . '/../includes/layout-head.php';
 ?>
 
 <?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
-<form method="post" novalidate>
+<form method="post" novalidate id="docForm">
   <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
 
   <div class="admin-card">
@@ -228,6 +228,9 @@ include __DIR__ . '/../includes/layout-head.php';
       <div class="row total"><span>Total</span><span data-preview-total>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
     </div>
     <div class="admin-doc-preview-notes" data-preview-notes></div>
+  </div>
+  <div class="admin-doc-preview-actions">
+    <button type="submit" form="docForm" class="btn-admin btn-admin-primary">Enregistrer</button>
   </div>
 </div>
 

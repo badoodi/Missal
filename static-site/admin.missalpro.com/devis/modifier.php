@@ -162,4 +162,41 @@ include __DIR__ . '/../includes/layout-head.php';
   </form>
 </div>
 
+<div class="admin-doc-preview-card">
+  <h2 class="admin-card-title" style="margin-bottom:4px;">Aperçu en direct</h2>
+  <p class="admin-card-desc" style="margin-bottom:18px;">Le document se met à jour à chaque saisie.</p>
+  <div class="admin-doc-preview-page" data-doc-preview>
+    <div class="admin-doc-preview-top">
+      <div class="admin-doc-preview-brand">
+        <div class="admin-doc-preview-logo"><?php echo htmlspecialchars(mb_substr(COMPANY_NAME, 0, 1)); ?></div>
+        <div class="admin-doc-preview-companyname"><?php echo htmlspecialchars(COMPANY_NAME); ?></div>
+      </div>
+      <div class="admin-doc-preview-label" data-preview-label>DEVIS</div>
+    </div>
+    <div class="admin-doc-preview-metarow">
+      <div>
+        <div class="admin-doc-preview-eyebrow">Adressé à</div>
+        <div class="admin-doc-preview-client" data-preview-client>—</div>
+      </div>
+      <div class="admin-doc-preview-metaright">
+        <div>Date : <span data-preview-date><?php echo date('d/m/Y'); ?></span></div>
+      </div>
+    </div>
+    <div class="admin-doc-preview-subject" data-preview-subject></div>
+    <table class="admin-doc-preview-table">
+      <thead><tr><th>Description</th><th>Qté</th><th>Prix</th><th>Total</th></tr></thead>
+      <tbody data-preview-items>
+        <tr class="admin-doc-preview-empty-row"><td colspan="4">Ajoute une prestation…</td></tr>
+      </tbody>
+    </table>
+    <div class="admin-doc-preview-totals">
+      <div class="row"><span>Sous-total</span><span data-preview-subtotal>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+      <div class="row" data-preview-discount-row style="display:none;"><span>Remise</span><span data-preview-discount>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+      <div class="row" data-preview-tax-row><span>TVA</span><span data-preview-tax>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+      <div class="row total"><span>Total</span><span data-preview-total>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+    </div>
+    <div class="admin-doc-preview-notes" data-preview-notes></div>
+  </div>
+</div>
+
 <?php include __DIR__ . '/../includes/layout-foot.php'; ?>

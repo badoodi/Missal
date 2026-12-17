@@ -108,7 +108,7 @@ function render_document_pdf(string $type, array $doc, array $client, array $ite
   $pdf->Ln(14);
 
   // ---- Tableau des lignes ----
-  $pdf->SetFillColor(...$ink);
+  $pdf->SetFillColor(...$accent);
   $pdf->SetTextColor(255, 255, 255);
   $pdf->SetFont('Helvetica', 'B', 9);
   $pdf->SetX(18);

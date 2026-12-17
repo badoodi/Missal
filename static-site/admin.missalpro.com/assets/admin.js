@@ -288,9 +288,109 @@
     });
   }
 
+  // Aperçu en direct du devis/facture (se met à jour pendant la saisie).
+  function initDocPreview() {
+    var preview = document.querySelector("[data-doc-preview]");
+    if (!preview) return;
+
+    var clientSelect = document.querySelector('select[name="client_id"]');
+    var subjectInput = document.querySelector('input[name="subject"]');
+    var issueDateInput = document.querySelector('input[name="issue_date"]');
+    var currencyInput = document.querySelector('input[name="currency"]');
+    var notesInput = document.querySelector('textarea[name="notes"]');
+    var proformaCheckbox = document.querySelector('input[name="is_proforma"]');
+    var lineitemsRows = document.querySelector('[data-lineitems-rows]');
+
+    var previewClient = preview.querySelector('[data-preview-client]');
+    var previewSubject = preview.querySelector('[data-preview-subject]');
+    var previewDate = preview.querySelector('[data-preview-date]');
+    var previewItems = preview.querySelector('[data-preview-items]');
+    var previewNotes = preview.querySelector('[data-preview-notes]');
+    var previewLabel = preview.querySelector('[data-preview-label]');
+
+    function fmt(n, currency) {
+      return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(n || 0)) + " " + currency;
+    }
+
+    function mirrorText(srcSel, dstEl) {
+      var src = document.querySelector(srcSel);
+      if (src && dstEl) dstEl.textContent = src.textContent;
+    }
+
+    function mirrorVisibility(srcSel, dstEl) {
+      var src = document.querySelector(srcSel);
+      if (src && dstEl) dstEl.style.display = src.style.display === "none" ? "none" : "";
+    }
+
+    function update() {
+      if (previewClient) {
+        var opt = clientSelect ? clientSelect.options[clientSelect.selectedIndex] : null;
+        previewClient.textContent = opt && opt.value ? opt.textContent : "—";
+      }
+      if (previewSubject) {
+        var subjectVal = subjectInput ? subjectInput.value.trim() : "";
+        previewSubject.textContent = subjectVal;
+        previewSubject.style.display = subjectVal ? "block" : "none";
+      }
+      if (previewDate && issueDateInput && issueDateInput.value) {
+        var parts = issueDateInput.value.split("-");
+        if (parts.length === 3) previewDate.textContent = parts[2] + "/" + parts[1] + "/" + parts[0];
+      }
+      if (previewNotes) previewNotes.textContent = notesInput ? notesInput.value : "";
+      if (previewLabel && proformaCheckbox) {
+        previewLabel.textContent = proformaCheckbox.checked ? "PROFORMA" : "FACTURE";
+      }
+
+      if (previewItems && lineitemsRows) {
+        var currency = currencyInput && currencyInput.value ? currencyInput.value : "FCFA";
+        var rows = lineitemsRows.querySelectorAll("[data-row]");
+        if (!rows.length) {
+          previewItems.innerHTML = '<tr class="admin-doc-preview-empty-row"><td colspan="4">Ajoute une prestation…</td></tr>';
+        } else {
+          var frag = document.createDocumentFragment();
+          rows.forEach(function (row) {
+            var desc = row.querySelector('[name$="[description]"]');
+            var qty = row.querySelector('[name$="[quantity]"]');
+            var price = row.querySelector('[name$="[unit_price]"]');
+            var q = parseFloat(qty ? qty.value : 0) || 0;
+            var p = parseFloat(price ? price.value : 0) || 0;
+            var tr = document.createElement("tr");
+            var tdDesc = document.createElement("td");
+            tdDesc.textContent = desc ? desc.value : "";
+            var tdQty = document.createElement("td");
+            tdQty.textContent = q || "";
+            var tdPrice = document.createElement("td");
+            tdPrice.textContent = fmt(p, currency);
+            var tdTotal = document.createElement("td");
+            tdTotal.textContent = fmt(q * p, currency);
+            tr.appendChild(tdDesc);
+            tr.appendChild(tdQty);
+            tr.appendChild(tdPrice);
+            tr.appendChild(tdTotal);
+            frag.appendChild(tr);
+          });
+          previewItems.innerHTML = "";
+          previewItems.appendChild(frag);
+        }
+      }
+
+      mirrorText("[data-total-subtotal]", preview.querySelector("[data-preview-subtotal]"));
+      mirrorText("[data-total-discount]", preview.querySelector("[data-preview-discount]"));
+      mirrorText("[data-total-tax]", preview.querySelector("[data-preview-tax]"));
+      mirrorText("[data-total-grand]", preview.querySelector("[data-preview-total]"));
+      mirrorVisibility("[data-total-discount-row]", preview.querySelector("[data-preview-discount-row]"));
+      mirrorVisibility("[data-total-tax-row]", preview.querySelector("[data-preview-tax-row]"));
+    }
+
+    document.addEventListener("input", update);
+    document.addEventListener("change", update);
+    update();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initSidebar();
     initLineItems();
+    initDocPreview();
     initSteps();
     initQuestions();
     initConfirmDelete();

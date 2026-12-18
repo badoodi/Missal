@@ -139,35 +139,39 @@ include __DIR__ . '/../includes/layout-head.php';
         <div><h2 class="admin-card-title">TVA &amp; Remise</h2><p class="admin-card-desc">Totaux calculés automatiquement</p></div>
       </div>
 
-      <label class="admin-switch" style="margin-bottom:14px;">
-        <input type="checkbox" data-discount-toggle <?php echo $values['discount_type'] !== 'none' ? 'checked' : ''; ?>>
-        <span class="admin-switch-track"></span>
-        Appliquer une remise / réduction
-      </label>
-      <div class="admin-row-inline" data-discount-fields style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
-        <div class="admin-field">
-          <label>Type de remise</label>
-          <select data-discount-choice>
-            <option value="percent" <?php echo $values['discount_type'] === 'percent' ? 'selected' : ''; ?>>Pourcentage (%)</option>
-            <option value="fixed" <?php echo $values['discount_type'] === 'fixed' ? 'selected' : ''; ?>>Montant fixe</option>
-          </select>
-        </div>
-        <div class="admin-field">
-          <label>Valeur de la remise</label>
-          <input type="number" step="0.01" min="0" name="discount_value" data-discountvalue value="<?php echo htmlspecialchars((string) $values['discount_value']); ?>">
-        </div>
-      </div>
-      <input type="hidden" name="discount_type" data-discounttype value="<?php echo htmlspecialchars($values['discount_type']); ?>">
-
-      <div class="admin-row-inline">
+      <div class="admin-subpanel">
         <label class="admin-switch">
-          <input type="checkbox" name="apply_tax" data-applytax <?php echo $values['apply_tax'] ? 'checked' : ''; ?>>
+          <input type="checkbox" data-discount-toggle <?php echo $values['discount_type'] !== 'none' ? 'checked' : ''; ?>>
           <span class="admin-switch-track"></span>
-          Appliquer la TVA
+          Appliquer une remise / réduction
         </label>
-        <div class="admin-field" data-taxrate-row style="<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>">
-          <label>TVA (%)</label>
-          <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
+        <div class="admin-row-inline" data-discount-fields style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
+          <div class="admin-field">
+            <label>Type de remise</label>
+            <select data-discount-choice>
+              <option value="percent" <?php echo $values['discount_type'] === 'percent' ? 'selected' : ''; ?>>Pourcentage (%)</option>
+              <option value="fixed" <?php echo $values['discount_type'] === 'fixed' ? 'selected' : ''; ?>>Montant fixe</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label>Valeur de la remise</label>
+            <input type="number" step="0.01" min="0" name="discount_value" data-discountvalue value="<?php echo htmlspecialchars((string) $values['discount_value']); ?>">
+          </div>
+        </div>
+        <input type="hidden" name="discount_type" data-discounttype value="<?php echo htmlspecialchars($values['discount_type']); ?>">
+      </div>
+
+      <div class="admin-subpanel">
+        <div class="admin-row-inline">
+          <label class="admin-switch">
+            <input type="checkbox" name="apply_tax" data-applytax <?php echo $values['apply_tax'] ? 'checked' : ''; ?>>
+            <span class="admin-switch-track"></span>
+            Appliquer la TVA
+          </label>
+          <div class="admin-field" data-taxrate-row style="<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>">
+            <label>TVA (%)</label>
+            <input type="number" step="0.01" min="0" name="tax_rate" data-taxrate value="<?php echo htmlspecialchars((string) $values['tax_rate']); ?>">
+          </div>
         </div>
       </div>
 

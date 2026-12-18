@@ -137,25 +137,27 @@ include __DIR__ . '/../includes/layout-head.php';
         <input type="number" step="0.01" min="0" name="initial_amount" data-project-initial value="<?php echo htmlspecialchars((string) $values['initial_amount']); ?>">
       </div>
 
-      <label class="admin-switch" style="margin-bottom:14px;">
-        <input type="checkbox" data-discount-toggle <?php echo $values['discount_type'] !== 'none' ? 'checked' : ''; ?>>
-        <span class="admin-switch-track"></span>
-        Appliquer une remise / réduction
-      </label>
-      <div class="admin-row-inline" data-project-discount-fields style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
-        <div class="admin-field">
-          <label>Type de remise</label>
-          <select data-project-discount-choice>
-            <option value="percent" <?php echo $values['discount_type'] === 'percent' ? 'selected' : ''; ?>>Pourcentage (%)</option>
-            <option value="fixed" <?php echo $values['discount_type'] === 'fixed' ? 'selected' : ''; ?>>Montant fixe</option>
-          </select>
+      <div class="admin-subpanel">
+        <label class="admin-switch" style="margin-bottom:14px;">
+          <input type="checkbox" data-discount-toggle <?php echo $values['discount_type'] !== 'none' ? 'checked' : ''; ?>>
+          <span class="admin-switch-track"></span>
+          Appliquer une remise / réduction
+        </label>
+        <div class="admin-row-inline" data-project-discount-fields style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>">
+          <div class="admin-field">
+            <label>Type de remise</label>
+            <select data-project-discount-choice>
+              <option value="percent" <?php echo $values['discount_type'] === 'percent' ? 'selected' : ''; ?>>Pourcentage (%)</option>
+              <option value="fixed" <?php echo $values['discount_type'] === 'fixed' ? 'selected' : ''; ?>>Montant fixe</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label>Valeur de la remise</label>
+            <input type="number" step="0.01" min="0" name="discount_value" data-project-discount-value value="<?php echo htmlspecialchars((string) $values['discount_value']); ?>">
+          </div>
         </div>
-        <div class="admin-field">
-          <label>Valeur de la remise</label>
-          <input type="number" step="0.01" min="0" name="discount_value" data-project-discount-value value="<?php echo htmlspecialchars((string) $values['discount_value']); ?>">
-        </div>
+        <input type="hidden" name="discount_type" data-project-discount-type value="<?php echo htmlspecialchars($values['discount_type']); ?>">
       </div>
-      <input type="hidden" name="discount_type" data-project-discount-type value="<?php echo htmlspecialchars($values['discount_type']); ?>">
 
       <div class="admin-total-box">
         <div class="row"><span>Montant initial</span><span data-project-total-initial>0 FCFA</span></div>

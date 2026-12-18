@@ -50,3 +50,34 @@ function get_company_settings(): array {
   $row = db()->query('SELECT * FROM mf_company_settings WHERE id = 1')->fetch();
   return $row ?: [];
 }
+
+// Traite les champs "Cachet & Signature officielle" (et, pour les factures,
+// "Moyen & Numéro de règlement") soumis depuis le formulaire d'un devis/facture,
+// et met à jour les paramètres d'entreprise partagés (mêmes données que la page
+// Paramètres). Ne modifie que ce qui a réellement été envoyé : un cachet/signature
+// non touchés ne sont jamais effacés.
+function update_company_branding_from_post(bool $withPaymentInstructions = false): void {
+  require_once __DIR__ . '/helpers.php';
+  $settings = get_company_settings();
+  $uploadsDir = __DIR__ . '/../../uploads/company';
+
+  $stampPath = handle_upload('stamp', $uploadsDir, '/uploads/company') ?? ($settings['stamp_path'] ?? null);
+
+  $signaturePath = $settings['signature_path'] ?? null;
+  if (!empty($_POST['clear_signature'])) {
+    $signaturePath = null;
+  } elseif (!empty($_POST['signature_data'])) {
+    $newSignature = save_signature_png($_POST['signature_data'], $uploadsDir, '/uploads/company');
+    if ($newSignature) {
+      $signaturePath = $newSignature;
+    }
+  }
+
+  $paymentInstructions = $settings['payment_instructions'] ?? null;
+  if ($withPaymentInstructions && array_key_exists('payment_instructions', $_POST)) {
+    $paymentInstructions = trim($_POST['payment_instructions']) ?: null;
+  }
+
+  $stmt = db()->prepare('UPDATE mf_company_settings SET stamp_path=?, signature_path=?, payment_instructions=? WHERE id=1');
+  $stmt->execute([$stampPath, $signaturePath, $paymentInstructions]);
+}

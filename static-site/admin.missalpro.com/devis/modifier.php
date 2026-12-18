@@ -11,6 +11,7 @@ $quote = $stmt->fetch();
 if (!$quote) { http_response_code(404); die('Devis introuvable.'); }
 
 $clients = $pdo->query('SELECT id, name FROM mf_clients ORDER BY name ASC')->fetchAll();
+$companySettings = get_company_settings();
 $itemsStmt = $pdo->prepare('SELECT * FROM mf_quote_items WHERE quote_id = ? ORDER BY position ASC');
 $itemsStmt->execute([$id]);
 $existingItems = $itemsStmt->fetchAll();
@@ -24,6 +25,12 @@ $values = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   csrf_check();
+  try {
+    update_company_branding_from_post();
+  } catch (RuntimeException $e) {
+    $error = $e->getMessage();
+  }
+  $companySettings = get_company_settings();
   $values['client_id'] = $_POST['client_id'] ?? '';
   $values['subject'] = trim($_POST['subject'] ?? '');
   $values['issue_date'] = $_POST['issue_date'] ?? $values['issue_date'];
@@ -36,7 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $values['notes'] = trim($_POST['notes'] ?? '');
   $items = parse_items_from_post($_POST);
 
-  if (!$values['client_id']) {
+  if ($error) {
+    // Erreur de cachet/signature déjà posée plus haut.
+  } elseif (!$values['client_id']) {
     $error = 'Merci de sélectionner un client.';
   } elseif (!$items) {
     $error = 'Ajoute au moins une ligne valide.';
@@ -66,7 +75,7 @@ include __DIR__ . '/../includes/layout-head.php';
 ?>
 
 <?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
-<form method="post" novalidate id="docForm">
+<form method="post" novalidate id="docForm" enctype="multipart/form-data">
   <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
 
   <div class="admin-card">
@@ -180,6 +189,49 @@ include __DIR__ . '/../includes/layout-head.php';
       <div class="admin-totals-row" data-total-discount-row style="<?php echo $values['discount_type'] === 'none' ? 'display:none;' : ''; ?>"><span>Remise</span><span data-total-discount>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
       <div class="admin-totals-row" data-total-tax-row style="<?php echo $values['apply_tax'] ? '' : 'display:none;'; ?>"><span>TVA</span><span data-total-tax>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
       <div class="admin-totals-row total"><span>Total</span><span data-total-grand>0 <?php echo htmlspecialchars($values['currency']); ?></span></div>
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg></span>
+      <div><h2 class="admin-card-title">Cachet &amp; Signature officielle</h2><p class="admin-card-desc">Ajoutez votre cachet et signez directement à la main ou à la souris. Ils seront automatiquement apposés au bas de ce document et enregistrés pour vos prochains documents.</p></div>
+    </div>
+
+    <div class="admin-subpanel">
+      <label class="admin-subpanel-label">Cachet / tampon d'entreprise</label>
+      <div class="admin-stamp-row">
+        <?php if (!empty($companySettings['stamp_path'])) { ?>
+          <img class="admin-stamp-preview" src="<?php echo htmlspecialchars(public_base_url() . $companySettings['stamp_path']); ?>" alt="Cachet actuel">
+        <?php } else { ?>
+          <div class="admin-stamp-placeholder"><?php echo htmlspecialchars(mb_strtoupper(mb_substr(COMPANY_NAME, 0, 1))); ?></div>
+        <?php } ?>
+        <label class="btn-admin btn-admin-ghost btn-admin-sm admin-upload-btn">
+          Ajouter une photo
+          <input type="file" name="stamp" accept="image/png,image/jpeg,image/webp" data-stamp-input>
+        </label>
+        <span class="admin-stamp-filename" data-stamp-filename></span>
+      </div>
+      <p class="admin-stamp-hint">Format PNG transparent recommandé.</p>
+    </div>
+
+    <div class="admin-subpanel">
+      <div class="admin-signature-head">
+        <label style="margin:0;">Signature manuscrite (dessinez ici)</label>
+        <span class="admin-signature-hint">Signez avec votre souris ou votre doigt</span>
+      </div>
+      <canvas class="admin-signature-pad" data-signature-pad width="600" height="160"></canvas>
+      <?php if (!empty($companySettings['signature_path'])) { ?>
+        <img data-signature-existing src="<?php echo htmlspecialchars(public_base_url() . $companySettings['signature_path']); ?>" alt="" style="display:none;">
+      <?php } ?>
+      <input type="hidden" name="signature_data" data-signature-data value="">
+      <input type="hidden" name="clear_signature" data-clear-signature value="">
+      <div class="admin-signature-foot">
+        <span class="admin-signature-status <?php echo !empty($companySettings['signature_path']) ? 'admin-signature-status-active' : 'admin-signature-status-empty'; ?>" data-signature-status>
+          <?php echo !empty($companySettings['signature_path']) ? '✓ Signature active' : 'Aucune signature enregistrée'; ?>
+        </span>
+        <button type="button" class="btn-admin btn-admin-ghost btn-admin-sm" data-signature-clear>Effacer la signature</button>
+      </div>
     </div>
   </div>
 

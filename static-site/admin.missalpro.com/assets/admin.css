@@ -287,6 +287,32 @@ img { max-width: 100%; }
 .admin-subpanel .admin-switch { margin: 0 0 14px; }
 .admin-subpanel .admin-row-inline .admin-switch { margin: 0; }
 .admin-subpanel:last-child { margin-bottom: 18px; }
+.admin-subpanel-label { display: block; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-62); margin-bottom: 10px; }
+
+/* ===== Cachet & signature (pad) ===== */
+.admin-stamp-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.admin-stamp-preview {
+  height: 56px; width: 56px; border-radius: 14px; object-fit: contain; background: #fff;
+  padding: 6px; border: 1px solid rgba(11,13,14,0.1); flex-shrink: 0;
+}
+.admin-stamp-placeholder {
+  height: 56px; width: 56px; border-radius: 14px; background: var(--ink); color: #fff; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-family: var(--f-saira); font-size: 20px;
+}
+.admin-upload-btn { cursor: pointer; position: relative; }
+.admin-upload-btn input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.admin-stamp-filename { font-size: 12px; color: var(--ink-45); }
+.admin-stamp-hint { font-size: 12px; color: var(--ink-45); margin: 8px 0 0; }
+.admin-signature-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.admin-signature-hint { font-size: 12px; color: var(--ink-45); }
+.admin-signature-pad {
+  width: 100%; height: 160px; border: 1px dashed rgba(11,13,14,0.25); border-radius: 14px;
+  background: #fff; touch-action: none; cursor: crosshair; display: block;
+}
+.admin-signature-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; flex-wrap: wrap; }
+.admin-signature-status { font-size: 13px; }
+.admin-signature-status-active { color: var(--accent); }
+.admin-signature-status-empty { color: var(--ink-45); }
 .admin-form-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
 .admin-error-box { background: rgba(176,58,46,0.08); border: 1px solid rgba(176,58,46,0.25); color: var(--error); padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 18px; }
 

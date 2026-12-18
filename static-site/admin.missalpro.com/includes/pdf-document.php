@@ -53,6 +53,10 @@ function render_document_pdf(string $type, array $doc, array $client, array $ite
     $pdf->SetX(110);
     $pdf->Cell(82, 6, utf8_to_cp1252($dateLabel) . date('d/m/Y', strtotime($dateField)), 0, 2, 'R');
   }
+  if ($isInvoice && !empty($doc['delivery_date'])) {
+    $pdf->SetX(110);
+    $pdf->Cell(82, 6, utf8_to_cp1252('Livraison prévue : ') . date('d/m/Y', strtotime($doc['delivery_date'])), 0, 2, 'R');
+  }
 
   $pdf->SetY(50);
   $pdf->SetDrawColor(...$accent);

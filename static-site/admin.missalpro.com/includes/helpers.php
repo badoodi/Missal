@@ -118,3 +118,23 @@ function handle_upload(string $field, string $destDir, string $publicPrefix): ?s
   }
   return rtrim($publicPrefix, '/') . '/' . $filename;
 }
+
+// Reçoit le contenu d'un <canvas> de signature (data URL "data:image/png;base64,...")
+// et l'enregistre comme PNG vers $destDir. Retourne le chemin web public, ou null
+// si $dataUrl n'est pas une data URL PNG valide (ex. champ vide : pas de nouvelle signature).
+function save_signature_png(string $dataUrl, string $destDir, string $publicPrefix): ?string {
+  $prefix = 'data:image/png;base64,';
+  if (strpos($dataUrl, $prefix) !== 0) {
+    return null;
+  }
+  $data = base64_decode(substr($dataUrl, strlen($prefix)));
+  if ($data === false || strlen($data) < 100) {
+    return null;
+  }
+  $filename = 'signature-' . bin2hex(random_bytes(6)) . '.png';
+  $destPath = rtrim($destDir, '/') . '/' . $filename;
+  if (!file_put_contents($destPath, $data)) {
+    throw new RuntimeException("Impossible d'enregistrer la signature.");
+  }
+  return rtrim($publicPrefix, '/') . '/' . $filename;
+}

@@ -100,6 +100,7 @@ CREATE TABLE IF NOT EXISTS mf_invoices (
   total DECIMAL(14,2) NOT NULL DEFAULT 0,
   paid_amount DECIMAL(14,2) NOT NULL DEFAULT 0,
   deposit_percent DECIMAL(5,2) NULL,
+  delivery_date DATE NULL,
   notes TEXT NULL,
   verification_token VARCHAR(64) NULL,
   created_by INT UNSIGNED NULL,
@@ -109,6 +110,9 @@ CREATE TABLE IF NOT EXISTS mf_invoices (
   FOREIGN KEY (quote_id) REFERENCES mf_quotes(id) ON DELETE SET NULL,
   FOREIGN KEY (created_by) REFERENCES mf_members(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE mf_invoices
+  ADD COLUMN IF NOT EXISTS delivery_date DATE NULL;
 
 CREATE TABLE IF NOT EXISTS mf_invoice_items (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

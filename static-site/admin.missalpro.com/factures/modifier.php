@@ -11,6 +11,7 @@ $invoice = $stmt->fetch();
 if (!$invoice) { http_response_code(404); die('Facture introuvable.'); }
 
 $clients = $pdo->query('SELECT id, name FROM mf_clients ORDER BY name ASC')->fetchAll();
+$companySettings = get_company_settings();
 $itemsStmt = $pdo->prepare('SELECT * FROM mf_invoice_items WHERE invoice_id = ? ORDER BY position ASC');
 $itemsStmt->execute([$id]);
 $existingItems = $itemsStmt->fetchAll();
@@ -18,7 +19,7 @@ $existingItems = $itemsStmt->fetchAll();
 $error = '';
 $values = [
   'client_id' => $invoice['client_id'], 'subject' => $invoice['subject'], 'is_proforma' => (bool) $invoice['is_proforma'],
-  'issue_date' => $invoice['issue_date'], 'due_date' => $invoice['due_date'],
+  'issue_date' => $invoice['issue_date'], 'due_date' => $invoice['due_date'], 'delivery_date' => $invoice['delivery_date'],
   'currency' => $invoice['currency'], 'apply_tax' => (bool) $invoice['apply_tax'], 'tax_rate' => $invoice['tax_rate'],
   'discount_type' => $invoice['discount_type'], 'discount_value' => $invoice['discount_value'],
   'deposit_percent' => $invoice['deposit_percent'], 'notes' => $invoice['notes'],
@@ -26,21 +27,30 @@ $values = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   csrf_check();
+  try {
+    update_company_branding_from_post(true);
+  } catch (RuntimeException $e) {
+    $error = $e->getMessage();
+  }
+  $companySettings = get_company_settings();
   $values['client_id'] = $_POST['client_id'] ?? '';
   $values['subject'] = trim($_POST['subject'] ?? '');
   $values['is_proforma'] = isset($_POST['is_proforma']);
   $values['issue_date'] = $_POST['issue_date'] ?? $values['issue_date'];
   $values['due_date'] = $_POST['due_date'] ?? '';
+  $values['delivery_date'] = $_POST['delivery_date'] ?? '';
   $values['currency'] = trim($_POST['currency'] ?? DEFAULT_CURRENCY);
   $values['apply_tax'] = isset($_POST['apply_tax']);
   $values['tax_rate'] = (float) ($_POST['tax_rate'] ?? DEFAULT_TAX_RATE);
   $values['discount_type'] = in_array($_POST['discount_type'] ?? 'none', ['none', 'percent', 'fixed'], true) ? $_POST['discount_type'] : 'none';
   $values['discount_value'] = (float) ($_POST['discount_value'] ?? 0);
-  $values['deposit_percent'] = trim($_POST['deposit_percent'] ?? '');
+  $values['deposit_percent'] = isset($_POST['has_deposit']) ? trim($_POST['deposit_percent'] ?? '') : '';
   $values['notes'] = trim($_POST['notes'] ?? '');
   $items = parse_items_from_post($_POST);
 
-  if (!$values['client_id']) {
+  if ($error) {
+    // Erreur de cachet/signature déjà posée plus haut.
+  } elseif (!$values['client_id']) {
     $error = 'Merci de sélectionner un client.';
   } elseif (!$items) {
     $error = 'Ajoute au moins une ligne valide.';
@@ -48,10 +58,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     [$subtotal, $discountAmount, $tax, $total] = compute_totals($items, $values['tax_rate'], $values['apply_tax'], $values['discount_type'], $values['discount_value']);
     $depositPercent = $values['deposit_percent'] !== '' ? (float) $values['deposit_percent'] : null;
     $pdo->beginTransaction();
-    $upd = $pdo->prepare('UPDATE mf_invoices SET client_id=?, subject=?, is_proforma=?, issue_date=?, due_date=?, currency=?, apply_tax=?, tax_rate=?, discount_type=?, discount_value=?, discount_amount=?, subtotal=?, tax_amount=?, total=?, deposit_percent=?, notes=? WHERE id=?');
+    $upd = $pdo->prepare('UPDATE mf_invoices SET client_id=?, subject=?, is_proforma=?, issue_date=?, due_date=?, delivery_date=?, currency=?, apply_tax=?, tax_rate=?, discount_type=?, discount_value=?, discount_amount=?, subtotal=?, tax_amount=?, total=?, deposit_percent=?, notes=? WHERE id=?');
     $upd->execute([
       $values['client_id'], $values['subject'] ?: null, $values['is_proforma'] ? 1 : 0, $values['issue_date'], $values['due_date'] ?: null,
-      $values['currency'], $values['apply_tax'] ? 1 : 0, $values['tax_rate'], $values['discount_type'], $values['discount_value'],
+      $values['delivery_date'] ?: null, $values['currency'], $values['apply_tax'] ? 1 : 0, $values['tax_rate'], $values['discount_type'], $values['discount_value'],
       $discountAmount, $subtotal, $tax, $total, $depositPercent, $values['notes'] ?: null, $id,
     ]);
     $pdo->prepare('DELETE FROM mf_invoice_items WHERE invoice_id = ?')->execute([$id]);
@@ -71,7 +81,7 @@ include __DIR__ . '/../includes/layout-head.php';
 ?>
 
 <?php if ($error) { ?><div class="admin-error-box"><?php echo htmlspecialchars($error); ?></div><?php } ?>
-<form method="post" novalidate id="docForm">
+<form method="post" novalidate id="docForm" enctype="multipart/form-data">
   <input type="hidden" name="csrf" value="<?php echo htmlspecialchars(csrf_token()); ?>">
 
   <div class="admin-card">
@@ -202,17 +212,78 @@ include __DIR__ . '/../includes/layout-head.php';
 
   <div class="admin-card">
     <div class="admin-card-head">
+      <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg></span>
+      <div><h2 class="admin-card-title">Cachet &amp; Signature officielle</h2><p class="admin-card-desc">Ajoutez votre cachet et signez directement à la main ou à la souris. Ils seront automatiquement apposés au bas de ce document et enregistrés pour vos prochains documents.</p></div>
+    </div>
+
+    <div class="admin-subpanel">
+      <label class="admin-subpanel-label">Cachet / tampon d'entreprise</label>
+      <div class="admin-stamp-row">
+        <?php if (!empty($companySettings['stamp_path'])) { ?>
+          <img class="admin-stamp-preview" src="<?php echo htmlspecialchars(public_base_url() . $companySettings['stamp_path']); ?>" alt="Cachet actuel">
+        <?php } else { ?>
+          <div class="admin-stamp-placeholder"><?php echo htmlspecialchars(mb_strtoupper(mb_substr(COMPANY_NAME, 0, 1))); ?></div>
+        <?php } ?>
+        <label class="btn-admin btn-admin-ghost btn-admin-sm admin-upload-btn">
+          Ajouter une photo
+          <input type="file" name="stamp" accept="image/png,image/jpeg,image/webp" data-stamp-input>
+        </label>
+        <span class="admin-stamp-filename" data-stamp-filename></span>
+      </div>
+      <p class="admin-stamp-hint">Format PNG transparent recommandé.</p>
+    </div>
+
+    <div class="admin-subpanel">
+      <div class="admin-signature-head">
+        <label style="margin:0;">Signature manuscrite (dessinez ici)</label>
+        <span class="admin-signature-hint">Signez avec votre souris ou votre doigt</span>
+      </div>
+      <canvas class="admin-signature-pad" data-signature-pad width="600" height="160"></canvas>
+      <?php if (!empty($companySettings['signature_path'])) { ?>
+        <img data-signature-existing src="<?php echo htmlspecialchars(public_base_url() . $companySettings['signature_path']); ?>" alt="" style="display:none;">
+      <?php } ?>
+      <input type="hidden" name="signature_data" data-signature-data value="">
+      <input type="hidden" name="clear_signature" data-clear-signature value="">
+      <div class="admin-signature-foot">
+        <span class="admin-signature-status <?php echo !empty($companySettings['signature_path']) ? 'admin-signature-status-active' : 'admin-signature-status-empty'; ?>" data-signature-status>
+          <?php echo !empty($companySettings['signature_path']) ? '✓ Signature active' : 'Aucune signature enregistrée'; ?>
+        </span>
+        <button type="button" class="btn-admin btn-admin-ghost btn-admin-sm" data-signature-clear>Effacer la signature</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-card-head">
       <span class="admin-card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>
-      <div><h2 class="admin-card-title">Modalités de règlement</h2><p class="admin-card-desc">Acompte et notes</p></div>
+      <div><h2 class="admin-card-title">Modalités de règlement</h2><p class="admin-card-desc">Acompte, paiement et notes</p></div>
     </div>
 
     <div class="admin-field" style="max-width:260px;">
-      <label>Acompte demandé (%, optionnel)</label>
-      <input type="number" step="0.01" min="0" max="100" name="deposit_percent" value="<?php echo htmlspecialchars($values['deposit_percent'] ?? ''); ?>" placeholder="Ex. 50">
+      <label>Date de livraison du projet</label>
+      <input type="date" name="delivery_date" value="<?php echo htmlspecialchars($values['delivery_date'] ?? ''); ?>">
+    </div>
+
+    <div class="admin-subpanel">
+      <label class="admin-switch" style="margin-bottom:0;">
+        <input type="checkbox" name="has_deposit" data-deposit-toggle <?php echo ($values['deposit_percent'] ?? '') !== '' ? 'checked' : ''; ?>>
+        <span class="admin-switch-track"></span>
+        Paiement avec acompte
+      </label>
+      <p class="admin-stamp-hint" style="margin:4px 0 12px;">Acompte à la commande, reliquat à la livraison.</p>
+      <div class="admin-field" data-deposit-fields style="max-width:260px;<?php echo ($values['deposit_percent'] ?? '') === '' ? 'display:none;' : ''; ?>">
+        <label>Acompte demandé (%)</label>
+        <input type="number" step="0.01" min="0" max="100" name="deposit_percent" data-deposit-value value="<?php echo htmlspecialchars($values['deposit_percent'] ?? ''); ?>" placeholder="Ex. 50">
+      </div>
     </div>
 
     <div class="admin-field">
-      <label>Notes</label>
+      <label>Moyen &amp; Numéro de règlement</label>
+      <textarea name="payment_instructions" placeholder="Ex. Wave : +221 77 000 00 00 · Orange Money : +221 70 000 00 00"><?php echo htmlspecialchars($companySettings['payment_instructions'] ?? ''); ?></textarea>
+    </div>
+
+    <div class="admin-field">
+      <label>Conditions &amp; mentions (bas du document)</label>
       <textarea name="notes"><?php echo htmlspecialchars($values['notes'] ?? ''); ?></textarea>
     </div>
   </div>

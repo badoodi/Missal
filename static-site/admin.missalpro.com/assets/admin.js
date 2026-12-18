@@ -324,6 +324,21 @@
     });
   }
 
+  // Affiche/masque le champ "Acompte demandé (%)" (toggle "Paiement avec acompte", factures).
+  function initDepositToggle() {
+    document.querySelectorAll("[data-deposit-toggle]").forEach(function (toggle) {
+      var scope = toggle.closest(".admin-card") || document;
+      var fieldsWrap = scope.querySelector("[data-deposit-fields]");
+      var valueInput = scope.querySelector("[data-deposit-value]");
+      function sync() {
+        var on = toggle.checked;
+        if (fieldsWrap) fieldsWrap.style.display = on ? "" : "none";
+        if (!on && valueInput) valueInput.value = "";
+      }
+      toggle.addEventListener("change", sync);
+    });
+  }
+
   // Affiche/masque le formulaire "Planifier un événement" (page Planning).
   function initPlanningToggle() {
     var form = document.querySelector("[data-planning-form]");
@@ -522,6 +537,115 @@
     update();
   }
 
+  function initStampFilename() {
+    document.querySelectorAll("[data-stamp-input]").forEach(function (input) {
+      var label = input.closest(".admin-stamp-row") || document;
+      var out = label.querySelector("[data-stamp-filename]");
+      if (!out) return;
+      input.addEventListener("change", function () {
+        out.textContent = input.files && input.files[0] ? input.files[0].name : "";
+      });
+    });
+  }
+
+  function initSignaturePad() {
+    document.querySelectorAll("[data-signature-pad]").forEach(function (canvas) {
+      var ctx = canvas.getContext("2d");
+      var scope = canvas.closest(".admin-subpanel") || document;
+      var existingImg = scope.querySelector("[data-signature-existing]");
+      var dataInput = scope.querySelector("[data-signature-data]");
+      var clearInput = scope.querySelector("[data-clear-signature]");
+      var statusEl = scope.querySelector("[data-signature-status]");
+      var clearBtn = scope.querySelector("[data-signature-clear]");
+      var drawing = false;
+      var dirty = false;
+      var lastX = 0;
+      var lastY = 0;
+      var cssWidth = 0;
+      var cssHeight = 0;
+
+      function paintExisting() {
+        if (existingImg && existingImg.complete && existingImg.naturalWidth) {
+          ctx.drawImage(existingImg, 0, 0, cssWidth, cssHeight);
+        }
+      }
+
+      function resizeCanvas() {
+        var rect = canvas.getBoundingClientRect();
+        cssWidth = rect.width;
+        cssHeight = rect.height;
+        var ratio = window.devicePixelRatio || 1;
+        canvas.width = cssWidth * ratio;
+        canvas.height = cssHeight * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#0b0d0e";
+        paintExisting();
+      }
+      resizeCanvas();
+      if (existingImg && !existingImg.complete) {
+        existingImg.addEventListener("load", paintExisting);
+      }
+
+      function pos(e) {
+        var rect = canvas.getBoundingClientRect();
+        var point = e.touches && e.touches.length ? e.touches[0] : e;
+        return { x: point.clientX - rect.left, y: point.clientY - rect.top };
+      }
+      function start(e) {
+        drawing = true;
+        dirty = true;
+        var p = pos(e);
+        lastX = p.x;
+        lastY = p.y;
+        e.preventDefault();
+      }
+      function move(e) {
+        if (!drawing) return;
+        var p = pos(e);
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        lastX = p.x;
+        lastY = p.y;
+        e.preventDefault();
+      }
+      function end() { drawing = false; }
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      canvas.addEventListener("touchend", end);
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          ctx.clearRect(0, 0, cssWidth, cssHeight);
+          dirty = true;
+          if (clearInput) clearInput.value = "1";
+          if (dataInput) dataInput.value = "";
+          if (statusEl) {
+            statusEl.textContent = "Aucune signature enregistrée";
+            statusEl.style.color = "var(--ink-45)";
+          }
+        });
+      }
+
+      var form = canvas.closest("form");
+      if (form) {
+        form.addEventListener("submit", function () {
+          if (dirty && dataInput && clearInput && !clearInput.value) {
+            dataInput.value = canvas.toDataURL("image/png");
+          }
+        });
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initSidebar();
     initLineItems();
@@ -531,6 +655,9 @@
     initSteps();
     initQuestions();
     initDiscountToggle();
+    initDepositToggle();
+    initStampFilename();
+    initSignaturePad();
     initPlanningToggle();
     initConfirmDelete();
   });
